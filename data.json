@@ -894,10 +894,13 @@
    "title": "Stamp Sticker Sheet (3*3, Santa)",
    "tags": [
     "1",
-    "v5"
+    "v5",
+    "세로"
    ],
-   "date": "",
-   "images": [],
+   "date": "2026-12-03",
+   "images": [
+    "images/n-1yj38ksb-mx91nzp71.webp"
+   ],
    "memo": "",
    "setting": "",
    "sections": [
@@ -909,8 +912,7 @@
      "name": "네거티브",
      "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, text, watermark, signature, earrings, extra people, yellow tint, chibi, speech bubble, envelope, different characters, different hair colors, empty stamps, blank stamps, 12 stamps, four rows"
     }
-   ],
-   "from": "notion:201-250"
+   ]
   },
   {
    "id": "n-bz3vya2h",
