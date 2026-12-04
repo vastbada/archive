@@ -35,6 +35,7 @@
   // ---------- GitHub API ----------
   async function gh(path, opts = {}) {
     const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`, {
+      cache: "no-store",
       ...opts,
       headers: {
         Authorization: "Bearer " + cfg.token,
@@ -53,11 +54,12 @@
   const contentsPath = (p) => `contents/${p.split("/").map(encodeURIComponent).join("/")}`;
 
   async function loadDb() {
-    const meta = await gh(`${contentsPath("data.json")}?ref=${encodeURIComponent(cfg.branch)}`);
+    const q = `?ref=${encodeURIComponent(cfg.branch)}&_=${Date.now()}`;
+    const meta = await gh(`${contentsPath("data.json")}${q}`);
     dbSha = meta.sha;
     const text = meta.content && meta.encoding === "base64"
       ? b64ToText(meta.content)
-      : await gh(`${contentsPath("data.json")}?ref=${encodeURIComponent(cfg.branch)}`, { raw: true });
+      : await gh(`${contentsPath("data.json")}${q}`, { raw: true });
     db = JSON.parse(text);
     db.site = db.site || {};
     db.prompts = db.prompts || [];
@@ -70,21 +72,45 @@
   }
   async function deleteFile(path, message) {
     try {
-      const meta = await gh(`${contentsPath(path)}?ref=${encodeURIComponent(cfg.branch)}`);
+      const meta = await gh(`${contentsPath(path)}?ref=${encodeURIComponent(cfg.branch)}&_=${Date.now()}`);
       await gh(contentsPath(path), { method: "DELETE", body: JSON.stringify({ message, sha: meta.sha, branch: cfg.branch }) });
     } catch (e) { /* 이미 없으면 무시 */ }
   }
   // data.json 저장 — 다른 곳에서 먼저 바뀌었으면 다시 받아서 한 번 더 시도
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // 방금 저장한 내용을 몇 분간 기억 — 저장 직후 페이지를 다시 열면 깃허브가 잠깐 옛 버전을 줄 때가 있어서
+  const SNAP_KEY = "promptArchive.lastSave";
+  function rememberSave() {
+    try { localStorage.setItem(SNAP_KEY, JSON.stringify({ repo: `${cfg.owner}/${cfg.repo}`, sha: dbSha, at: Date.now(), db })); } catch (e) {}
+  }
+  function useRecentSave() {
+    try {
+      const snap = JSON.parse(localStorage.getItem(SNAP_KEY) || "null");
+      if (snap && snap.repo === `${cfg.owner}/${cfg.repo}` && Date.now() - snap.at < 5 * 60e3 && snap.sha !== dbSha) {
+        db = snap.db; dbSha = snap.sha; // 다른 기기에서 그사이 바뀌었으면 저장할 때 자동으로 다시 받아 와요
+      }
+    } catch (e) {}
+  }
   async function saveDb(mutate, message) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      await loadDb();
-      mutate(db);
+    const MAX = 4;
+    for (let attempt = 0; attempt < MAX; attempt++) {
+      // 첫 시도는 지금 들고 있는 최신본(방금 저장한 결과)으로, 실패하면 깃허브에서 다시 받아서
+      if (attempt > 0 || !db || !dbSha) {
+        if (attempt > 0) await wait(1000 * attempt);
+        await loadDb();
+      }
+      const next = JSON.parse(JSON.stringify(db));
+      mutate(next);
       try {
-        const r = await putFile("data.json", textToB64(JSON.stringify(db, null, 1) + "\n"), message, dbSha);
+        const r = await putFile("data.json", textToB64(JSON.stringify(next, null, 1) + "\n"), message, dbSha);
+        db = next;
         dbSha = r.content.sha;
+        rememberSave();
         return;
       } catch (e) {
-        if (attempt === 0 && (e.status === 409 || e.status === 422)) continue;
+        const conflict = e.status === 409 || e.status === 422;
+        if (conflict && attempt < MAX - 1) continue;
+        try { await loadDb(); } catch (_) {}
         throw e;
       }
     }
@@ -132,6 +158,7 @@
     $("#connectBtn").disabled = true;
     try {
       await loadDb();
+      useRecentSave();
       try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
       $("#status").textContent = `${cfg.owner}/${cfg.repo} 연결됨`;
       $("#status").classList.add("ok");
