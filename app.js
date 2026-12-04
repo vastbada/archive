@@ -15,11 +15,11 @@
   // =========================================================
   const I18N = {
     ko: {
-      htmlLang: "ko", all: "All prompts", bookmarks: "Bookmarks",
-      count: (n) => `<span>${n}</span>개의 프롬프트`,
-      search: "제목, 태그, 프롬프트 검색",
+      htmlLang: "ko", all: "All prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "찾고 싶은 키워드를 입력해 보세요.",
+      count: (n) => `${n}`,
+      search: "검색",
       sortNew: "최신순", sortOld: "오래된순", sortName: "이름순",
-      reset: "필터 초기화",
+      reset: (n) => `선택 ${n}개 · 초기화`, resetShort: (n) => `초기화 ${n}`,
       emptyBm: "아직 북마크가 없어요. 마음에 드는 카드의 ♡를 눌러 보세요.",
       emptyNone: "조건에 맞는 프롬프트가 없어요.",
       loadFail: "data.json을 불러오지 못했어요.",
@@ -28,14 +28,14 @@
       added: "북마크에 담았어요", removed: "북마크에서 뺐어요",
       copied: (name) => `${name} 복사했어요`, copiedAll: "전체 복사했어요", copiedLink: "링크를 복사했어요",
       untitled: "제목 없음", other: "기타",
-      aBookmark: "북마크", aClose: "닫기", aTheme: "다크/라이트 전환",
+      aBookmark: "북마크", aClose: "닫기", aTheme: "다크/라이트 전환", aTop: "맨 위로",
     },
     ja: {
-      htmlLang: "ja", all: "All prompts", bookmarks: "Bookmarks",
-      count: (n) => `<span>${n}</span>件のプロンプト`,
-      search: "タイトル・タグ・プロンプトで検索",
+      htmlLang: "ja", all: "All prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "キーワードを入力してください。",
+      count: (n) => `${n}`,
+      search: "検索",
       sortNew: "新しい順", sortOld: "古い順", sortName: "名前順",
-      reset: "フィルターを解除",
+      reset: (n) => `${n}件選択中 · リセット`, resetShort: (n) => `リセット ${n}`,
       emptyBm: "まだブックマークがありません。気になるカードの♡を押してみてください。",
       emptyNone: "条件に合うプロンプトがありません。",
       loadFail: "data.json を読み込めませんでした。",
@@ -44,14 +44,14 @@
       added: "ブックマークしました", removed: "ブックマークを外しました",
       copied: (name) => `${name}をコピーしました`, copiedAll: "すべてコピーしました", copiedLink: "リンクをコピーしました",
       untitled: "無題", other: "その他",
-      aBookmark: "ブックマーク", aClose: "閉じる", aTheme: "ダーク/ライト切り替え",
+      aBookmark: "ブックマーク", aClose: "閉じる", aTheme: "ダーク/ライト切り替え", aTop: "トップへ",
     },
     en: {
-      htmlLang: "en", all: "All prompts", bookmarks: "Bookmarks",
-      count: (n) => `<span>${n}</span> prompt${n === 1 ? "" : "s"}`,
-      search: "Search titles, tags, prompts",
+      htmlLang: "en", all: "All prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "Type a keyword to search.",
+      count: (n) => `${n}`,
+      search: "Search",
       sortNew: "Newest", sortOld: "Oldest", sortName: "Name",
-      reset: "Clear filters",
+      reset: (n) => `${n} selected · Reset`, resetShort: (n) => `Reset ${n}`,
       emptyBm: "No bookmarks yet. Tap ♡ on a card you like.",
       emptyNone: "No prompts match these filters.",
       loadFail: "Couldn't load data.json.",
@@ -60,7 +60,7 @@
       added: "Added to bookmarks", removed: "Removed from bookmarks",
       copied: (name) => `Copied ${name}`, copiedAll: "Copied everything", copiedLink: "Link copied",
       untitled: "Untitled", other: "Other",
-      aBookmark: "Bookmark", aClose: "Close", aTheme: "Toggle dark/light",
+      aBookmark: "Bookmark", aClose: "Close", aTheme: "Toggle dark/light", aTop: "Back to top",
     },
   };
   // 태그·그룹·섹션 이름 번역 (저장은 한국어 그대로, 보여줄 때만 바꿈)
@@ -147,7 +147,7 @@
       if (g === skipGroup || !t) continue;
       if (!p.tags.includes(t)) return false;
     }
-    const q = state.q.trim().toLowerCase();
+    const q = state.view === "search" ? state.q.trim().toLowerCase() : "";
     if (!q) return true;
     const hay = [
       p.title, p.title_ja, p.title_en, p.memo, p.memo_ja, p.memo_en,
@@ -157,6 +157,7 @@
     return hay.includes(q);
   }
   function list() {
+    if (state.view === "search" && !state.q.trim()) return []; // 검색어를 넣기 전엔 비워 두기
     const out = base().filter((p) => matches(p));
     if (state.sort === "new") out.sort((a, b) => b._t - a._t || a._i - b._i);
     if (state.sort === "old") out.sort((a, b) => (a._t || Infinity) - (b._t || Infinity) || a._i - b._i);
@@ -178,17 +179,24 @@
         if (!n && !on) return "";
         return `<button class="opt ${on ? "on" : ""}" data-g="${esc(g.label)}" data-t="${esc(t)}"><i></i>${esc(w(t))}<small>${n}</small></button>`;
       }).join("");
-      return opts ? `<div class="fgroup"><span class="flabel">${esc(w(g.label))}</span>${opts}</div>` : "";
+      return opts ? `<div class="fgroup"><span class="flabel">${esc(w(g.label))}</span><div class="fopts">${opts}</div></div>` : "";
     }).join("");
   }
 
   function render() {
     document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.view === state.view));
-    $("#viewLabel").textContent = state.view === "bookmark" ? T().bookmarks : T().all;
+    $("#viewLabel").textContent = state.view === "bookmark" ? T().bookmarks : state.view === "search" ? T().searchTitle : T().all;
+    $("#searchView").hidden = state.view !== "search";
+    $("#searchClear").hidden = !state.q;
     renderFilters();
     const items = list();
     $("#countLine").innerHTML = T().count(items.length);
-    $("#resetBtn").hidden = !(state.q || Object.values(state.sel).some(Boolean));
+    const active = Object.values(state.sel).filter(Boolean).length;
+    $("#resetBtn").hidden = !active;
+    const nSel = Object.values(state.sel).filter(Boolean).length;
+    $("#resetBtnM").hidden = !nSel; // 폰: 검색어는 "검색어 ✕"로 지우니, 필터 고른 경우에만
+    $("#resetLabel").textContent = T().reset(active);
+    $("#resetLabelM").textContent = T().resetShort(nSel);
     $("#grid").innerHTML = items.map((p) => `
       <article class="card" data-id="${esc(p.id)}">
         <div class="thumb">${p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : placeholder()}</div>
@@ -202,7 +210,10 @@
       </article>`).join("");
     const empty = $("#empty");
     empty.hidden = !!items.length;
-    if (!items.length) empty.textContent = state.view === "bookmark" && !marks.size ? T().emptyBm : T().emptyNone;
+    if (!items.length) {
+      empty.textContent = state.view === "search" && !state.q.trim() ? T().searchHint
+        : state.view === "bookmark" && !marks.size ? T().emptyBm : T().emptyNone;
+    }
   }
 
   // ---------- modal ----------
@@ -245,7 +256,7 @@
   }
   modal.addEventListener("close", () => {
     openId = null;
-    history.replaceState(null, "", state.view === "bookmark" ? "#bookmark" : location.pathname + location.search);
+    history.replaceState(null, "", state.view === "bookmark" ? "#bookmark" : state.view === "search" ? "#search" : location.pathname + location.search);
     render();
   });
 
@@ -257,11 +268,12 @@
     $("#sort").options[0].text = T().sortNew;
     $("#sort").options[1].text = T().sortOld;
     $("#sort").options[2].text = T().sortName;
-    $("#resetBtn").textContent = T().reset;
     $("#copyAll").textContent = T().copyAll;
     $("#linkBtn").textContent = T().copyLink;
     $("#closeBtn").setAttribute("aria-label", T().aClose);
     $("#themeBtn").setAttribute("aria-label", T().aTheme);
+    $("#toTop").setAttribute("aria-label", T().aTop);
+    $("#searchBtn").setAttribute("aria-label", T().search);
     $("#langCode").textContent = lang.toUpperCase();
     document.querySelectorAll("#langMenu button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     render();
@@ -296,12 +308,29 @@
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h === "bookmark") { state.view = "bookmark"; render(); }
+    else if (h === "search") {
+      state.view = "search"; render();
+      if (!modal.open) requestAnimationFrame(() => $("#q").focus());
+    }
     else if (h.startsWith("p/")) { render(); openModal(h.slice(2)); }
     else { state.view = "all"; render(); }
   }
 
   // ---------- events ----------
   $("#q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+
+  // ---------- 검색 화면 ----------
+  $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#q").blur(); } });
+  $("#searchClear").addEventListener("click", (e) => { e.preventDefault(); state.q = ""; $("#q").value = ""; render(); $("#q").focus(); });
+  // PC: / 키로 검색 화면 열기
+  document.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if (e.key === "/" && !typing && !modal.open) { e.preventDefault(); goSearch(); }
+  });
+  function goSearch() {
+    history.replaceState(null, "", "#search");
+    route();
+  }
   $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
   $("#filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-t]");
@@ -310,7 +339,9 @@
     state.sel[g] = state.sel[g] === t ? "" : t;
     render();
   });
-  $("#resetBtn").addEventListener("click", () => { state.sel = {}; state.q = ""; $("#q").value = ""; render(); });
+  const resetAll = () => { state.sel = {}; state.q = ""; $("#q").value = ""; render(); };
+  $("#resetBtn").addEventListener("click", resetAll);
+  $("#resetBtnM").addEventListener("click", resetAll);
   $("#grid").addEventListener("click", (e) => {
     const h = e.target.closest("[data-heart]");
     if (h) { e.stopPropagation(); toggleMark(h.dataset.heart); render(); return; }
@@ -324,12 +355,17 @@
     history.replaceState(null, "", href === "#" ? location.pathname + location.search : href);
     route();
   }));
+  // 로고 → 처음 화면으로 새로고침
   $("#brand").addEventListener("click", (e) => {
     e.preventDefault();
-    state.sel = {}; state.q = ""; $("#q").value = "";
-    history.replaceState(null, "", location.pathname + location.search);
-    route();
+    location.href = location.pathname;
   });
+  // 맨 위로 버튼
+  const toTop = $("#toTop");
+  const syncTop = () => { toTop.hidden = window.scrollY < 500; };
+  window.addEventListener("scroll", syncTop, { passive: true });
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  syncTop();
   $("#mThumbs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-img]");
     if (b) showImage(byId.get(openId), +b.dataset.img);
