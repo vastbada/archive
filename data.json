@@ -2588,7 +2588,8 @@
    "title": "미소년 납치",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v4.5"
    ],
    "date": "",
    "images": [
@@ -2606,7 +2607,6 @@
      "text": "눈모양, 눈색은 빼고 적어주셔야합니다."
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "美少年拉致",
    "title_en": "Kidnapping a pretty boy"
   },
