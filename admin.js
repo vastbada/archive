@@ -194,8 +194,12 @@
     const q = $("#filter").value.trim().toLowerCase();
     const items = [...db.prompts]
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+      .filter((p) => !$("#noImgOnly").checked || !(p.images && p.images.length))
       .filter((p) => !q || [p.title, ...(p.tags || []), p.date, String(p.from || "").replace(/^notion:/, "")].filter(Boolean).join(" ").toLowerCase().includes(q));
     shown = items.map((p) => p.id);
+    const noImg = db.prompts.filter((p) => !(p.images && p.images.length)).length;
+    $("#noImgCount").textContent = `(${noImg}개)`;
+    syncNext();
     $("#list").classList.toggle("selecting", selecting);
     $("#list").innerHTML = items.map((p) => `
       <li data-id="${esc(p.id)}" class="${!selecting && cur && cur.id === p.id ? "on" : ""} ${selecting && selected.has(p.id) ? "sel" : ""}">
@@ -205,6 +209,7 @@
       </li>`).join("") || `<li class="s">항목이 없어요</li>`;
   }
   $("#filter").addEventListener("input", renderList);
+  $("#noImgOnly").addEventListener("change", renderList);
   $("#list").addEventListener("click", (e) => {
     const li = e.target.closest("li[data-id]");
     if (!li) return;
@@ -225,6 +230,9 @@
     $("#bulkDelete").textContent = `선택한 ${selected.size}개 삭제`;
     $("#bulkDelete").disabled = !selected.size || busy;
     $("#bulkDateRow").hidden = !selecting;
+    $("#bulkTrBtn").hidden = !selecting;
+    $("#bulkTrBtn").textContent = `선택한 ${selected.size}개 일본어·영어 번역 채우기`;
+    $("#bulkTrBtn").disabled = !selected.size || busy;
     $("#bulkDateBtn").textContent = $("#bulkDate").value ? `선택한 ${selected.size}개 날짜 지정` : `선택한 ${selected.size}개 날짜 비우기`;
     $("#bulkDateBtn").disabled = !selected.size || busy;
   }
@@ -258,6 +266,54 @@
       toast("날짜 저장 실패: " + err.message, true);
     } finally { busy = false; syncBulk(); }
   });
+  // 여러 개 한꺼번에 번역: 비어 있는 번역 칸만 채우기
+  $("#bulkTrBtn").addEventListener("click", async () => {
+    const ids = new Set(selected);
+    if (!ids.size || busy) return;
+    const jobs = [];
+    for (const p of db.prompts) {
+      if (!ids.has(p.id)) continue;
+      for (const [src, key, to] of [["title", "title_ja", "ja"], ["title", "title_en", "en"], ["memo", "memo_ja", "ja"], ["memo", "memo_en", "en"]]) {
+        if (p[src] && String(p[src]).trim() && !p[key]) jobs.push({ id: p.id, key, to, text: String(p[src]).trim() });
+      }
+    }
+    if (!jobs.length) { toast("고른 글은 번역이 이미 다 채워져 있어요"); return; }
+    if (!confirm(`${ids.size}개 글의 빈 번역 칸 ${jobs.length}개를 채울까요?\n이미 적힌 번역은 그대로 둬요. 몇 분 걸릴 수 있어요.`)) return;
+    const logEl = $("#bulkLog");
+    busy = true; syncBulk(); logEl.hidden = false;
+    const done = {};  // id -> {key: value}
+    let ok = 0, fail = 0, streak = 0, i = 0;
+    const worker = async () => {
+      while (i < jobs.length && streak < 8) {
+        const j = jobs[i++];
+        try {
+          const t = await translate(j.text, j.to);
+          streak = 0; ok++;
+          // 원문과 똑같으면(이미 영어인 제목 등) 저장 안 함 → 사이트에선 원문이 그대로 보여요
+          if (t && t !== j.text) (done[j.id] = done[j.id] || {})[j.key] = t;
+        } catch (e) { fail++; streak++; }
+        logEl.textContent = `번역하는 중… ${ok + fail}/${jobs.length}` + (fail ? ` (실패 ${fail})` : "");
+        await new Promise((r) => setTimeout(r, 150));
+      }
+    };
+    try {
+      await Promise.all([worker(), worker(), worker()]);
+      const n = Object.keys(done).length;
+      if (n) {
+        logEl.textContent = `번역 ${ok}개 저장하는 중…`;
+        await saveDb((d) => { d.prompts.forEach((p) => { if (done[p.id]) Object.assign(p, done[p.id]); }); }, `번역 채우기: ${n}개`);
+      }
+      const stopped = streak >= 8 ? " 번역기가 막혀서 중간에 멈췄어요. 잠시 뒤 다시 누르면 남은 것만 이어서 채워요." : "";
+      logEl.textContent = `${n}개 글에 번역을 채웠어요.` + (fail ? ` 실패 ${fail}칸.` : "") + stopped;
+      toast(n ? "번역을 저장했어요" : "저장할 번역이 없었어요", !!stopped);
+      if (cur && done[cur.id]) edit(db.prompts.find((p) => p.id === cur.id));
+      renderList();
+    } catch (err) {
+      logEl.textContent = "번역 저장 실패: " + err.message;
+      toast("번역 저장 실패: " + err.message, true);
+    } finally { busy = false; syncBulk(); }
+  });
+
   $("#bulkDelete").addEventListener("click", async () => {
     const ids = [...selected];
     if (!ids.length || busy) return;
@@ -381,6 +437,7 @@
     cur = p
       ? { ...p, isNew: false, imgs: (p.images || []).map((src) => ({ src, url: rawUrl(src) })), sections: (p.sections || []).map((s) => ({ ...s })) }
       : { isNew: true, id: "p-" + Date.now().toString(36), title: "", tags: [], date: today(), memo: "", setting: "", imgs: [], sections: [{ name: "베이스", text: "" }, { name: "네거티브", text: "" }] };
+    if (p) { const i = shown.indexOf(p.id); cur.nextHint = i >= 0 ? shown[i + 1] || null : null; }
     const imp = document.getElementById("importer");
     if (imp) imp.hidden = true;
     document.getElementById("editor").hidden = false;
@@ -445,10 +502,41 @@
     }
     renderImgs();
   });
-  $("#fFiles").addEventListener("change", (e) => {
-    for (const f of e.target.files) cur.imgs.push({ file: f, url: URL.createObjectURL(f) });
-    e.target.value = "";
+  function addFiles(files) {
+    const imgs = [...files].filter((f) => f.type.startsWith("image/"));
+    if (!cur || !imgs.length) return 0;
+    for (const f of imgs) cur.imgs.push({ file: f, url: URL.createObjectURL(f) });
     renderImgs();
+    return imgs.length;
+  }
+  $("#fFiles").addEventListener("change", (e) => {
+    addFiles(e.target.files);
+    e.target.value = "";
+  });
+  // 편집기 어디에든 끌어다 놓으면 그림 추가
+  const editorEl = document.getElementById("editor"), zone = $("#imgField");
+  let dragDepth = 0;
+  const hasFiles = (e) => [...(e.dataTransfer && e.dataTransfer.types || [])].includes("Files");
+  editorEl.addEventListener("dragenter", (e) => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; zone.classList.add("over"); });
+  editorEl.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+  editorEl.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; zone.classList.remove("over"); } });
+  editorEl.addEventListener("drop", (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dragDepth = 0; zone.classList.remove("over");
+    const n = addFiles(e.dataTransfer.files);
+    if (n) toast(`그림 ${n}장을 넣었어요. 저장해야 올라가요`);
+  });
+  // 편집기 밖에 떨어뜨려도 브라우저가 그림을 열어 버리지 않게
+  window.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener("drop", (e) => { if (hasFiles(e)) e.preventDefault(); });
+  // Ctrl+V로 붙여넣기 (글씨 칸에 붙여넣을 땐 그림만 따로 처리)
+  document.addEventListener("paste", (e) => {
+    if (!cur || editorEl.hidden) return;
+    const files = [...(e.clipboardData && e.clipboardData.files || [])];
+    if (!files.length) return;
+    e.preventDefault();
+    const n = addFiles(files);
+    if (n) toast(`그림 ${n}장을 붙여넣었어요. 저장해야 올라가요`);
   });
 
   function readSections() {
@@ -492,8 +580,28 @@
     $("#saveBtn").disabled = on; $("#deleteBtn").disabled = on;
     $("#saveBtn").textContent = on ? label || "올리는 중…" : "저장하고 올리기";
   }
-  $("#saveBtn").addEventListener("click", async () => {
+  // 목록에서 지금 글 다음에 오는 글
+  function nextId() {
+    if (!cur || cur.isNew) return null;
+    const i = shown.indexOf(cur.id);
+    if (i >= 0) return shown[i + 1] || null;
+    return cur.nextHint || null; // (그림 없는 글만 보기에서 방금 저장해 목록에서 빠진 경우)
+  }
+  function syncNext() {
+    const has = !!nextId();
+    const nb = $("#saveNextBtn"), sb = $("#skipBtn");
+    if (nb) nb.hidden = !has;
+    if (sb) sb.hidden = !has;
+  }
+  $("#saveBtn").addEventListener("click", () => save(false));
+  $("#saveNextBtn").addEventListener("click", () => save(true));
+  $("#skipBtn").addEventListener("click", () => {
+    const id = nextId(), p = id && db.prompts.find((q) => q.id === id);
+    if (p) edit(p);
+  });
+  async function save(goNext) {
     if (busy) return;
+    const nextAfter = goNext ? nextId() : null;  // 저장 전에 미리 정해 두기
     readSections();
     const title = $("#fTitle").value.trim();
     if (!title) return toast("제목을 넣어 주세요", true);
@@ -537,12 +645,18 @@
       // 3) 뺀 이미지는 저장소에서도 지우기
       for (const path of removed) await deleteFile(path, `이미지 삭제: ${title}`);
 
-      toast("저장했어요! 사이트에는 1~2분 뒤 반영돼요");
-      edit(db.prompts.find((p) => p.id === entry.id));
+      const nextP = nextAfter && db.prompts.find((p) => p.id === nextAfter);
+      if (nextP) {
+        toast(`'${title}' 저장했어요 → 다음 글`);
+        edit(nextP);
+      } else {
+        toast("저장했어요! 사이트에는 1~2분 뒤 반영돼요");
+        edit(db.prompts.find((p) => p.id === entry.id));
+      }
     } catch (e) {
       toast("저장 실패: " + e.message, true);
     } finally { setBusy(false); }
-  });
+  }
 
   $("#deleteBtn").addEventListener("click", async () => {
     if (busy || cur.isNew) return;

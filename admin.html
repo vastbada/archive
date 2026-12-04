@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>관리자 · Prompt Archive</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="admin.css?v=1205b">
+  <link rel="stylesheet" href="admin.css?v=1205c">
 </head>
 <body>
   <header class="bar">
@@ -38,6 +38,7 @@
         <button class="btn primary wide" id="newBtn">＋ 새 프롬프트</button>
         <button class="btn wide" id="importBtn">노션에서 가져오기</button>
         <input id="filter" placeholder="목록 검색 (제목, 태그, 01-50, 날짜…)">
+        <label class="check noimg-only"><input type="checkbox" id="noImgOnly"> 그림 없는 글만 보기 <small id="noImgCount"></small></label>
         <div class="bulk">
           <button class="btn small" id="bulkToggle">여러 개 선택</button>
           <span class="bulk-tools" id="bulkTools" hidden>
@@ -46,6 +47,7 @@
             <button class="btn small" id="bulkNone">선택 해제</button>
           </span>
         </div>
+        <button class="btn small wide" id="bulkTrBtn" hidden>선택한 0개 일본어·영어 번역 채우기</button>
         <div class="bulk-date" id="bulkDateRow" hidden>
           <input type="date" id="bulkDate">
           <button class="btn small" id="bulkDateBtn">선택한 0개 날짜 지정</button>
@@ -122,8 +124,9 @@
         <textarea id="fMemo" rows="3" placeholder="사용 팁, 주의할 점, 추가 설명 등"></textarea>
       </label>
 
-      <div class="field">
-        <span class="lbl">이미지 <small>첫 번째가 썸네일 · ◀ ▶로 순서 바꾸기</small></span>
+      <div class="field dropzone" id="imgField">
+        <span class="lbl">이미지 <small>첫 번째가 썸네일 · ◀ ▶로 순서 바꾸기 · 그림을 끌어다 놓거나 Ctrl+V로 붙여넣기</small></span>
+        <div class="drop-hint">여기에 놓으면 추가돼요</div>
         <div class="imgs" id="imgs"></div>
         <div class="img-add">
           <input type="file" id="fFiles" accept="image/*" multiple>
@@ -145,6 +148,8 @@
 
       <div class="actions sticky">
         <button class="btn primary" id="saveBtn">저장하고 올리기</button>
+        <button class="btn" id="saveNextBtn" hidden>저장하고 다음 글로 →</button>
+        <button class="btn ghost" id="skipBtn" hidden title="저장하지 않고 다음 글 열기">건너뛰기</button>
         <button class="btn danger" id="deleteBtn" hidden>삭제</button>
       </div>
     </section>
@@ -176,7 +181,7 @@
 
   <div class="toast" id="toast"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="admin.js?v=1205b"></script>
-  <script src="importer.js?v=1205b"></script>
+  <script src="admin.js?v=1205c"></script>
+  <script src="importer.js?v=1205c"></script>
 </body>
 </html>

@@ -158,3 +158,16 @@ textarea { resize: vertical; line-height: 1.55; }
 .bulk-date[hidden] { display: none; }
 .bulk-date input { flex: 1; min-width: 0; padding: 6px 9px; }
 .bulk-date .btn { flex: none; white-space: nowrap; }
+#bulkTrBtn[hidden] { display: none; }
+.noimg-only { font-size: 12px; color: #5b6774; }
+.noimg-only small { color: #8a95a1; }
+/* 그림 끌어다 놓기 */
+.dropzone { position: relative; border-radius: 12px; transition: background .15s, outline-color .15s; outline: 2px dashed transparent; outline-offset: 4px; }
+.dropzone .drop-hint { display: none; }
+.dropzone.over { background: #eef7fb; outline-color: #7fb4d4; }
+.dropzone.over .drop-hint {
+  display: grid; place-items: center; position: absolute; inset: 0; z-index: 2; border-radius: 12px;
+  font-size: 14px; font-weight: 600; color: #2f6f96; background: rgba(238, 247, 251, .85); pointer-events: none;
+}
+#saveNextBtn[hidden], #skipBtn[hidden] { display: none; }
+.btn.ghost { background: transparent; border-color: transparent; color: #5b6774; }
