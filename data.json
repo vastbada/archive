@@ -1631,7 +1631,6 @@
    ],
    "date": "2026-10-27",
    "images": [
-    "images/n-403fbf697b6b-1.webp",
     "images/n-403fbf697b6b-2.webp"
    ],
    "memo": "",
@@ -1646,9 +1645,8 @@
      "text": "네임만 수정 해주세요"
     }
    ],
-   "from": "notion:151-200",
-   "title_en": "SAME",
-   "title_ja": "同じ"
+   "title_ja": "同じ",
+   "title_en": "SAME"
   },
   {
    "id": "n-cjg5ccad",
