@@ -15,7 +15,7 @@
   // =========================================================
   const I18N = {
     ko: {
-      htmlLang: "ko", all: "All prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "찾고 싶은 키워드를 입력해 보세요.",
+      htmlLang: "ko", all: "Prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "찾고 싶은 키워드를 입력해 보세요.",
       count: (n) => `${n}`,
       search: "검색",
       sortNew: "최신순", sortOld: "오래된순", sortName: "이름순",
@@ -28,10 +28,10 @@
       added: "북마크에 담았어요", removed: "북마크에서 뺐어요",
       copied: (name) => `${name} 복사했어요`, copiedAll: "전체 복사했어요", copiedLink: "링크를 복사했어요",
       untitled: "제목 없음", other: "기타",
-      aBookmark: "북마크", aClose: "닫기", aTheme: "다크/라이트 전환", aTop: "맨 위로",
+      aBookmark: "북마크", aClose: "닫기", aTheme: "다크/라이트 전환", aTop: "맨 위로", aBottom: "맨 아래로",
     },
     ja: {
-      htmlLang: "ja", all: "All prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "キーワードを入力してください。",
+      htmlLang: "ja", all: "Prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "キーワードを入力してください。",
       count: (n) => `${n}`,
       search: "検索",
       sortNew: "新しい順", sortOld: "古い順", sortName: "名前順",
@@ -44,10 +44,10 @@
       added: "ブックマークしました", removed: "ブックマークを外しました",
       copied: (name) => `${name}をコピーしました`, copiedAll: "すべてコピーしました", copiedLink: "リンクをコピーしました",
       untitled: "無題", other: "その他",
-      aBookmark: "ブックマーク", aClose: "閉じる", aTheme: "ダーク/ライト切り替え", aTop: "トップへ",
+      aBookmark: "ブックマーク", aClose: "閉じる", aTheme: "ダーク/ライト切り替え", aTop: "トップへ", aBottom: "一番下へ",
     },
     en: {
-      htmlLang: "en", all: "All prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "Type a keyword to search.",
+      htmlLang: "en", all: "Prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "Type a keyword to search.",
       count: (n) => `${n}`,
       search: "Search",
       sortNew: "Newest", sortOld: "Oldest", sortName: "Name",
@@ -60,7 +60,7 @@
       added: "Added to bookmarks", removed: "Removed from bookmarks",
       copied: (name) => `Copied ${name}`, copiedAll: "Copied everything", copiedLink: "Link copied",
       untitled: "Untitled", other: "Other",
-      aBookmark: "Bookmark", aClose: "Close", aTheme: "Toggle dark/light", aTop: "Back to top",
+      aBookmark: "Bookmark", aClose: "Close", aTheme: "Toggle dark/light", aTop: "Back to top", aBottom: "Go to bottom",
     },
   };
   // 태그·그룹·섹션 이름 번역 (저장은 한국어 그대로, 보여줄 때만 바꿈)
@@ -84,7 +84,9 @@
   };
   let lang = "ko";
   const T = () => I18N[lang];
+  const SHOW = { OUTFIT: "Outfit", CHIBI: "Chibi", MANHWA: "Manhwa" }; // 화면에만 이렇게 보이기
   function w(word) {
+    if (SHOW[word]) return SHOW[word];
     if (lang === "ko") return word;
     if (WORDS[word] && WORDS[word][lang]) return WORDS[word][lang];
     const m = String(word).match(/^캐릭터\s*(\d+)$/);
@@ -171,7 +173,8 @@
     const extra = [...new Set(DATA.flatMap((p) => p.tags))].filter((t) => !known.has(t));
     if (extra.length) groups.push({ label: "기타", tags: extra });
 
-    $("#filters").innerHTML = groups.map((g) => {
+    const none = !Object.values(state.sel).some(Boolean);
+    $("#filters").innerHTML = `<button class="opt opt-all ${none ? "on" : ""}" data-all>All</button>` + groups.map((g) => {
       const pool = base().filter((p) => matches(p, g.label));
       const opts = g.tags.map((t) => {
         const n = pool.filter((p) => p.tags.includes(t)).length;
@@ -273,6 +276,7 @@
     $("#closeBtn").setAttribute("aria-label", T().aClose);
     $("#themeBtn").setAttribute("aria-label", T().aTheme);
     $("#toTop").setAttribute("aria-label", T().aTop);
+    $("#toBottom").setAttribute("aria-label", T().aBottom);
     $("#searchBtn").setAttribute("aria-label", T().search);
     $("#langCode").textContent = lang.toUpperCase();
     document.querySelectorAll("#langMenu button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
@@ -333,6 +337,7 @@
   }
   $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
   $("#filters").addEventListener("click", (e) => {
+    if (e.target.closest("[data-all]")) { state.sel = {}; render(); return; }
     const b = e.target.closest("[data-t]");
     if (!b) return;
     const g = b.dataset.g, t = b.dataset.t;
@@ -361,10 +366,18 @@
     location.href = location.pathname;
   });
   // 맨 위로 버튼
-  const toTop = $("#toTop");
-  const syncTop = () => { toTop.hidden = window.scrollY < 500; };
+  // 맨 위로 / 맨 아래로 버튼
+  const toTop = $("#toTop"), toBottom = $("#toBottom");
+  const syncTop = () => {
+    const end = document.documentElement.scrollHeight - window.innerHeight;
+    toTop.hidden = window.scrollY < 500;
+    toBottom.hidden = end < 800 || end - window.scrollY < 500;
+  };
   window.addEventListener("scroll", syncTop, { passive: true });
+  window.addEventListener("resize", syncTop);
+  new ResizeObserver(syncTop).observe(document.body);
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  toBottom.addEventListener("click", () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }));
   syncTop();
   $("#mThumbs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-img]");

@@ -302,6 +302,63 @@
   });
   $("#newBtn").addEventListener("click", () => edit(null));
 
+  // ---------- 자동 번역 (무료 번역기: 구글 → 안 되면 MyMemory) ----------
+  async function translate(text, to) {
+    text = String(text || "").trim();
+    if (!text) return "";
+    try {
+      const u = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + to + "&dt=t&q=" + encodeURIComponent(text);
+      const r = await fetch(u);
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      const out = (j[0] || []).map((x) => x[0]).join("").trim();
+      if (out) return out;
+      throw new Error("empty");
+    } catch (e) {
+      const u = "https://api.mymemory.translated.net/get?langpair=ko|" + to + "&q=" + encodeURIComponent(text.slice(0, 480));
+      const r = await fetch(u);
+      const j = await r.json();
+      const out = (j.responseData && j.responseData.translatedText || "").trim();
+      if (!out || j.responseStatus != 200) throw new Error("번역기에 연결하지 못했어요");
+      return out;
+    }
+  }
+  // onlyEmpty: 비어 있는 칸만 채우기
+  async function autoTranslate(onlyEmpty) {
+    const jobs = [], forId = cur && cur.id;
+    for (const [src, ja, en] of [["#fTitle", "#fTitleJa", "#fTitleEn"], ["#fMemo", "#fMemoJa", "#fMemoEn"]]) {
+      const text = $(src).value.trim();
+      if (!text) continue;
+      for (const [sel, to] of [[ja, "ja"], [en, "en"]]) {
+        if (onlyEmpty && $(sel).value.trim()) continue;
+        jobs.push(translate(text, to).then((t) => { if (cur && cur.id === forId) $(sel).value = t; }));
+      }
+    }
+    if (!jobs.length) return 0;
+    const btn = $("#autoTrBtn");
+    btn.disabled = true; btn.textContent = "번역 중…";
+    try {
+      const res = await Promise.allSettled(jobs);
+      const fail = res.filter((r) => r.status === "rejected").length;
+      if (fail) toast("일부 번역을 못 했어요. 잠시 뒤 다시 눌러 주세요.", true);
+      return res.length - fail;
+    } finally { btn.disabled = false; btn.textContent = "한글 → 日本語 · English 자동 번역"; }
+  }
+  $("#autoTrBtn").addEventListener("click", async () => {
+    const hasAny = ["#fTitleJa", "#fTitleEn", "#fMemoJa", "#fMemoEn"].some((s) => $(s).value.trim());
+    if (hasAny && !confirm("이미 적힌 번역도 새로 번역한 걸로 바꿀까요?")) return;
+    if (!$("#fTitle").value.trim() && !$("#fMemo").value.trim()) { toast("먼저 한국어 제목이나 메모를 적어 주세요.", true); return; }
+    const n = await autoTranslate(false);
+    if (n) toast("번역을 채웠어요. 어색한 곳은 고쳐 주세요.");
+  });
+  for (const sel of ["#fTitle", "#fMemo"]) {
+    $(sel).addEventListener("change", async () => {
+      if (!$(sel).value.trim()) return;
+      const n = await autoTranslate(true);
+      if (n) document.querySelector(".trans").open = true;
+    });
+  }
+
   // ---------- 편집기 ----------
   function edit(p) {
     cur = p

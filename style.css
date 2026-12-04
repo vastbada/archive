@@ -212,7 +212,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 /* 필터: 카드 안 한 줄짜리 가로 띠 (넘치면 옆으로 밀기) */
 .filter-card {
-  display: flex; align-items: center; gap: 6px; margin-top: 0; padding: 4px 4px 4px 2px;
+  display: flex; align-items: center; gap: 6px; margin: 12px auto 0; padding: 4px 4px 4px 2px;
+  width: fit-content; max-width: 100%;
   background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
 }
 .filters {
@@ -220,8 +221,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .filters::-webkit-scrollbar { display: none; }
-.fgroup { flex: none; display: flex; align-items: center; gap: 5px; padding: 0 12px; border-left: 1px solid var(--line); }
-.fgroup:first-child { border-left: 0; }
+.fgroup { flex: none; display: flex; align-items: center; gap: 5px; padding: 0 10px; }
+.fgroup + .fgroup { margin-left: 8px; }
 .flabel {
   display: flex; align-items: center; gap: 6px; margin-right: 2px; white-space: nowrap;
   font-size: 12px; font-weight: 600; color: var(--text-2);
@@ -239,6 +240,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .opt:hover { border-color: var(--sky-line); color: var(--text); }
 .opt.on { background: var(--sky-soft); border-color: var(--sky); color: var(--sky-deep); font-weight: 600; }
 .opt.on small { color: var(--sky-deep); }
+.opt-all { flex: none; margin: 0 4px 0 6px; font-weight: 600; }
 
 /* 초기화: 같은 줄 맨 끝 */
 .reset {
@@ -252,7 +254,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 .reset-m { display: none; }
 /* 결과 줄: 작은 제목 + 개수 + 정렬 */
-.result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 24px 2px 0; }
+.result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 6px 2px 0; }
 .result-bar .select { margin-left: auto; }
 .result-bar h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .result-bar .count {
@@ -271,8 +273,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 
 /* 맨 위로 */
+.scroll-btns { position: fixed; right: 24px; bottom: 28px; z-index: 30; display: flex; flex-direction: column; gap: 8px; }
 .to-top {
-  position: fixed; right: 24px; bottom: 28px; z-index: 30;
   width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
   display: grid; place-items: center; color: var(--sky-deep);
   background: var(--surface); border: 1px solid var(--sky-line); box-shadow: var(--shadow-hover);
@@ -428,8 +430,9 @@ dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(6px); }
   .filter-card .reset { display: none; }
   .reset-m { display: inline-flex; padding: 5px 10px; font-size: 12px; }
   .reset-m[hidden] { display: none; }
-  .result-bar { margin-top: 20px; }
-  .to-top { right: 16px; bottom: 20px; width: 42px; height: 42px; }
+  .result-bar { margin-top: 2px; }
+  .scroll-btns { right: 16px; bottom: 20px; }
+  .to-top { width: 42px; height: 42px; }
   .m-body { grid-template-columns: 1fr; }
   .m-info { padding: 6px 18px 20px; max-height: none; }
   dialog { overflow-y: auto; border-radius: 22px; }
