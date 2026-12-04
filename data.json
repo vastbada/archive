@@ -1905,11 +1905,12 @@
    "tags": [
     "세로",
     "1",
-    "v5"
+    "v5",
+    "OUTFIT"
    ],
-   "date": "",
+   "date": "2026-11-11",
    "images": [
-    "images/n-414fbf697b6b-1.webp"
+    "images/n-s3cb0m69-mx94296f1.webp"
    ],
    "memo": "",
    "setting": "",
@@ -1922,8 +1923,7 @@
      "name": "네거티브",
      "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, text, watermark, signature, comic, panel, 2::earrings ::, extra people, yellow tint, blue, pink, stickers, chibi, detailed background, snake, roses, cherries, hair ribbon, hair bow, orange tiger, gold, yellow"
     }
-   ],
-   "from": "notion:151-200"
+   ]
   },
   {
    "id": "n-iv1ptp3k",
