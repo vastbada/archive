@@ -141,3 +141,13 @@ textarea { resize: vertical; line-height: 1.55; }
 .imp-db li.dup { opacity: .45; }
 .imp-track { height: 8px; background: #eef1f4; border-radius: 99px; overflow: hidden; margin: 8px 0; }
 .imp-bar { height: 100%; width: 0; background: #2a8fb0; transition: width .3s; }
+.imp-db li .fill { font-style: normal; font-size: 10px; color: #fff; background: #2a8fb0; padding: 1px 6px; border-radius: 99px; margin-left: 4px; }
+
+/* 여러 개 선택 */
+.bulk { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.bulk-tools { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.bulk-tools[hidden] { display: none; }
+#bulkDelete { margin-left: 0; }
+.list li .pick { width: auto; flex: none; margin: 0; }
+.list.selecting li { cursor: default; }
+.list li.sel { background: #fdecea; }

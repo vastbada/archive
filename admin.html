@@ -38,6 +38,15 @@
         <button class="btn primary wide" id="newBtn">＋ 새 프롬프트</button>
         <button class="btn wide" id="importBtn">노션에서 가져오기</button>
         <input id="filter" placeholder="목록 검색">
+        <div class="bulk">
+          <button class="btn small" id="bulkToggle">여러 개 선택</button>
+          <span class="bulk-tools" id="bulkTools" hidden>
+            <button class="btn small" id="bulkNotion">노션에서 가져온 글 전체</button>
+            <button class="btn small" id="bulkNone">선택 해제</button>
+          </span>
+        </div>
+        <button class="btn danger wide" id="bulkDelete" hidden>선택한 0개 삭제</button>
+        <p class="hint" id="bulkLog" hidden></p>
       </div>
       <ul class="list" id="list"></ul>
       <section class="stats" id="statsBox">

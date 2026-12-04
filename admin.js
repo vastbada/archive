@@ -192,8 +192,10 @@
     const items = [...db.prompts]
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       .filter((p) => !q || (p.title + " " + (p.tags || []).join(" ")).toLowerCase().includes(q));
+    $("#list").classList.toggle("selecting", selecting);
     $("#list").innerHTML = items.map((p) => `
-      <li data-id="${esc(p.id)}" class="${cur && cur.id === p.id ? "on" : ""}">
+      <li data-id="${esc(p.id)}" class="${!selecting && cur && cur.id === p.id ? "on" : ""} ${selecting && selected.has(p.id) ? "sel" : ""}">
+        ${selecting ? `<input type="checkbox" class="pick" ${selected.has(p.id) ? "checked" : ""}>` : ""}
         ${p.images && p.images[0] ? `<img src="${esc(rawUrl(p.images[0]))}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
         <div style="min-width:0"><div class="t">${esc(p.title)}</div><div class="s">${esc(p.date || "")} · ${esc((p.tags || []).join(" "))}</div></div>
       </li>`).join("") || `<li class="s">항목이 없어요</li>`;
@@ -201,7 +203,74 @@
   $("#filter").addEventListener("input", renderList);
   $("#list").addEventListener("click", (e) => {
     const li = e.target.closest("li[data-id]");
-    if (li) edit(db.prompts.find((p) => p.id === li.dataset.id));
+    if (!li) return;
+    if (selecting) {
+      const id = li.dataset.id;
+      selected.has(id) ? selected.delete(id) : selected.add(id);
+      renderList(); syncBulk(); return;
+    }
+    edit(db.prompts.find((p) => p.id === li.dataset.id));
+  });
+
+  // ---------- 여러 개 선택 · 한 번에 삭제 ----------
+  let selecting = false;
+  const selected = new Set();
+  function syncBulk() {
+    $("#bulkTools").hidden = !selecting;
+    $("#bulkToggle").textContent = selecting ? "선택 끝내기" : "여러 개 선택";
+    $("#bulkDelete").hidden = !selecting;
+    $("#bulkDelete").textContent = `선택한 ${selected.size}개 삭제`;
+    $("#bulkDelete").disabled = !selected.size || busy;
+  }
+  $("#bulkToggle").addEventListener("click", () => {
+    selecting = !selecting; selected.clear(); renderList(); syncBulk();
+  });
+  $("#bulkNotion").addEventListener("click", () => {
+    db.prompts.filter((p) => String(p.from || "").startsWith("notion:")).forEach((p) => selected.add(p.id));
+    renderList(); syncBulk();
+  });
+  $("#bulkNone").addEventListener("click", () => { selected.clear(); renderList(); syncBulk(); });
+  $("#bulkDelete").addEventListener("click", async () => {
+    const ids = [...selected];
+    if (!ids.length || busy) return;
+    if (!confirm(`${ids.length}개를 삭제할까요? 그림도 같이 지워지고, 되돌릴 수 없어요.`)) return;
+    const logEl = $("#bulkLog");
+    busy = true; syncBulk(); logEl.hidden = false; logEl.textContent = "삭제하는 중…";
+    try {
+      // 커밋 한 번으로: data.json 고치고 그림 파일들 지우기
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await loadDb();
+        const next = JSON.parse(JSON.stringify(db));
+        const gone = next.prompts.filter((p) => selected.has(p.id));
+        next.prompts = next.prompts.filter((p) => !selected.has(p.id));
+        const imgs = gone.flatMap((p) => p.images || []);
+        const blob = await gh("git/blobs", { method: "POST", body: JSON.stringify({ content: textToB64(JSON.stringify(next, null, 1) + "\n"), encoding: "base64" }) });
+        const ref = await gh(`git/ref/heads/${encodeURIComponent(cfg.branch)}?_=${Date.now()}`);
+        const headCommit = await gh(`git/commits/${ref.object.sha}`);
+        const tree = await gh("git/trees", { method: "POST", body: JSON.stringify({
+          base_tree: headCommit.tree.sha,
+          tree: [{ path: "data.json", mode: "100644", type: "blob", sha: blob.sha },
+                 ...imgs.map((path) => ({ path, mode: "100644", type: "blob", sha: null }))],
+        }) });
+        const commit = await gh("git/commits", { method: "POST", body: JSON.stringify({ message: `여러 개 삭제: ${gone.length}개`, tree: tree.sha, parents: [ref.object.sha] }) });
+        try {
+          await gh(`git/refs/heads/${encodeURIComponent(cfg.branch)}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
+          db = next; dbSha = blob.sha; // 새 data.json 의 버전 번호 = 방금 만든 blob
+          rememberSave();
+          logEl.textContent = `${gone.length}개 삭제했어요. 사이트에는 1~2분 뒤 반영돼요.`;
+          toast(`${gone.length}개 삭제했어요`);
+          break;
+        } catch (err) {
+          if ((err.status === 422 || err.status === 409) && attempt < 2) { await wait(2000); continue; }
+          throw err;
+        }
+      }
+      selected.clear(); selecting = false;
+      renderList(); edit(null);
+    } catch (err) {
+      logEl.textContent = "삭제 실패: " + err.message;
+      toast("삭제 실패: " + err.message, true);
+    } finally { busy = false; syncBulk(); }
   });
   $("#newBtn").addEventListener("click", () => edit(null));
 
