@@ -119,3 +119,25 @@ textarea { resize: vertical; line-height: 1.55; }
 .top-paths li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 2px; border-bottom: 1px solid #f0f2f5; }
 .top-paths li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gap-top { margin-top: 14px; }
+
+/* 노션 가져오기 */
+.importer[hidden], .editor[hidden] { display: none; }
+.imp-steps { margin: 0 0 14px; padding-left: 20px; color: #4b5563; line-height: 1.8; font-size: 13px; }
+#impFiles { border: 1px dashed #c2ccd6; padding: 14px; margin-bottom: 12px; }
+.imp-summary { font-size: 13px; margin: 4px 0 12px; }
+.warn { color: #c4413a; }
+.imp-list { max-height: 52vh; overflow-y: auto; border: 1px solid #e1e6eb; border-radius: 10px; margin-bottom: 12px; }
+.imp-list:empty { display: none; }
+.imp-db { border-bottom: 1px solid #eef1f4; }
+.imp-db summary { cursor: pointer; padding: 9px 12px; background: #f7f9fa; font-weight: 600; }
+.imp-db summary label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; }
+.imp-db summary input { width: auto; }
+.imp-db summary small { color: #7b8794; font-weight: 400; margin-left: 6px; }
+.imp-db ul { list-style: none; margin: 0; padding: 4px 8px; }
+.imp-db li { display: grid; grid-template-columns: 20px minmax(0, 1.4fr) 1fr 70px minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px 4px; font-size: 12px; border-bottom: 1px solid #f3f5f7; }
+.imp-db li input { width: auto; }
+.imp-db li .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imp-db li .g { color: #7b8794; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imp-db li.dup { opacity: .45; }
+.imp-track { height: 8px; background: #eef1f4; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+.imp-bar { height: 100%; width: 0; background: #2a8fb0; transition: width .3s; }

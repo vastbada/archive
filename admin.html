@@ -36,6 +36,7 @@
     <aside class="listcol">
       <div class="list-top">
         <button class="btn primary wide" id="newBtn">＋ 새 프롬프트</button>
+        <button class="btn wide" id="importBtn">노션에서 가져오기</button>
         <input id="filter" placeholder="목록 검색">
       </div>
       <ul class="list" id="list"></ul>
@@ -129,9 +130,35 @@
         <button class="btn danger" id="deleteBtn" hidden>삭제</button>
       </div>
     </section>
+
+    <section class="panel importer" id="importer" hidden>
+      <div class="ed-head">
+        <h2>노션에서 가져오기</h2>
+        <button class="btn small" id="impClose">닫기</button>
+      </div>
+      <ol class="imp-steps">
+        <li>노션에서 <b>Bada's prompts</b> 페이지 → 오른쪽 위 <b>•••</b> → <b>내보내기</b></li>
+        <li>형식 <b>Markdown & CSV</b>, <b>하위 페이지 포함</b> 켜기 → 내보내기 → zip 받기</li>
+        <li>받은 zip 을 아래에 넣기 (여러 개로 나뉘어 받았으면 전부 같이)</li>
+      </ol>
+      <input type="file" id="impFiles" accept=".zip" multiple>
+      <p class="imp-summary" id="impSummary">zip 을 넣으면 여기에 미리보기가 나와요. 올리기 전에는 아무것도 바뀌지 않아요.</p>
+      <div class="imp-list" id="impList"></div>
+      <label class="check"><input type="checkbox" id="impKeep"> 그림 원본 그대로 올리기 (기본은 가볍게 줄여서 올려요)</label>
+      <div class="imp-progress" id="impProgress" hidden>
+        <div class="imp-track"><div class="imp-bar" id="impBar"></div></div>
+        <p class="hint" id="impLog"></p>
+        <p class="hint">다 올라갈 때까지 이 창을 닫지 마세요. 300개 정도면 5~10분 걸려요.</p>
+      </div>
+      <div class="actions sticky">
+        <button class="btn primary" id="impGo" disabled>올릴 항목을 골라 주세요</button>
+      </div>
+    </section>
   </div>
 
   <div class="toast" id="toast"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="admin.js"></script>
+  <script src="importer.js"></script>
 </body>
 </html>

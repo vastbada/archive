@@ -3,9 +3,9 @@
   const CFG_KEY = "promptArchive.admin";
   const DEFAULT_GROUPS = [
     { label: "방향", tags: ["세로", "가로"] },
-    { label: "버전", tags: ["v5", "v4.5"] },
+    { label: "버전", tags: ["v5", "v4.5", "픽스"], multi: true },
     { label: "인원", tags: ["1", "2"] },
-    { label: "분류", tags: ["OUTFIT"] },
+    { label: "분류", tags: ["OUTFIT", "CHIBI", "MANHWA"], multi: true },
   ];
 
   let cfg = {};
@@ -30,7 +30,18 @@
   const b64ToText = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
   const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const rawUrl = (path) => `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${path.split("/").map(encodeURIComponent).join("/")}`;
-  const groups = () => (db && db.site && db.site.groups) || DEFAULT_GROUPS;
+  const groups = () => mergeGroups(db && db.site && db.site.groups);
+  function mergeGroups(saved) {
+    if (!saved || !saved.length) return DEFAULT_GROUPS;
+    const out = saved.map((g) => ({ ...g, tags: [...g.tags] }));
+    for (const d of DEFAULT_GROUPS) {
+      const g = out.find((x) => x.label === d.label);
+      if (!g) { out.push({ ...d, tags: [...d.tags] }); continue; }
+      for (const t of d.tags) if (!g.tags.includes(t)) g.tags.push(t);
+      if (d.multi) g.multi = true;
+    }
+    return out;
+  }
 
   // ---------- GitHub API ----------
   async function gh(path, opts = {}) {
@@ -199,6 +210,9 @@
     cur = p
       ? { ...p, isNew: false, imgs: (p.images || []).map((src) => ({ src, url: rawUrl(src) })), sections: (p.sections || []).map((s) => ({ ...s })) }
       : { isNew: true, id: "p-" + Date.now().toString(36), title: "", tags: [], date: today(), memo: "", setting: "", imgs: [], sections: [{ name: "베이스", text: "" }, { name: "네거티브", text: "" }] };
+    const imp = document.getElementById("importer");
+    if (imp) imp.hidden = true;
+    document.getElementById("editor").hidden = false;
     $("#edTitle").textContent = cur.isNew ? "새 프롬프트" : "수정하기";
     $("#edId").textContent = "id: " + cur.id;
     $("#fTitle").value = cur.title || "";
@@ -229,8 +243,13 @@
     if (!b) return;
     const g = groups().find((x) => x.label === b.dataset.g), t = b.dataset.t;
     const had = cur.tags.includes(t);
-    cur.tags = cur.tags.filter((x) => !g.tags.includes(x)); // 같은 그룹은 하나만
-    if (!had) cur.tags.push(t);
+    if (g.multi) {
+      // 버전·분류는 여러 개 고를 수 있어요
+      cur.tags = had ? cur.tags.filter((x) => x !== t) : [...cur.tags, t];
+    } else {
+      cur.tags = cur.tags.filter((x) => !g.tags.includes(x)); // 같은 그룹은 하나만
+      if (!had) cur.tags.push(t);
+    }
     renderTags();
   });
 
@@ -445,6 +464,13 @@
 
   // 관리자 페이지를 연 브라우저는 방문자 집계에서 빼기 (내 방문은 안 셈)
   try { localStorage.setItem("skipgc", "t"); } catch (e) {}
+
+  // ---------- 노션 가져오기(importer.js)가 쓰는 것들 ----------
+  window.ArchiveAdmin = {
+    gh, loadDb, prepImage, toast, esc, groups, mergeGroups, bytesToB64, textToB64,
+    get db() { return db; }, get cfg() { return cfg; },
+    afterImport: async () => { await loadDb(); fillSite(); renderList(); edit(null); },
+  };
 
   // ---------- 시작 ----------
   loadCfg();

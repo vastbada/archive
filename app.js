@@ -5,9 +5,9 @@
   const LANG_KEY = "promptArchive.lang";
   const DEFAULT_GROUPS = [
     { label: "방향", tags: ["세로", "가로"] },
-    { label: "버전", tags: ["v5", "v4.5"] },
+    { label: "버전", tags: ["v5", "v4.5", "픽스"], multi: true },
     { label: "인원", tags: ["1", "2"] },
-    { label: "분류", tags: ["OUTFIT"] },
+    { label: "분류", tags: ["OUTFIT", "CHIBI", "MANHWA"], multi: true },
   ];
 
   // =========================================================
@@ -75,6 +75,11 @@
     "베이스": { ja: "ベース", en: "Base" },
     "네거티브": { ja: "ネガティブ", en: "Negative" },
     "의상": { ja: "衣装", en: "Outfit" },
+    "픽스": { ja: "PixAI", en: "PixAI" },
+    "공통": { ja: "共通", en: "Common" },
+    "공용": { ja: "共通", en: "Common" },
+    "남자": { ja: "男性", en: "Male" },
+    "여자": { ja: "女性", en: "Female" },
     "프롬프트": { ja: "プロンプト", en: "Prompt" },
   };
   let lang = "ko";
@@ -354,7 +359,10 @@
     .then((r) => r.json())
     .then((json) => {
       SITE = json.site || {};
-      GROUPS = SITE.groups || DEFAULT_GROUPS;
+      GROUPS = DEFAULT_GROUPS.map((d) => {
+        const g = (SITE.groups || []).find((x) => x.label === d.label);
+        return g ? { ...d, tags: [...new Set([...g.tags, ...d.tags])] } : d;
+      }).concat((SITE.groups || []).filter((g) => !DEFAULT_GROUPS.some((d) => d.label === g.label)));
       DATA = (json.prompts || []).map((p, i) => ({
         ...p,
         id: String(p.id ?? i),
