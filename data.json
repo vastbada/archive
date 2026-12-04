@@ -7015,7 +7015,7 @@
     "1",
     "v5"
    ],
-   "date": "",
+   "date": "2026-12-01",
    "images": [
     "images/n-41bfbf697b6b-1.webp"
    ],
@@ -7030,8 +7030,7 @@
      "name": "네거티브",
      "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, watermark, signature, earrings, extra people, yellow tint, full body, sprocket holes, perforations, film strip holes, arrows, arrow marks, rows of arrows, speech bubble"
     }
-   ],
-   "from": "notion:201-250"
+   ]
   }
  ]
 }
