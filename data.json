@@ -1283,9 +1283,9 @@
     "1",
     "v5"
    ],
-   "date": "",
+   "date": "2026-12-04",
    "images": [
-    "images/n-42cfbf697b6b-1.webp"
+    "images/n-77d4hb97-mx914yz51.webp"
    ],
    "memo": "",
    "setting": "",
@@ -1298,8 +1298,7 @@
      "name": "네거티브",
      "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, watermark, signature, username, comic, extra people, yellow tint, full body, garbled text, extra text, large text, text in the center, text over the body, duplicate text, marks on the shoulder, green dots on the body, barcode, tattoo, sunglasses, eyewear"
     }
-   ],
-   "from": "notion:201-250"
+   ]
   },
   {
    "id": "n-cbkrngyi",
