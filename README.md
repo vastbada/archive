@@ -4,7 +4,7 @@ NAI 프롬프트 아카이브 — GitHub Pages + 관리자 페이지
 
 ```
 index.html   사이트
-style.css    디자인 (LIGHT / DARK, 글꼴 나눔고딕)
+style.css    디자인 (LIGHT / DARK, 글꼴 Pretendard)
 app.js       사이트 동작
 admin.html   관리자 페이지 (+ admin.css, admin.js)
 data.json    프롬프트 목록 (관리자 페이지가 알아서 고쳐 줌)

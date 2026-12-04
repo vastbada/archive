@@ -141,10 +141,11 @@
         images.push(...found);
       }
     }
-    const nTags = String(row["태그"] || "").split(",").map((t) => t.trim()).filter(Boolean);
+    const nTags = String(row["태그"] ?? row["Tags"] ?? "").split(",").map((t) => t.trim()).filter(Boolean);
     const tags = [];
     for (const t of nTags) { const m = TAG_MAP[t]; if (m && !tags.includes(m)) tags.push(m); }
-    if (DB_TAG[dbName] && !tags.includes(DB_TAG[dbName])) tags.push(DB_TAG[dbName]);
+    const extra = DB_TAG[dbName] || (/치비|chibi/i.test(dbName) ? "CHIBI" : /만화|manhwa|comic/i.test(dbName) ? "MANHWA" : null);
+    if (extra && !tags.includes(extra)) tags.push(extra);
     const idm = md && base(md).match(ID_FIND);
     return {
       db: dbName, title, tags, images,
@@ -199,7 +200,17 @@
       ${nSkip ? ` · 이미 올림 ${nSkip}개 (건너뜀)` : ""}
       ${noImg ? ` · <span class="warn">그림 못 찾은 글 ${noImg}개</span>` : ""}
       <br><small class="hint">zip 안: 페이지 ${st.md}개 · 표(csv) ${st.csv}개 · 그림 파일 ${st.img}장${st.img === 0 ? ` — <span class="warn">그림 파일이 아예 없어요. 노션 내보내기에서 '파일과 이미지 포함'을 켜고 다시 받아 주세요.</span>` : ""}</small>`;
-    $("#impList").innerHTML = [...byDb].map(([name, list]) => `
+    const sample = zipSample ? `
+      <details class="imp-db imp-debug">
+        <summary>zip 구조 보기 <small>사진을 못 찾을 때 이 부분을 펼쳐서 스크린샷 보내 주세요</small></summary>
+        <pre>${esc([
+          "[표] " + zipSample.csv.join("\n[표] "),
+          "[페이지] " + zipSample.md.join("\n[페이지] "),
+          "[그림] " + zipSample.img.join("\n[그림] "),
+          zipSample.miss.length ? "[못 찾음] " + zipSample.miss.join("\n[못 찾음] ") : "",
+        ].join("\n"))}</pre>
+      </details>` : "";
+    $("#impList").innerHTML = sample + [...byDb].map(([name, list]) => `
       <details class="imp-db" open>
         <summary><label><input type="checkbox" data-db="${esc(name)}" ${list.some((e) => e.pick) ? "checked" : ""}> ${esc(name)}</label> <small>${list.length}개</small></summary>
         <ul>${list.map((e) => `
@@ -215,6 +226,7 @@
   }
   function picked() { return entries.filter((e) => e.pick && e.mode !== "skip"); }
   let zipStats = { md: 0, csv: 0, img: 0 };
+  let zipSample = null;
   function updateCount() {
     const n = picked().length;
     $("#impGo").textContent = n ? `${n}개 올리기` : "올릴 항목을 골라 주세요";
@@ -399,41 +411,79 @@
     const mdPaths = paths.filter((p) => /\.md$/i.test(p));
     const csvPaths = paths.filter((p) => /\.csv$/i.test(p));
     const imgSet = new Set(paths.filter((p) => IMG_RE.test(p)));
+    // 표 파일: 같은 데이터베이스의 "이름 id.csv" 와 "이름 id_all.csv" 중 _all 우선
+    // (이름이 같은 데이터베이스끼리 섞이지 않게 노션 id 까지 포함해서 구분)
     const csvByDb = new Map();
     for (const p of csvPaths) {
-      const key = dir(p) + "/" + strip(base(p));
+      const key = p.replace(/_all\.csv$/i, ".csv");
       if (!csvByDb.has(key) || /_all\.csv$/i.test(p)) csvByDb.set(key, p);
     }
+    // 폴더 구조와 상관없이: 모든 페이지를 제목으로 색인
+    const mdByName = new Map();
+    for (const p of mdPaths) {
+      const k = loose(strip(base(p)));
+      if (!mdByName.has(k)) mdByName.set(k, []);
+      mdByName.get(k).push(p);
+    }
+    const mdText = new Map();
+    const textOf = async (p) => { if (!mdText.has(p)) mdText.set(p, (await files.get(p).async("string")).normalize("NFC")); return mdText.get(p); };
+    const squash = (t) => String(t || "").normalize("NFC").replace(/<br\s*\/?>/gi, " ").replace(/\s+/g, "");
+
+    // 데이터베이스 진짜 이름: 상위 페이지의 링크 글자 ([2인실](Untitled%20abc.csv) 같은 것)
+    const linkName = new Map();
+    for (const p of mdPaths) {
+      const t = await textOf(p);
+      if (!/\.csv/i.test(t)) continue;
+      for (const m of t.matchAll(/\[([^\]]+)\]\(([^)]+?\.csv)\)/gi)) {
+        const label = m[1].replace(/^\//, "").trim();
+        if (label) linkName.set(base(safeDecode(m[2])).normalize("NFC").replace(/_all\.csv$/i, ".csv"), label);
+      }
+    }
     const out = [], usedMd = new Set();
-    for (const [, csvPath] of csvByDb) {
-      const dbName = strip(base(csvPath));
+    for (const [key, csvPath] of csvByDb) {
+      const dbName = linkName.get(base(key)) || strip(base(csvPath));
       const rows = parseCSV(await files.get(csvPath).async("string"));
-      if (!rows.length || !("이름" in rows[0] || "Name" in rows[0])) continue;
-      const parent = dir(csvPath);
-      // 이 데이터베이스 폴더 아래 어디에 있든 (페이지마다 폴더가 있는 형식도)
-      const pageMds = mdPaths.filter((p) => {
-        if (!p.startsWith(parent + "/")) return false;
-        const segs = p.slice(parent.length + 1).split("/");
-        return segs.length >= 2 && strip(segs[0]) === dbName;
-      });
+      if (!rows.length) continue;
+      const titleKey = ["이름", "Name", "제목", "Title"].find((k) => k in rows[0]) || Object.keys(rows[0])[0];
       const seen = new Map();
       for (const row of rows) {
-        const title = (row["이름"] ?? row["Name"] ?? "").trim().normalize("NFC");
+        const title = String(row[titleKey] ?? "").trim().normalize("NFC");
         if (!title) continue;
-        const md = pageMds.find((p) => !usedMd.has(p) && sameName(strip(base(p)), title));
+        // 1) 같은 제목 페이지들  2) 이름이 잘린 경우
+        let cands = (mdByName.get(loose(title)) || []).filter((p) => !usedMd.has(p));
+        if (!cands.length) {
+          for (const [k, list] of mdByName) if (k.length >= 20 && loose(title).startsWith(k)) cands.push(...list.filter((p) => !usedMd.has(p)));
+        }
+        let md = null;
+        if (cands.length === 1) md = cands[0];
+        else if (cands.length > 1) {
+          // 같은 데이터베이스 폴더 쪽을 먼저, 그다음 프롬 내용이 같은 페이지
+          const inDb = cands.filter((p) => p.split("/").some((seg) => strip(seg) === dbName));
+          const pool = inDb.length ? inDb : cands;
+          const want = squash(row["프롬"]).slice(0, 40);
+          if (want) for (const p of pool) { if (squash(await textOf(p)).includes(want)) { md = p; break; } }
+          if (!md) md = pool[0];
+        }
         if (md) usedMd.add(md);
         const nth = (seen.get(title) || 0) + 1; seen.set(title, nth);
-        out.push(await makeEntry({ dbName, title, row, md, files, imgSet, nth }));
+        out.push(await makeEntry({ dbName, title, row, md, files, imgSet, nth, mdText: md ? await textOf(md) : undefined }));
       }
     }
     if (!out.length) {
       for (const md of mdPaths) {
-        const text = await files.get(md).async("string");
+        const text = await textOf(md);
         const props = parseMdProps(text);
         if (!props["프롬"] && !props["태그"]) continue;
         out.push(await makeEntry({ dbName: strip(base(dir(md))), title: props.title || strip(base(md)), row: props, md, files, imgSet, mdText: text }));
       }
     }
+    // 문제 찾기용: zip 구조 예시
+    zipSample = {
+      csv: csvPaths.slice(0, 20),
+      md: mdPaths.slice(0, 6),
+      img: [...imgSet].slice(0, 6),
+      miss: out.filter((e) => !e.images.length).slice(0, 5).map((e) => `${e.db} / ${e.title}`),
+    };
     return out;
   }
 
