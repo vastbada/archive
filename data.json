@@ -7006,31 +7006,6 @@
     }
    ],
    "from": "notion:만화"
-  },
-  {
-   "id": "n-41bfbf697b6b",
-   "title": "film📸",
-   "tags": [
-    "세로",
-    "1",
-    "v5"
-   ],
-   "date": "2026-12-01",
-   "images": [
-    "images/n-41bfbf697b6b-1.webp"
-   ],
-   "memo": "",
-   "setting": "",
-   "sections": [
-    {
-     "name": "베이스",
-     "text": "2::photo contact sheet, four photo frames arranged in a 2x2 grid on a plain solid black background, wide black gaps between the frames ::, 2::above each frame only, a short line of tiny orange film edge lettering reading \"FILM 400\" on the left and a single small orange frame number on the right, nothing on the sides or the bottom ::, the same character in all four frames, identical hairstyle, hair color and eye color in every frame, upper body, straight-on, plain white wall background inside the frames, harsh direct flash lighting, a hard shadow on the wall behind, black leather jacket over a white ribbed tank top, a thin silver chain necklace, silver rings, 2::top left frame: winking with the tongue out, one hand making a peace sign next to the eye, cute, playful ::, 2::top right frame: resting the chin on the back of one hand, head tilted to the side, looking at the viewer, lips slightly parted ::, 2::bottom left frame: thumb dragging across the lower lip, heavy-lidded stare at the viewer, the jacket slipping off one shoulder ::, 2::bottom right frame: covering the lower half of the face with the back of one hand, looking away, blushing, embarrassed ::, languid, decadent, analog film photo style, slight film grain"
-    },
-    {
-     "name": "네거티브",
-     "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, watermark, signature, earrings, extra people, yellow tint, full body, sprocket holes, perforations, film strip holes, arrows, arrow marks, rows of arrows, speech bubble"
-    }
-   ]
   }
  ]
 }
