@@ -34,25 +34,5 @@
   ],
   "goatcounter": ""
  },
- "prompts": [
-  {
-   "id": "sample-3",
-   "title": "예시 — 겨울 코트 코디",
-   "tags": [
-    "세로",
-    "v5",
-    "OUTFIT"
-   ],
-   "date": "2026-11-28",
-   "images": [],
-   "memo": "",
-   "setting": "",
-   "sections": [
-    {
-     "name": "의상",
-     "text": "navy duffle coat, white turtleneck, plaid scarf, black pleated skirt, brown boots"
-    }
-   ]
-  }
- ]
+ "prompts": []
 }
