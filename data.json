@@ -844,10 +844,13 @@
    "title": "Stamp Sticker Sheet (3*3, winter)",
    "tags": [
     "1",
-    "v5"
+    "v5",
+    "세로"
    ],
-   "date": "",
-   "images": [],
+   "date": "2026-12-03",
+   "images": [
+    "images/n-b1e82ugx-mx91noft1.webp"
+   ],
    "memo": "",
    "setting": "",
    "sections": [
@@ -859,8 +862,7 @@
      "name": "네거티브",
      "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, text, watermark, signature, earrings, extra people, yellow tint, chibi, detailed background, speech bubble, different characters, 12 stamps, 15 stamps, four rows, five rows, identical poses, same pose repeated, empty stamps, blank stamps, duck, rubber duck, panda, animal"
     }
-   ],
-   "from": "notion:201-250"
+   ]
   },
   {
    "id": "n-du4cnn6w",
