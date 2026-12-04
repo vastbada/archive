@@ -69,11 +69,13 @@
    "id": "n-bmq4ik96",
    "title": "미연시",
    "tags": [
-    "가로"
+    "가로",
+    "v5",
+    "1"
    ],
-   "date": "",
+   "date": "2026-11-06",
    "images": [
-    "images/n-427fbf697b6b-1.webp"
+    "images/n-bmq4ik96-mx931f4f1.webp"
    ],
    "memo": "",
    "setting": "",
@@ -82,8 +84,7 @@
      "name": "베이스",
      "text": "Wearing a school uniform: a navy blazer over a white collared shirt with a loosened striped necktie, tilting the head curiously. Background: an empty classroom after school with no other people, rows of desks and chairs, large windows on one side, soft daylight, a blackboard at the back.\nA visual novel game screen. The character stands in the center, shown from the chest up, facing the player, with the classroom as the game background. The art style stays the same as the illustration, not retro or pixel style.\nIn the upper right corner of the screen, exactly three choice buttons are stacked vertically, each a small semi-transparent dark rounded rectangle with a thin light frame and centered white Korean text. The lowest button reads \"……\". The button above it reads \"아니\". The highest button reads \"응\" and is brighter than the other two, with a soft white glow around its frame.\nA wide semi-transparent dark dialogue box with a thin light frame and rounded corners covers the lower quarter of the image. A small name tab is attached to the top left corner of the dialogue box, sticking up above the box, and the tab reads \"[NAME]\". Inside the dialogue box, starting from the upper left, one line of clean white Korean text reads \"[대사 ex: 오늘은 좀 늦었네.]\". Nothing else is written inside the dialogue box. A small arrow cursor sits in the lower right corner of the box.\nThe game UI is drawn clean and flat on top of the illustration. No menu buttons. No other text anywhere on the screen."
     }
-   ],
-   "from": "notion:201-250"
+   ]
   },
   {
    "id": "n-kapc6yov",
