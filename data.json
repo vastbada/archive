@@ -1984,11 +1984,12 @@
    "tags": [
     "세로",
     "1",
-    "v5"
+    "v5",
+    "OUTFIT"
    ],
-   "date": "",
+   "date": "2026-11-24",
    "images": [
-    "images/n-422fbf697b6b-1.webp"
+    "images/n-k5051gbt-mx93zl1r1.webp"
    ],
    "memo": "",
    "setting": "",
@@ -2001,8 +2002,7 @@
      "name": "네거티브",
      "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, text, watermark, signature, comic, panel, earrings, extra people, yellow tint, stickers, chibi, detailed background, skirt, embroidery, satin jacket, skinny pants, tight pants, sitting, hugging knees, three views, brown jacket, cream fur, white fur, white pants, extremely wide pants, flared pants, hakama"
     }
-   ],
-   "from": "notion:151-200"
+   ]
   },
   {
    "id": "n-pn0zo37i",
