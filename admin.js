@@ -12,6 +12,9 @@
   let db = null, dbSha = null;     // data.json 내용과 sha
   let cur = null;                  // 편집 중인 항목
   let busy = false;
+  let selecting = false;            // 여러 개 선택 중인지
+  const selected = new Set();       // 고른 글 id
+  let shown = [];                   // 지금 목록에 보이는 글 id
 
   // ---------- 작은 도구들 ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -191,13 +194,14 @@
     const q = $("#filter").value.trim().toLowerCase();
     const items = [...db.prompts]
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
-      .filter((p) => !q || (p.title + " " + (p.tags || []).join(" ")).toLowerCase().includes(q));
+      .filter((p) => !q || [p.title, ...(p.tags || []), p.date, String(p.from || "").replace(/^notion:/, "")].filter(Boolean).join(" ").toLowerCase().includes(q));
+    shown = items.map((p) => p.id);
     $("#list").classList.toggle("selecting", selecting);
     $("#list").innerHTML = items.map((p) => `
       <li data-id="${esc(p.id)}" class="${!selecting && cur && cur.id === p.id ? "on" : ""} ${selecting && selected.has(p.id) ? "sel" : ""}">
         ${selecting ? `<input type="checkbox" class="pick" ${selected.has(p.id) ? "checked" : ""}>` : ""}
         ${p.images && p.images[0] ? `<img src="${esc(rawUrl(p.images[0]))}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
-        <div style="min-width:0"><div class="t">${esc(p.title)}</div><div class="s">${esc(p.date || "")} · ${esc((p.tags || []).join(" "))}</div></div>
+        <div style="min-width:0"><div class="t">${esc(p.title)}</div><div class="s">${esc(p.date || "날짜 없음")}${p.from ? ` · ${esc(String(p.from).replace(/^notion:/, ""))}` : ""} · ${esc((p.tags || []).join(" "))}</div></div>
       </li>`).join("") || `<li class="s">항목이 없어요</li>`;
   }
   $("#filter").addEventListener("input", renderList);
@@ -213,14 +217,16 @@
   });
 
   // ---------- 여러 개 선택 · 한 번에 삭제 ----------
-  let selecting = false;
-  const selected = new Set();
+  // (선택 상태 변수는 파일 위쪽에 있어요)
   function syncBulk() {
     $("#bulkTools").hidden = !selecting;
     $("#bulkToggle").textContent = selecting ? "선택 끝내기" : "여러 개 선택";
     $("#bulkDelete").hidden = !selecting;
     $("#bulkDelete").textContent = `선택한 ${selected.size}개 삭제`;
     $("#bulkDelete").disabled = !selected.size || busy;
+    $("#bulkDateRow").hidden = !selecting;
+    $("#bulkDateBtn").textContent = $("#bulkDate").value ? `선택한 ${selected.size}개 날짜 지정` : `선택한 ${selected.size}개 날짜 비우기`;
+    $("#bulkDateBtn").disabled = !selected.size || busy;
   }
   $("#bulkToggle").addEventListener("click", () => {
     selecting = !selecting; selected.clear(); renderList(); syncBulk();
@@ -230,6 +236,28 @@
     renderList(); syncBulk();
   });
   $("#bulkNone").addEventListener("click", () => { selected.clear(); renderList(); syncBulk(); });
+  $("#bulkVisible").addEventListener("click", () => { shown.forEach((id) => selected.add(id)); renderList(); syncBulk(); });
+  $("#bulkDate").addEventListener("input", syncBulk);
+  $("#bulkDateBtn").addEventListener("click", async () => {
+    const ids = new Set(selected);
+    if (!ids.size || busy) return;
+    const date = $("#bulkDate").value; // 비어 있으면 날짜 지우기
+    const msg = date ? `${ids.size}개 날짜를 ${date}(으)로 바꿀까요?` : `${ids.size}개의 날짜를 비울까요?`;
+    if (!confirm(msg)) return;
+    const logEl = $("#bulkLog");
+    busy = true; syncBulk(); logEl.hidden = false; logEl.textContent = "날짜 저장하는 중…";
+    try {
+      await saveDb((d) => { d.prompts.forEach((p) => { if (ids.has(p.id)) p.date = date; }); },
+        date ? `날짜 지정: ${ids.size}개 → ${date}` : `날짜 비우기: ${ids.size}개`);
+      logEl.textContent = date ? `${ids.size}개에 ${date} 날짜를 넣었어요. 사이트에는 1~2분 뒤 반영돼요.` : `${ids.size}개의 날짜를 비웠어요.`;
+      toast("날짜를 저장했어요");
+      selected.clear();
+      renderList();
+    } catch (err) {
+      logEl.textContent = "날짜 저장 실패: " + err.message;
+      toast("날짜 저장 실패: " + err.message, true);
+    } finally { busy = false; syncBulk(); }
+  });
   $("#bulkDelete").addEventListener("click", async () => {
     const ids = [...selected];
     if (!ids.length || busy) return;

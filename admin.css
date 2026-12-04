@@ -152,3 +152,7 @@ textarea { resize: vertical; line-height: 1.55; }
 .list.selecting li { cursor: default; }
 .list li.sel { background: #fdecea; }
 .imp-debug pre { margin: 0; padding: 10px 12px; font-size: 11px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; color: #4b5563; max-height: 260px; overflow: auto; }
+.bulk-date { display: flex; gap: 6px; }
+.bulk-date[hidden] { display: none; }
+.bulk-date input { flex: 1; min-width: 0; padding: 6px 9px; }
+.bulk-date .btn { flex: none; white-space: nowrap; }
