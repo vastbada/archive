@@ -303,25 +303,41 @@
   $("#newBtn").addEventListener("click", () => edit(null));
 
   // ---------- 자동 번역 (무료 번역기: 구글 → 안 되면 MyMemory) ----------
+  // 번역기 3곳을 차례로 시도 (하나가 막혀도 다음 것으로)
+  const TR = [
+    ["구글", async (text, to) => {
+      const r = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + to + "&dt=t&q=" + encodeURIComponent(text));
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      return (j[0] || []).map((x) => x[0]).join("");
+    }],
+    ["구글2", async (text, to) => {
+      const r = await fetch("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=" + to + "&q=" + encodeURIComponent(text));
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const x = Array.isArray(j) ? j[0] : (j.sentences || []).map((s) => s.trans).join("");
+      return Array.isArray(x) ? x[0] : x;
+    }],
+    ["MyMemory", async (text, to) => {
+      const r = await fetch("https://api.mymemory.translated.net/get?langpair=ko|" + to + "&q=" + encodeURIComponent(text.slice(0, 480)));
+      const j = await r.json();
+      if (j.responseStatus != 200) throw new Error(j.responseDetails || "status " + j.responseStatus);
+      return j.responseData && j.responseData.translatedText;
+    }],
+  ];
   async function translate(text, to) {
     text = String(text || "").trim();
     if (!text) return "";
-    try {
-      const u = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + to + "&dt=t&q=" + encodeURIComponent(text);
-      const r = await fetch(u);
-      if (!r.ok) throw new Error(r.status);
-      const j = await r.json();
-      const out = (j[0] || []).map((x) => x[0]).join("").trim();
-      if (out) return out;
-      throw new Error("empty");
-    } catch (e) {
-      const u = "https://api.mymemory.translated.net/get?langpair=ko|" + to + "&q=" + encodeURIComponent(text.slice(0, 480));
-      const r = await fetch(u);
-      const j = await r.json();
-      const out = (j.responseData && j.responseData.translatedText || "").trim();
-      if (!out || j.responseStatus != 200) throw new Error("번역기에 연결하지 못했어요");
-      return out;
+    const errs = [];
+    for (const [name, fn] of TR) {
+      try {
+        const out = String((await fn(text, to)) || "").trim();
+        if (out) return out;
+        errs.push(name + ": 빈 결과");
+      } catch (e) { errs.push(name + ": " + (e.message || e)); }
     }
+    console.warn("[자동 번역 실패]", errs);
+    throw new Error(errs.join(" / "));
   }
   // onlyEmpty: 비어 있는 칸만 채우기
   async function autoTranslate(onlyEmpty) {
@@ -339,8 +355,9 @@
     btn.disabled = true; btn.textContent = "번역 중…";
     try {
       const res = await Promise.allSettled(jobs);
-      const fail = res.filter((r) => r.status === "rejected").length;
-      if (fail) toast("일부 번역을 못 했어요. 잠시 뒤 다시 눌러 주세요.", true);
+      const bad = res.filter((r) => r.status === "rejected");
+      const fail = bad.length;
+      if (fail) toast("번역을 못 했어요 (" + bad[0].reason.message + ")", true);
       return res.length - fail;
     } finally { btn.disabled = false; btn.textContent = "한글 → 日本語 · English 자동 번역"; }
   }
