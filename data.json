@@ -4804,7 +4804,9 @@
    "title": "고기 생각",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v4.5",
+    "v5"
    ],
    "date": "",
    "images": [
@@ -4817,8 +4819,7 @@
      "name": "베이스",
      "text": "solo, upper body, blissful expression, silly smile, slight smile, open mouth, daydreaming, 2::drooling::, 2::saliva::, 2::wiping drool with back of hand::, rubbing mouth, 3::thought bubble with meat::, 3::imagining food::, white t-shirt, cooking apron, white background, simple background,"
     }
-   ],
-   "from": "notion:01-50"
+   ]
   },
   {
    "id": "n-k8jfjau0",
