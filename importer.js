@@ -30,14 +30,6 @@
     return out.join("/");
   };
   const safeDecode = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
-  // 파일 이름 비교용: 노션이 빼는 글자 제거, 공백 정리
-  const loose = (s) => String(s).normalize("NFC").replace(/[\\/:*?"<>|#%&{}$!'@+`=]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
-  const sameName = (fileBase, title) => {
-    const a = loose(fileBase), b = loose(title);
-    if (!a || !b) return false;
-    return a === b || (a.length >= 20 && b.startsWith(a)); // 긴 이름은 잘릴 수 있어요
-  };
-  const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const esc = (s) => A().esc(s);
 
@@ -120,7 +112,7 @@
     return props;
   }
 
-  async function makeEntry({ dbName, title, row, md, files, imgSet, mdText, nth = 1 }) {
+  async function makeEntry({ dbName, title, row, md, files, imgSet, mdText }) {
     // 그림: md 안의 링크 순서대로
     const images = [];
     if (md) {
@@ -131,14 +123,10 @@
         const p = norm(dir(md) + "/" + safeDecode(link.split(/[?#]/)[0]).normalize("NFC"));
         if (imgSet.has(p) && !images.includes(p)) images.push(p);
       }
-      // 링크로 못 찾으면: 페이지 이름 폴더 안, 또는 페이지가 자기 폴더 안에 있는 형식이면 그 폴더 안
+      // 링크가 없으면 같은 이름 폴더 안 그림
       if (!images.length) {
-        const own = base(md).replace(/\.md$/i, "");
-        const folders = [dir(md) + "/" + own + "/", dir(md) + "/" + strip(own) + "/"];
-        if (sameName(strip(base(dir(md))), strip(own))) folders.push(dir(md) + "/");
-        const found = [...imgSet].filter((p) => folders.some((f) => p.startsWith(f) && (f !== dir(md) + "/" || dir(p) === dir(md))));
-        found.sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
-        images.push(...found);
+        const folder = dir(md) + "/" + base(md).replace(/\.md$/i, "") + "/";
+        for (const p of imgSet) if (p.startsWith(folder)) images.push(p);
       }
     }
     const nTags = String(row["태그"] || "").split(",").map((t) => t.trim()).filter(Boolean);
@@ -150,8 +138,6 @@
       db: dbName, title, tags, images,
       sections: toSections(row["프롬"], row["UC"]),
       notionId: idm ? idm[1].toLowerCase() : null,
-      stableKey: `${dbName}|${title}|${nth}`,
-      nth,
       pick: true,
     };
   }
@@ -169,43 +155,26 @@
   }
 
   function renderPreview() {
-    const prompts = A().db.prompts || [];
-    const byIdMap = new Map(prompts.map((p) => [p.id, p]));
-    const titleCount = new Map();
+    const existing = new Set((A().db.prompts || []).map((p) => p.id));
     const byDb = new Map();
     for (const e of entries) {
-      e.id = "n-" + (e.notionId ? e.notionId.slice(0, 12) : hash(e.stableKey));
-      // 이미 올린 글 찾기: id 로, 없으면 같은 데이터베이스·같은 제목(같은 순번)으로
-      let ex = byIdMap.get(e.id);
-      if (!ex) {
-        const k = e.db + "|" + e.title;
-        const n = (titleCount.get(k) || 0) + 1; titleCount.set(k, n);
-        ex = prompts.filter((p) => p.from === "notion:" + e.db && p.title === e.title)[n - 1];
-      }
-      e.target = ex ? ex.id : null;
-      e.mode = !ex ? "new" : (!(ex.images || []).length && e.images.length ? "fill" : "skip");
-      if (e.mode === "skip") e.pick = false;
+      e.id = "n-" + (e.notionId ? e.notionId.slice(0, 12) : Math.random().toString(36).slice(2, 10));
+      e.exists = existing.has(e.id);
       if (!byDb.has(e.db)) byDb.set(e.db, []);
       byDb.get(e.db).push(e);
     }
-    const st = zipStats;
-    const nNew = entries.filter((e) => e.mode === "new").length;
-    const nFill = entries.filter((e) => e.mode === "fill").length;
-    const nSkip = entries.filter((e) => e.mode === "skip").length;
-    const noImg = entries.filter((e) => !e.images.length).length;
+    const total = entries.length, noImg = entries.filter((e) => !e.images.length).length, dup = entries.filter((e) => e.exists).length;
     $("#impSummary").innerHTML = `
-      <b>${entries.length}개</b> 찾았어요 · 짝지은 그림 ${entries.reduce((n, e) => n + e.images.length, 0)}장
-      ${nFill ? ` · <b>그림만 추가 ${nFill}개</b>` : ""}
-      ${nSkip ? ` · 이미 올림 ${nSkip}개 (건너뜀)` : ""}
-      ${noImg ? ` · <span class="warn">그림 못 찾은 글 ${noImg}개</span>` : ""}
-      <br><small class="hint">zip 안: 페이지 ${st.md}개 · 표(csv) ${st.csv}개 · 그림 파일 ${st.img}장${st.img === 0 ? ` — <span class="warn">그림 파일이 아예 없어요. 노션 내보내기에서 '파일과 이미지 포함'을 켜고 다시 받아 주세요.</span>` : ""}</small>`;
+      <b>${total}개</b> 찾았어요 · 그림 ${entries.reduce((n, e) => n + e.images.length, 0)}장
+      ${noImg ? ` · <span class="warn">그림 없는 글 ${noImg}개</span>` : ""}
+      ${dup ? ` · <span class="warn">이미 올린 글 ${dup}개 (건너뜀)</span>` : ""}`;
     $("#impList").innerHTML = [...byDb].map(([name, list]) => `
       <details class="imp-db" open>
         <summary><label><input type="checkbox" data-db="${esc(name)}" ${list.some((e) => e.pick) ? "checked" : ""}> ${esc(name)}</label> <small>${list.length}개</small></summary>
         <ul>${list.map((e) => `
-          <li class="${e.mode === "skip" ? "dup" : ""}">
-            <input type="checkbox" data-i="${entries.indexOf(e)}" ${e.pick ? "checked" : ""} ${e.mode === "skip" ? "disabled" : ""}>
-            <span class="t">${esc(e.title)}${e.mode === "fill" ? ` <em class="fill">그림 추가</em>` : ""}</span>
+          <li class="${e.exists ? "dup" : ""}">
+            <input type="checkbox" data-i="${entries.indexOf(e)}" ${e.pick && !e.exists ? "checked" : ""} ${e.exists ? "disabled" : ""}>
+            <span class="t">${esc(e.title)}</span>
             <span class="g">${esc(e.tags.join(" · "))}</span>
             <span class="g">${e.images.length ? `그림 ${e.images.length}` : `<span class="warn">그림 없음</span>`}</span>
             <span class="g">${e.sections.map((s) => esc(s.name)).join(" / ") || `<span class="warn">프롬 없음</span>`}</span>
@@ -213,8 +182,7 @@
       </details>`).join("");
     updateCount();
   }
-  function picked() { return entries.filter((e) => e.pick && e.mode !== "skip"); }
-  let zipStats = { md: 0, csv: 0, img: 0 };
+  function picked() { return entries.filter((e) => e.pick && !e.exists); }
   function updateCount() {
     const n = picked().length;
     $("#impGo").textContent = n ? `${n}개 올리기` : "올릴 항목을 골라 주세요";
@@ -280,10 +248,6 @@
           done++; progress(done, totalImgs);
           await wait(700); // 깃허브 속도 제한 피하기
         }
-        if (e.mode === "fill") {
-          newEntries.push({ fill: true, target: e.target, images: paths, tags: [...e.tags] });
-          continue;
-        }
         newEntries.push({
           id: e.id, title: e.title, tags: [...e.tags], date: "", images: paths,
           memo: "", setting: "", sections: e.sections, from: "notion:" + e.db,
@@ -296,17 +260,8 @@
         await A().loadDb();
         const db = JSON.parse(JSON.stringify(A().db));
         const have = new Set(db.prompts.map((p) => p.id));
-        // 이미 올린 글에 그림만 붙이기
-        let filled = 0;
-        for (const f of newEntries.filter((p) => p.fill)) {
-          const t = db.prompts.find((p) => p.id === f.target);
-          if (!t || (t.images || []).length || !f.images.length) continue;
-          t.images = f.images;
-          for (const tag of ["세로", "가로"]) if (f.tags.includes(tag) && !t.tags.includes("세로") && !t.tags.includes("가로")) t.tags.unshift(tag);
-          filled++;
-        }
         // 노션 순서(최근 데이터베이스가 위)로 기존 글 뒤에 붙이기
-        const add = newEntries.filter((p) => !p.fill && !have.has(p.id));
+        const add = newEntries.filter((p) => !have.has(p.id));
         db.prompts = db.prompts.concat(sortForSite(add));
         db.site = db.site || {};
         db.site.groups = A().mergeGroups(db.site.groups);
@@ -320,12 +275,12 @@
           tree: [...treeItems, { path: "data.json", mode: "100644", type: "blob", sha: dataBlob.sha }],
         }) });
         const commit = await gh("git/commits", { method: "POST", body: JSON.stringify({
-          message: `노션에서 가져오기: 새 글 ${add.length}개, 그림 추가 ${filled}개`, tree: tree.sha, parents: [head],
+          message: `노션에서 가져오기: ${add.length}개`, tree: tree.sha, parents: [head],
         }) });
         try {
           await gh(`git/refs/heads/${encodeURIComponent(branch)}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
-          log(`완료! 새 글 ${add.length}개${filled ? `, 그림 추가 ${filled}개` : ""}를 올렸어요. 사이트에는 1~2분 뒤 보여요.`);
-          A().toast(`노션에서 가져오기 완료 (새 글 ${add.length} · 그림 추가 ${filled})`);
+          log(`완료! ${add.length}개를 올렸어요. 사이트에는 1~2분 뒤 보여요.`);
+          A().toast(`노션에서 ${add.length}개 가져왔어요`);
           break;
         } catch (err) {
           if ((err.status === 422 || err.status === 409) && attempt < 2) { await wait(2000); continue; }
@@ -334,6 +289,7 @@
       }
       progress(1, 1);
       await A().afterImport();
+      entries.forEach((e) => { if (list.includes(e)) e.exists = true; });
       $("#importer").hidden = false; $("#editor").hidden = true;
       renderPreview();
     } catch (err) {
@@ -366,8 +322,6 @@
       try {
         const filesMap = new Map();
         for (const f of fl) await readZipDeep(f, filesMap);
-        const keys = [...filesMap.keys()];
-        zipStats = { md: keys.filter((p) => /\.md$/i.test(p)).length, csv: keys.filter((p) => /\.csv$/i.test(p)).length, img: keys.filter((p) => IMG_RE.test(p)).length };
         const found = await analyzeFromMap(filesMap);
         found.forEach((e) => (e._files = filesMap));
         entries = found;
@@ -410,20 +364,13 @@
       const rows = parseCSV(await files.get(csvPath).async("string"));
       if (!rows.length || !("이름" in rows[0] || "Name" in rows[0])) continue;
       const parent = dir(csvPath);
-      // 이 데이터베이스 폴더 아래 어디에 있든 (페이지마다 폴더가 있는 형식도)
-      const pageMds = mdPaths.filter((p) => {
-        if (!p.startsWith(parent + "/")) return false;
-        const segs = p.slice(parent.length + 1).split("/");
-        return segs.length >= 2 && strip(segs[0]) === dbName;
-      });
-      const seen = new Map();
+      const pageMds = mdPaths.filter((p) => dir(dir(p)) === parent && strip(base(dir(p))) === dbName);
       for (const row of rows) {
         const title = (row["이름"] ?? row["Name"] ?? "").trim().normalize("NFC");
         if (!title) continue;
-        const md = pageMds.find((p) => !usedMd.has(p) && sameName(strip(base(p)), title));
+        const md = pageMds.find((p) => !usedMd.has(p) && strip(base(p)) === title);
         if (md) usedMd.add(md);
-        const nth = (seen.get(title) || 0) + 1; seen.set(title, nth);
-        out.push(await makeEntry({ dbName, title, row, md, files, imgSet, nth }));
+        out.push(await makeEntry({ dbName, title, row, md, files, imgSet }));
       }
     }
     if (!out.length) {
