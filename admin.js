@@ -1,0 +1,425 @@
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const CFG_KEY = "promptArchive.admin";
+  const DEFAULT_GROUPS = [
+    { label: "방향", tags: ["세로", "가로"] },
+    { label: "버전", tags: ["v5", "v4.5"] },
+    { label: "인원", tags: ["1", "2"] },
+    { label: "분류", tags: ["OUTFIT"] },
+  ];
+
+  let cfg = {};
+  let db = null, dbSha = null;     // data.json 내용과 sha
+  let cur = null;                  // 편집 중인 항목
+  let busy = false;
+
+  // ---------- 작은 도구들 ----------
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let tt;
+  function toast(msg, err) {
+    const t = $("#toast");
+    t.textContent = msg; t.className = "toast show" + (err ? " err" : "");
+    clearTimeout(tt); tt = setTimeout(() => (t.className = "toast"), err ? 5000 : 2200);
+  }
+  function bytesToB64(bytes) {
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  const textToB64 = (t) => bytesToB64(new TextEncoder().encode(t));
+  const b64ToText = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+  const today = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const rawUrl = (path) => `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${path.split("/").map(encodeURIComponent).join("/")}`;
+  const groups = () => (db && db.site && db.site.groups) || DEFAULT_GROUPS;
+
+  // ---------- GitHub API ----------
+  async function gh(path, opts = {}) {
+    const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`, {
+      ...opts,
+      headers: {
+        Authorization: "Bearer " + cfg.token,
+        Accept: opts.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        ...(opts.body ? { "Content-Type": "application/json" } : {}),
+      },
+    });
+    if (!res.ok) {
+      let m = res.status + "";
+      try { m += " " + (await res.json()).message; } catch (e) {}
+      const err = new Error(m); err.status = res.status; throw err;
+    }
+    return opts.raw ? res.text() : res.json();
+  }
+  const contentsPath = (p) => `contents/${p.split("/").map(encodeURIComponent).join("/")}`;
+
+  async function loadDb() {
+    const meta = await gh(`${contentsPath("data.json")}?ref=${encodeURIComponent(cfg.branch)}`);
+    dbSha = meta.sha;
+    const text = meta.content && meta.encoding === "base64"
+      ? b64ToText(meta.content)
+      : await gh(`${contentsPath("data.json")}?ref=${encodeURIComponent(cfg.branch)}`, { raw: true });
+    db = JSON.parse(text);
+    db.site = db.site || {};
+    db.prompts = db.prompts || [];
+  }
+  async function putFile(path, b64, message, sha) {
+    return gh(contentsPath(path), {
+      method: "PUT",
+      body: JSON.stringify({ message, content: b64, branch: cfg.branch, ...(sha ? { sha } : {}) }),
+    });
+  }
+  async function deleteFile(path, message) {
+    try {
+      const meta = await gh(`${contentsPath(path)}?ref=${encodeURIComponent(cfg.branch)}`);
+      await gh(contentsPath(path), { method: "DELETE", body: JSON.stringify({ message, sha: meta.sha, branch: cfg.branch }) });
+    } catch (e) { /* 이미 없으면 무시 */ }
+  }
+  // data.json 저장 — 다른 곳에서 먼저 바뀌었으면 다시 받아서 한 번 더 시도
+  async function saveDb(mutate, message) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await loadDb();
+      mutate(db);
+      try {
+        const r = await putFile("data.json", textToB64(JSON.stringify(db, null, 1) + "\n"), message, dbSha);
+        dbSha = r.content.sha;
+        return;
+      } catch (e) {
+        if (attempt === 0 && (e.status === 409 || e.status === 422)) continue;
+        throw e;
+      }
+    }
+  }
+
+  // ---------- 이미지 ----------
+  async function prepImage(file, keepOriginal) {
+    if (keepOriginal) {
+      const ext = (file.name.split(".").pop() || "png").toLowerCase();
+      return { b64: bytesToB64(new Uint8Array(await file.arrayBuffer())), ext };
+    }
+    const bmp = await createImageBitmap(file);
+    const max = 1600, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    let blob = await new Promise((r) => c.toBlob(r, "image/webp", 0.9));
+    let ext = "webp";
+    if (!blob || blob.type !== "image/webp") { blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9)); ext = "jpg"; }
+    return { b64: bytesToB64(new Uint8Array(await blob.arrayBuffer())), ext };
+  }
+
+  // ---------- 연결 ----------
+  function loadCfg() {
+    try { cfg = JSON.parse(localStorage.getItem(CFG_KEY) || "{}"); } catch (e) { cfg = {}; }
+    // username.github.io/repo/admin.html 에서 열면 자동으로 채움
+    const host = location.hostname;
+    if (host.endsWith(".github.io")) {
+      cfg.owner = cfg.owner || host.split(".")[0];
+      const seg = location.pathname.split("/").filter(Boolean)[0];
+      cfg.repo = cfg.repo || (seg && !seg.endsWith(".html") ? seg : host);
+    }
+    cfg.branch = cfg.branch || "main";
+    $("#owner").value = cfg.owner || "";
+    $("#repo").value = cfg.repo || "";
+    $("#branch").value = cfg.branch;
+    $("#token").value = cfg.token || "";
+  }
+  async function connect() {
+    cfg = {
+      owner: $("#owner").value.trim(), repo: $("#repo").value.trim(),
+      branch: $("#branch").value.trim() || "main", token: $("#token").value.trim(),
+    };
+    if (!cfg.owner || !cfg.repo || !cfg.token) return toast("아이디, 저장소, 토큰을 모두 넣어 주세요", true);
+    $("#connectBtn").disabled = true;
+    try {
+      await loadDb();
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+      $("#status").textContent = `${cfg.owner}/${cfg.repo} 연결됨`;
+      $("#status").classList.add("ok");
+      $("#connectPanel").hidden = true;
+      $("#work").hidden = false;
+      fillSite(); renderList(); edit(null);
+    } catch (e) {
+      toast(e.status === 401 ? "토큰이 틀렸거나 만료됐어요" : e.status === 404 ? "저장소나 data.json을 찾을 수 없어요 (권한도 확인)" : "연결 실패: " + e.message, true);
+    } finally { $("#connectBtn").disabled = false; }
+  }
+  $("#connectBtn").addEventListener("click", connect);
+  $("#logoutBtn").addEventListener("click", () => {
+    try { localStorage.removeItem(CFG_KEY); } catch (e) {}
+    $("#token").value = ""; toast("이 브라우저에서 토큰을 지웠어요");
+  });
+
+  // ---------- 목록 ----------
+  function renderList() {
+    const q = $("#filter").value.trim().toLowerCase();
+    const items = [...db.prompts]
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+      .filter((p) => !q || (p.title + " " + (p.tags || []).join(" ")).toLowerCase().includes(q));
+    $("#list").innerHTML = items.map((p) => `
+      <li data-id="${esc(p.id)}" class="${cur && cur.id === p.id ? "on" : ""}">
+        ${p.images && p.images[0] ? `<img src="${esc(rawUrl(p.images[0]))}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
+        <div style="min-width:0"><div class="t">${esc(p.title)}</div><div class="s">${esc(p.date || "")} · ${esc((p.tags || []).join(" "))}</div></div>
+      </li>`).join("") || `<li class="s">항목이 없어요</li>`;
+  }
+  $("#filter").addEventListener("input", renderList);
+  $("#list").addEventListener("click", (e) => {
+    const li = e.target.closest("li[data-id]");
+    if (li) edit(db.prompts.find((p) => p.id === li.dataset.id));
+  });
+  $("#newBtn").addEventListener("click", () => edit(null));
+
+  // ---------- 편집기 ----------
+  function edit(p) {
+    cur = p
+      ? { ...p, isNew: false, imgs: (p.images || []).map((src) => ({ src, url: rawUrl(src) })), sections: (p.sections || []).map((s) => ({ ...s })) }
+      : { isNew: true, id: "p-" + Date.now().toString(36), title: "", tags: [], date: today(), memo: "", setting: "", imgs: [], sections: [{ name: "베이스", text: "" }, { name: "네거티브", text: "" }] };
+    $("#edTitle").textContent = cur.isNew ? "새 프롬프트" : "수정하기";
+    $("#edId").textContent = "id: " + cur.id;
+    $("#fTitle").value = cur.title || "";
+    $("#fDate").value = cur.date || "";
+    $("#fSetting").value = cur.setting || "";
+    $("#fMemo").value = cur.memo || "";
+    $("#fTitleJa").value = cur.title_ja || "";
+    $("#fTitleEn").value = cur.title_en || "";
+    $("#fMemoJa").value = cur.memo_ja || "";
+    $("#fMemoEn").value = cur.memo_en || "";
+    document.querySelector(".trans").open = !!(cur.title_ja || cur.title_en || cur.memo_ja || cur.memo_en);
+    const known = new Set(groups().flatMap((g) => g.tags));
+    $("#fExtraTags").value = (cur.tags || []).filter((t) => !known.has(t)).join(", ");
+    $("#deleteBtn").hidden = cur.isNew;
+    $("#fFiles").value = "";
+    renderTags(); renderImgs(); renderSections(); renderList();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderTags() {
+    $("#tagGroups").innerHTML = groups().map((g) => `
+      <div class="tg"><span>${esc(g.label)}</span>
+        ${g.tags.map((t) => `<button type="button" class="tbtn ${cur.tags.includes(t) ? "on" : ""}" data-g="${esc(g.label)}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}
+      </div>`).join("");
+  }
+  $("#tagGroups").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-t]");
+    if (!b) return;
+    const g = groups().find((x) => x.label === b.dataset.g), t = b.dataset.t;
+    const had = cur.tags.includes(t);
+    cur.tags = cur.tags.filter((x) => !g.tags.includes(x)); // 같은 그룹은 하나만
+    if (!had) cur.tags.push(t);
+    renderTags();
+  });
+
+  function renderImgs() {
+    $("#imgs").innerHTML = cur.imgs.map((im, i) => `
+      <div class="imgbox">
+        <img src="${esc(im.url)}" alt="">
+        ${im.file ? `<div class="new">새 이미지 (저장할 때 올라가요)</div>` : ""}
+        <div class="ctl">
+          <button data-mv="${i}" data-d="-1" title="앞으로">◀</button>
+          <button data-rm="${i}" title="빼기">✕</button>
+          <button data-mv="${i}" data-d="1" title="뒤로">▶</button>
+        </div>
+      </div>`).join("");
+  }
+  $("#imgs").addEventListener("click", (e) => {
+    const rm = e.target.closest("[data-rm]"), mv = e.target.closest("[data-mv]");
+    if (rm) cur.imgs.splice(+rm.dataset.rm, 1);
+    if (mv) {
+      const i = +mv.dataset.mv, j = i + +mv.dataset.d;
+      if (j >= 0 && j < cur.imgs.length) [cur.imgs[i], cur.imgs[j]] = [cur.imgs[j], cur.imgs[i]];
+    }
+    renderImgs();
+  });
+  $("#fFiles").addEventListener("change", (e) => {
+    for (const f of e.target.files) cur.imgs.push({ file: f, url: URL.createObjectURL(f) });
+    e.target.value = "";
+    renderImgs();
+  });
+
+  function readSections() {
+    document.querySelectorAll("#sections .secbox").forEach((box, i) => {
+      cur.sections[i] = { name: box.querySelector("input").value.trim(), text: box.querySelector("textarea").value.trim() };
+    });
+  }
+  function renderSections() {
+    $("#sections").innerHTML = cur.sections.map((s, i) => `
+      <div class="secbox">
+        <div class="sh">
+          <input value="${esc(s.name)}" placeholder="섹션 이름">
+          <button data-up="${i}" title="위로">▲</button>
+          <button data-del="${i}" title="섹션 삭제">✕</button>
+        </div>
+        <textarea rows="5" placeholder="프롬프트 붙여넣기">${esc(s.text)}</textarea>
+      </div>`).join("");
+  }
+  $("#sections").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del]"), up = e.target.closest("[data-up]");
+    if (!del && !up) return;
+    readSections();
+    if (del) cur.sections.splice(+del.dataset.del, 1);
+    if (up) { const i = +up.dataset.up; if (i > 0) [cur.sections[i - 1], cur.sections[i]] = [cur.sections[i], cur.sections[i - 1]]; }
+    renderSections();
+  });
+  document.querySelector(".sec-add").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-add]");
+    if (!b) return;
+    readSections();
+    cur.sections.push({ name: b.dataset.add, text: "" });
+    renderSections();
+    const boxes = document.querySelectorAll("#sections .secbox");
+    const last = boxes[boxes.length - 1];
+    (b.dataset.add ? last.querySelector("textarea") : last.querySelector("input")).focus();
+  });
+
+  // ---------- 저장 / 삭제 ----------
+  function setBusy(on, label) {
+    busy = on;
+    $("#saveBtn").disabled = on; $("#deleteBtn").disabled = on;
+    $("#saveBtn").textContent = on ? label || "올리는 중…" : "저장하고 올리기";
+  }
+  $("#saveBtn").addEventListener("click", async () => {
+    if (busy) return;
+    readSections();
+    const title = $("#fTitle").value.trim();
+    if (!title) return toast("제목을 넣어 주세요", true);
+    const sections = cur.sections.filter((s) => s.text).map((s) => ({ name: s.name || "프롬프트", text: s.text }));
+    if (!sections.length) return toast("프롬프트를 한 칸 이상 채워 주세요", true);
+
+    const known = new Set(groups().flatMap((g) => g.tags));
+    const extra = $("#fExtraTags").value.split(",").map((t) => t.trim()).filter(Boolean);
+    const tags = [...cur.tags.filter((t) => known.has(t)), ...extra.filter((t) => !known.has(t))];
+
+    try {
+      // 1) 새 이미지 먼저 올리기
+      const images = [];
+      const newOnes = cur.imgs.filter((im) => im.file).length;
+      let n = 0;
+      for (const im of cur.imgs) {
+        if (!im.file) { images.push(im.src); continue; }
+        n++; setBusy(true, `이미지 올리는 중 ${n}/${newOnes}`);
+        const { b64, ext } = await prepImage(im.file, $("#keepOriginal").checked);
+        const path = `images/${cur.id}-${Date.now().toString(36)}${n}.${ext}`;
+        await putFile(path, b64, `이미지 추가: ${title}`);
+        im.src = path; im.file = null; im.url = rawUrl(path);
+        images.push(path);
+      }
+      // 2) data.json 갱신
+      setBusy(true, "목록 저장 중…");
+      const removed = cur.isNew ? [] : ((db.prompts.find((p) => p.id === cur.id) || {}).images || []).filter((s) => !images.includes(s));
+      const entry = {
+        id: cur.id, title, tags, date: $("#fDate").value || "", images,
+        memo: $("#fMemo").value.trim(), setting: $("#fSetting").value.trim(), sections,
+      };
+      // 번역은 적은 것만 저장
+      for (const [key, sel] of [["title_ja", "#fTitleJa"], ["title_en", "#fTitleEn"], ["memo_ja", "#fMemoJa"], ["memo_en", "#fMemoEn"]]) {
+        const v = $(sel).value.trim();
+        if (v) entry[key] = v;
+      }
+      await saveDb((d) => {
+        const i = d.prompts.findIndex((p) => p.id === entry.id);
+        if (i >= 0) d.prompts[i] = entry; else d.prompts.unshift(entry);
+      }, `${cur.isNew ? "추가" : "수정"}: ${title}`);
+      // 3) 뺀 이미지는 저장소에서도 지우기
+      for (const path of removed) await deleteFile(path, `이미지 삭제: ${title}`);
+
+      toast("저장했어요! 사이트에는 1~2분 뒤 반영돼요");
+      edit(db.prompts.find((p) => p.id === entry.id));
+    } catch (e) {
+      toast("저장 실패: " + e.message, true);
+    } finally { setBusy(false); }
+  });
+
+  $("#deleteBtn").addEventListener("click", async () => {
+    if (busy || cur.isNew) return;
+    if (!confirm(`'${cur.title}'을(를) 삭제할까요? 이미지도 같이 지워져요.`)) return;
+    try {
+      setBusy(true, "삭제 중…");
+      const target = db.prompts.find((p) => p.id === cur.id) || {};
+      await saveDb((d) => { d.prompts = d.prompts.filter((p) => p.id !== cur.id); }, `삭제: ${cur.title}`);
+      for (const path of target.images || []) await deleteFile(path, `이미지 삭제: ${cur.title}`);
+      toast("삭제했어요");
+      edit(null);
+    } catch (e) {
+      toast("삭제 실패: " + e.message, true);
+    } finally { setBusy(false); }
+  });
+
+  // ---------- 사이트 설정 ----------
+  function fillSite() {
+    $("#sTitle").value = db.site.title || "";
+    $("#sX").value = db.site.x || "";
+    $("#sTheme").value = db.site.theme || "light";
+    $("#sGc").value = db.site.goatcounter || "";
+    loadStats();
+  }
+  $("#saveSite").addEventListener("click", async () => {
+    try {
+      $("#saveSite").disabled = true;
+      await saveDb((d) => {
+        d.site.title = $("#sTitle").value.trim();
+        d.site.x = $("#sX").value.trim().replace(/^@/, "");
+        d.site.theme = $("#sTheme").value;
+        d.site.goatcounter = $("#sGc").value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\.goatcounter\.com.*$/, "");
+      }, "사이트 설정 변경");
+      toast("설정을 저장했어요");
+      loadStats();
+    } catch (e) { toast("저장 실패: " + e.message, true); }
+    finally { $("#saveSite").disabled = false; }
+  });
+
+  // ---------- 방문자 (GoatCounter) ----------
+  const GC_KEY = "promptArchive.gcKey";
+  const getGcKey = () => { try { return localStorage.getItem(GC_KEY) || ""; } catch (e) { return ""; } };
+  $("#gcKey").value = getGcKey();
+  $("#saveGcKey").addEventListener("click", () => {
+    try { localStorage.setItem(GC_KEY, $("#gcKey").value.trim()); } catch (e) {}
+    toast("API 키를 이 브라우저에 저장했어요");
+    loadStats();
+  });
+  $("#statsReload").addEventListener("click", () => loadStats());
+  const ymd = (d) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+  async function gcGet(code, key, path) {
+    const r = await fetch(`https://${code}.goatcounter.com/api/v0/${path}`, { headers: { Authorization: "Bearer " + key } });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  async function loadStats() {
+    const code = db && db.site && db.site.goatcounter;
+    const body = $("#statsBody"), link = $("#statsLink");
+    if (!code) {
+      body.innerHTML = `<p class="hint">사이트 설정에서 GoatCounter 코드를 넣으면 방문자 수가 여기 보여요.</p>`;
+      link.hidden = true; return;
+    }
+    link.href = `https://${code}.goatcounter.com`;
+    link.hidden = false;
+    const key = getGcKey();
+    if (!key) {
+      body.innerHTML = `<p class="hint">집계는 켜져 있어요. 아래 버튼으로 통계를 보거나, 사이트 설정에 API 키를 넣으면 여기서 바로 보여요.</p>`;
+      return;
+    }
+    body.innerHTML = `<p class="hint">불러오는 중…</p>`;
+    try {
+      const now = new Date(), day = 864e5;
+      const ranges = [["오늘", 0], ["7일", 6], ["30일", 29]];
+      const totals = await Promise.all(ranges.map(([, back]) =>
+        gcGet(code, key, `stats/total?start=${ymd(new Date(now - back * day))}&end=${ymd(now)}`)));
+      let top = [];
+      try {
+        const hits = await gcGet(code, key, `stats/hits?start=${ymd(new Date(now - 29 * day))}&end=${ymd(now)}&limit=5`);
+        top = (hits.hits || []).slice(0, 5);
+      } catch (e) {}
+      body.innerHTML = `
+        <div class="stat-grid">
+          ${ranges.map(([label], i) => `<div class="stat"><b>${Number(totals[i].total ?? 0).toLocaleString()}</b><span>${label}</span></div>`).join("")}
+        </div>
+        ${top.length ? `<ul class="top-paths">${top.map((h) => `<li><span>${esc(h.title || h.path)}</span><span>${Number(h.count ?? 0).toLocaleString()}</span></li>`).join("")}</ul>` : ""}`;
+    } catch (e) {
+      body.innerHTML = `<p class="hint">여기서 숫자를 불러오지 못했어요 (${esc(e.message)}). 아래 버튼으로 통계 페이지에서 확인해 주세요.</p>`;
+    }
+  }
+
+  // 관리자 페이지를 연 브라우저는 방문자 집계에서 빼기 (내 방문은 안 셈)
+  try { localStorage.setItem("skipgc", "t"); } catch (e) {}
+
+  // ---------- 시작 ----------
+  loadCfg();
+  if (cfg.owner && cfg.repo && cfg.token) connect();
+})();

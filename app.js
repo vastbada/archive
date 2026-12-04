@@ -1,0 +1,391 @@
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const BM_KEY = "promptArchive.bookmarks";
+  const THEME_KEY = "promptArchive.theme";
+  const LANG_KEY = "promptArchive.lang";
+  const DEFAULT_GROUPS = [
+    { label: "방향", tags: ["세로", "가로"] },
+    { label: "버전", tags: ["v5", "v4.5"] },
+    { label: "인원", tags: ["1", "2"] },
+    { label: "분류", tags: ["OUTFIT"] },
+  ];
+
+  // =========================================================
+  //  번역 — 사이트 글씨
+  // =========================================================
+  const I18N = {
+    ko: {
+      htmlLang: "ko", all: "All prompts", bookmarks: "Bookmarks",
+      count: (n) => `<span>${n}</span>개의 프롬프트`,
+      search: "제목, 태그, 프롬프트 검색",
+      sortNew: "최신순", sortOld: "오래된순", sortName: "이름순",
+      reset: "필터 초기화",
+      emptyBm: "아직 북마크가 없어요. 마음에 드는 카드의 ♡를 눌러 보세요.",
+      emptyNone: "조건에 맞는 프롬프트가 없어요.",
+      loadFail: "data.json을 불러오지 못했어요.",
+      copyAll: "전체 복사", bookmark: "♡ 북마크", bookmarked: "♥ 북마크됨", copyLink: "링크 복사", copy: "복사",
+      setting: "세팅",
+      added: "북마크에 담았어요", removed: "북마크에서 뺐어요",
+      copied: (name) => `${name} 복사했어요`, copiedAll: "전체 복사했어요", copiedLink: "링크를 복사했어요",
+      untitled: "제목 없음", other: "기타",
+      aBookmark: "북마크", aClose: "닫기", aTheme: "다크/라이트 전환",
+    },
+    ja: {
+      htmlLang: "ja", all: "All prompts", bookmarks: "Bookmarks",
+      count: (n) => `<span>${n}</span>件のプロンプト`,
+      search: "タイトル・タグ・プロンプトで検索",
+      sortNew: "新しい順", sortOld: "古い順", sortName: "名前順",
+      reset: "フィルターを解除",
+      emptyBm: "まだブックマークがありません。気になるカードの♡を押してみてください。",
+      emptyNone: "条件に合うプロンプトがありません。",
+      loadFail: "data.json を読み込めませんでした。",
+      copyAll: "すべてコピー", bookmark: "♡ ブックマーク", bookmarked: "♥ ブックマーク済み", copyLink: "リンクをコピー", copy: "コピー",
+      setting: "設定",
+      added: "ブックマークしました", removed: "ブックマークを外しました",
+      copied: (name) => `${name}をコピーしました`, copiedAll: "すべてコピーしました", copiedLink: "リンクをコピーしました",
+      untitled: "無題", other: "その他",
+      aBookmark: "ブックマーク", aClose: "閉じる", aTheme: "ダーク/ライト切り替え",
+    },
+    en: {
+      htmlLang: "en", all: "All prompts", bookmarks: "Bookmarks",
+      count: (n) => `<span>${n}</span> prompt${n === 1 ? "" : "s"}`,
+      search: "Search titles, tags, prompts",
+      sortNew: "Newest", sortOld: "Oldest", sortName: "Name",
+      reset: "Clear filters",
+      emptyBm: "No bookmarks yet. Tap ♡ on a card you like.",
+      emptyNone: "No prompts match these filters.",
+      loadFail: "Couldn't load data.json.",
+      copyAll: "Copy all", bookmark: "♡ Bookmark", bookmarked: "♥ Bookmarked", copyLink: "Copy link", copy: "Copy",
+      setting: "Settings",
+      added: "Added to bookmarks", removed: "Removed from bookmarks",
+      copied: (name) => `Copied ${name}`, copiedAll: "Copied everything", copiedLink: "Link copied",
+      untitled: "Untitled", other: "Other",
+      aBookmark: "Bookmark", aClose: "Close", aTheme: "Toggle dark/light",
+    },
+  };
+  // 태그·그룹·섹션 이름 번역 (저장은 한국어 그대로, 보여줄 때만 바꿈)
+  const WORDS = {
+    "방향": { ja: "向き", en: "Orientation" },
+    "버전": { ja: "バージョン", en: "Version" },
+    "인원": { ja: "人数", en: "People" },
+    "분류": { ja: "分類", en: "Category" },
+    "기타": { ja: "その他", en: "Other" },
+    "세로": { ja: "縦", en: "Portrait" },
+    "가로": { ja: "横", en: "Landscape" },
+    "베이스": { ja: "ベース", en: "Base" },
+    "네거티브": { ja: "ネガティブ", en: "Negative" },
+    "의상": { ja: "衣装", en: "Outfit" },
+    "프롬프트": { ja: "プロンプト", en: "Prompt" },
+  };
+  let lang = "ko";
+  const T = () => I18N[lang];
+  function w(word) {
+    if (lang === "ko") return word;
+    if (WORDS[word] && WORDS[word][lang]) return WORDS[word][lang];
+    const m = String(word).match(/^캐릭터\s*(\d+)$/);
+    if (m) return (lang === "ja" ? "キャラクター " : "Character ") + m[1];
+    return word;
+  }
+  // 글마다 적은 번역 (title_ja, title_en, memo_ja, memo_en) — 없으면 한국어
+  const tr = (p, field) => (lang !== "ko" && p[`${field}_${lang}`]) || p[field] || "";
+
+  // =========================================================
+  //  상태
+  // =========================================================
+  let DATA = [], byId = new Map(), GROUPS = DEFAULT_GROUPS, SITE = {};
+  const state = { view: "all", q: "", sort: "new", sel: {} }; // sel: {groupLabel: tag}
+
+  // ---------- bookmarks (보는 사람 브라우저에만 저장) ----------
+  let marks = new Set();
+  try { marks = new Set(JSON.parse(localStorage.getItem(BM_KEY) || "[]")); } catch (e) {}
+  const saveMarks = () => { try { localStorage.setItem(BM_KEY, JSON.stringify([...marks])); } catch (e) {} };
+  function toggleMark(id) {
+    marks.has(id) ? marks.delete(id) : marks.add(id);
+    saveMarks();
+    toast(marks.has(id) ? T().added : T().removed);
+  }
+
+  // ---------- helpers ----------
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const placeholder = () => `<div class="ph"><span></span><span></span><span></span></div>`;
+  const HEART = `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1400);
+  }
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+    }
+    toast(msg);
+  }
+  // 전체 복사는 원래 섹션 이름 그대로 (NAI에 붙여 넣을 때 헷갈리지 않게)
+  const fullText = (p) => p.sections.map((s) => `[ ${s.name} ]\n${s.text}`).join("\n\n");
+  const titleOf = (p) => tr(p, "title") || T().untitled;
+
+  // ---------- list ----------
+  const base = () => (state.view === "bookmark" ? DATA.filter((p) => marks.has(p.id)) : DATA);
+  function groupOf(tag) {
+    const g = GROUPS.find((g) => g.tags.includes(tag));
+    return g ? g.label : "기타";
+  }
+  function matches(p, skipGroup) {
+    for (const [g, t] of Object.entries(state.sel)) {
+      if (g === skipGroup || !t) continue;
+      if (!p.tags.includes(t)) return false;
+    }
+    const q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    const hay = [
+      p.title, p.title_ja, p.title_en, p.memo, p.memo_ja, p.memo_en,
+      ...p.tags, ...p.tags.map((t) => w(t)),
+      ...p.sections.map((s) => s.text),
+    ].filter(Boolean).join(" ").toLowerCase();
+    return hay.includes(q);
+  }
+  function list() {
+    const out = base().filter((p) => matches(p));
+    if (state.sort === "new") out.sort((a, b) => b._t - a._t || a._i - b._i);
+    if (state.sort === "old") out.sort((a, b) => (a._t || Infinity) - (b._t || Infinity) || a._i - b._i);
+    if (state.sort === "name") out.sort((a, b) => titleOf(a).localeCompare(titleOf(b), T().htmlLang, { numeric: true }));
+    return out;
+  }
+
+  function renderFilters() {
+    const groups = GROUPS.map((g) => ({ label: g.label, tags: [...g.tags] }));
+    const known = new Set(groups.flatMap((g) => g.tags));
+    const extra = [...new Set(DATA.flatMap((p) => p.tags))].filter((t) => !known.has(t));
+    if (extra.length) groups.push({ label: "기타", tags: extra });
+
+    $("#filters").innerHTML = groups.map((g) => {
+      const pool = base().filter((p) => matches(p, g.label));
+      const opts = g.tags.map((t) => {
+        const n = pool.filter((p) => p.tags.includes(t)).length;
+        const on = state.sel[g.label] === t;
+        if (!n && !on) return "";
+        return `<button class="opt ${on ? "on" : ""}" data-g="${esc(g.label)}" data-t="${esc(t)}"><i></i>${esc(w(t))}<small>${n}</small></button>`;
+      }).join("");
+      return opts ? `<div class="fgroup"><span class="flabel">${esc(w(g.label))}</span>${opts}</div>` : "";
+    }).join("");
+  }
+
+  function render() {
+    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.view === state.view));
+    $("#viewLabel").textContent = state.view === "bookmark" ? T().bookmarks : T().all;
+    renderFilters();
+    const items = list();
+    $("#countLine").innerHTML = T().count(items.length);
+    $("#resetBtn").hidden = !(state.q || Object.values(state.sel).some(Boolean));
+    $("#grid").innerHTML = items.map((p) => `
+      <article class="card" data-id="${esc(p.id)}">
+        <div class="thumb">${p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : placeholder()}</div>
+        <div class="card-foot">
+          <div class="card-text">
+            <div class="card-title">${esc(titleOf(p))}</div>
+            <div class="card-tags">${p.tags.map((t) => `<span>${esc(w(t))}</span>`).join("")}</div>
+          </div>
+          <button class="heart ${marks.has(p.id) ? "on" : ""}" data-heart="${esc(p.id)}" aria-label="${esc(T().aBookmark)}">${HEART}</button>
+        </div>
+      </article>`).join("");
+    const empty = $("#empty");
+    empty.hidden = !!items.length;
+    if (!items.length) empty.textContent = state.view === "bookmark" && !marks.size ? T().emptyBm : T().emptyNone;
+  }
+
+  // ---------- modal ----------
+  const modal = $("#modal");
+  let openId = null;
+  function showImage(p, i) {
+    $("#mMain").innerHTML = p.images[i] ? `<img src="${esc(p.images[i])}" alt="${esc(titleOf(p))}">` : placeholder();
+    document.querySelectorAll("#mThumbs button").forEach((b, j) => b.classList.toggle("on", i === j));
+  }
+  function syncBm() {
+    const on = marks.has(openId), b = $("#bmBtn");
+    b.textContent = on ? T().bookmarked : T().bookmark;
+    b.classList.toggle("on", on);
+  }
+  function openModal(id) {
+    const p = byId.get(id);
+    if (!p) return;
+    openId = id;
+    $("#mTitle").textContent = titleOf(p);
+    $("#mTags").innerHTML = p.tags.map((t) => `<span><i></i>${esc(w(groupOf(t)))} <b>${esc(w(t))}</b></span>`).join("");
+    $("#mMeta").textContent = [p.date, p.setting ? `${T().setting} ${p.setting}` : ""].filter(Boolean).join("   ·   ");
+    const memo = tr(p, "memo");
+    $("#mMemo").hidden = !memo; $("#mMemo").textContent = memo;
+    $("#mThumbs").innerHTML = p.images.length > 1
+      ? p.images.map((src, i) => `<button data-img="${i}"><img src="${esc(src)}" alt=""></button>`).join("") : "";
+    showImage(p, 0);
+    $("#mSections").innerHTML = p.sections.map((s, i) => `
+      <div class="sec">
+        <div class="sec-head"><b>${esc(w(s.name))}</b><button class="btn-white sm" data-copy="${i}">${esc(T().copy)}</button></div>
+        <pre>${esc(s.text)}</pre>
+      </div>`).join("");
+    syncBm();
+    if (!modal.open) modal.showModal();
+    modal.querySelector(".m-info").scrollTop = 0;
+    history.replaceState(null, "", "#p/" + encodeURIComponent(id));
+    // 어떤 프롬프트가 많이 열렸는지 집계 (GoatCounter를 켰을 때만)
+    if (window.goatcounter && window.goatcounter.count) {
+      try { window.goatcounter.count({ path: "prompt/" + id, title: p.title, event: true }); } catch (e) {}
+    }
+  }
+  modal.addEventListener("close", () => {
+    openId = null;
+    history.replaceState(null, "", state.view === "bookmark" ? "#bookmark" : location.pathname + location.search);
+    render();
+  });
+
+  // ---------- 언어 ----------
+  function applyLang(next) {
+    lang = I18N[next] ? next : "ko";
+    document.documentElement.lang = T().htmlLang;
+    $("#q").placeholder = T().search;
+    $("#sort").options[0].text = T().sortNew;
+    $("#sort").options[1].text = T().sortOld;
+    $("#sort").options[2].text = T().sortName;
+    $("#resetBtn").textContent = T().reset;
+    $("#copyAll").textContent = T().copyAll;
+    $("#linkBtn").textContent = T().copyLink;
+    $("#closeBtn").setAttribute("aria-label", T().aClose);
+    $("#themeBtn").setAttribute("aria-label", T().aTheme);
+    $("#langCode").textContent = lang.toUpperCase();
+    document.querySelectorAll("#langMenu button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+    render();
+    if (openId) openModal(openId);
+  }
+  // 지구본 버튼 → 언어 메뉴
+  function setMenu(open) {
+    $("#langMenu").hidden = !open;
+    $("#langBtn").setAttribute("aria-expanded", String(open));
+  }
+  $("#langBtn").addEventListener("click", (e) => { e.stopPropagation(); setMenu($("#langMenu").hidden); });
+  $("#langMenu").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lang]");
+    if (!b) return;
+    try { localStorage.setItem(LANG_KEY, b.dataset.lang); } catch (err) {}
+    applyLang(b.dataset.lang);
+    setMenu(false);
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#lang")) setMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  function initialLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q && I18N[q]) return q;
+    try { const s = localStorage.getItem(LANG_KEY); if (s && I18N[s]) return s; } catch (e) {}
+    const nav = (navigator.language || "ko").toLowerCase();
+    if (nav.startsWith("ja")) return "ja";
+    if (nav.startsWith("ko")) return "ko";
+    return "en";
+  }
+
+  // ---------- routing ----------
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h === "bookmark") { state.view = "bookmark"; render(); }
+    else if (h.startsWith("p/")) { render(); openModal(h.slice(2)); }
+    else { state.view = "all"; render(); }
+  }
+
+  // ---------- events ----------
+  $("#q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  $("#filters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-t]");
+    if (!b) return;
+    const g = b.dataset.g, t = b.dataset.t;
+    state.sel[g] = state.sel[g] === t ? "" : t;
+    render();
+  });
+  $("#resetBtn").addEventListener("click", () => { state.sel = {}; state.q = ""; $("#q").value = ""; render(); });
+  $("#grid").addEventListener("click", (e) => {
+    const h = e.target.closest("[data-heart]");
+    if (h) { e.stopPropagation(); toggleMark(h.dataset.heart); render(); return; }
+    const c = e.target.closest(".card");
+    if (c) openModal(c.dataset.id);
+  });
+  document.querySelectorAll("#nav a").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (modal.open) modal.close();
+    const href = a.getAttribute("href");
+    history.replaceState(null, "", href === "#" ? location.pathname + location.search : href);
+    route();
+  }));
+  $("#brand").addEventListener("click", (e) => {
+    e.preventDefault();
+    state.sel = {}; state.q = ""; $("#q").value = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    route();
+  });
+  $("#mThumbs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-img]");
+    if (b) showImage(byId.get(openId), +b.dataset.img);
+  });
+  $("#mSections").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]");
+    if (!b) return;
+    const s = byId.get(openId).sections[+b.dataset.copy];
+    copy(s.text, T().copied(w(s.name)));
+  });
+  $("#copyAll").addEventListener("click", () => copy(fullText(byId.get(openId)), T().copiedAll));
+  $("#bmBtn").addEventListener("click", () => { toggleMark(openId); syncBm(); });
+  $("#linkBtn").addEventListener("click", () => copy(location.href, T().copiedLink));
+  $("#closeBtn").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+  window.addEventListener("hashchange", route);
+  // 다크 / 라이트 토글 (보는 사람 브라우저에 기억)
+  $("#themeBtn").addEventListener("click", () => {
+    const next = document.body.dataset.theme === "dark" ? "light" : "dark";
+    document.body.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // ---------- load ----------
+  lang = initialLang();
+  fetch("data.json?v=" + Date.now(), { cache: "no-store" })
+    .then((r) => r.json())
+    .then((json) => {
+      SITE = json.site || {};
+      GROUPS = SITE.groups || DEFAULT_GROUPS;
+      DATA = (json.prompts || []).map((p, i) => ({
+        ...p,
+        id: String(p.id ?? i),
+        title: p.title || "",
+        tags: p.tags || [],
+        images: p.images || [],
+        sections: (p.sections || []).filter((s) => s.text),
+        _i: i,
+        _t: p.date ? Date.parse(p.date) || 0 : 0,
+      }));
+      byId = new Map(DATA.map((p) => [p.id, p]));
+
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      const theme = new URLSearchParams(location.search).get("theme") || saved || SITE.theme || "light";
+      document.body.dataset.theme = theme === "dark" ? "dark" : "light";
+      if (SITE.title) { $("#siteTitle").textContent = SITE.title; $("#footTitle").textContent = SITE.title; document.title = SITE.title + " · Prompt Archive"; }
+      if (SITE.x) { $("#xLink").href = "https://x.com/" + SITE.x; $("#xLink").textContent = "@" + SITE.x; }
+      // 방문자 집계 — data.json 의 site.goatcounter 에 코드가 있을 때만 켜짐
+      if (SITE.goatcounter) {
+        const gc = document.createElement("script");
+        gc.async = true;
+        gc.src = "https://gc.zgo.at/count.js";
+        gc.dataset.goatcounter = `https://${SITE.goatcounter}.goatcounter.com/count`;
+        document.body.appendChild(gc);
+      }
+      applyLang(lang);
+      route();
+    })
+    .catch(() => {
+      $("#empty").hidden = false;
+      $("#empty").textContent = T().loadFail;
+    });
+})();

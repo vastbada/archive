@@ -1,0 +1,116 @@
+{
+ "site": {
+  "title": "BADA",
+  "x": "vast_bada",
+  "theme": "light",
+  "groups": [
+   {
+    "label": "방향",
+    "tags": [
+     "세로",
+     "가로"
+    ]
+   },
+   {
+    "label": "버전",
+    "tags": [
+     "v5",
+     "v4.5"
+    ]
+   },
+   {
+    "label": "인원",
+    "tags": [
+     "1",
+     "2"
+    ]
+   },
+   {
+    "label": "분류",
+    "tags": [
+     "OUTFIT"
+    ]
+   }
+  ],
+  "goatcounter": ""
+ },
+ "prompts": [
+  {
+   "id": "sample-1",
+   "title": "예시 — 새벽 바다 산책",
+   "title_ja": "例 — 夜明けの海を散歩",
+   "title_en": "Sample — Dawn walk by the sea",
+   "tags": [
+    "세로",
+    "v5",
+    "1"
+   ],
+   "date": "2026-12-04",
+   "images": [],
+   "memo": "예시 항목이에요. 관리자 페이지에서 지우거나 고쳐서 쓰면 돼요.",
+   "memo_ja": "サンプルです。管理ページで削除・編集して使ってください。",
+   "memo_en": "A sample entry. Edit or delete it from the admin page.",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1girl, solo, beach, dawn, blue hour, wind, hair blowing, white dress, waves, soft light"
+    },
+    {
+     "name": "네거티브",
+     "text": "lowres, bad anatomy, bad hands, text, watermark, worst quality"
+    }
+   ]
+  },
+  {
+   "id": "sample-2",
+   "title": "예시 — 카페 창가 둘이서",
+   "tags": [
+    "가로",
+    "v4.5",
+    "2"
+   ],
+   "date": "2026-12-01",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "2boys, cafe, window seat, afternoon, warm light, coffee cup, cozy"
+    },
+    {
+     "name": "캐릭터 1",
+     "text": "boy, brown hair, glasses, knit sweater, smiling"
+    },
+    {
+     "name": "캐릭터 2",
+     "text": "boy, silver hair, ponytail, white shirt, looking out window"
+    },
+    {
+     "name": "네거티브",
+     "text": "lowres, bad anatomy, bad hands, worst quality"
+    }
+   ]
+  },
+  {
+   "id": "sample-3",
+   "title": "예시 — 겨울 코트 코디",
+   "tags": [
+    "세로",
+    "v5",
+    "OUTFIT"
+   ],
+   "date": "2026-11-28",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "의상",
+     "text": "navy duffle coat, white turtleneck, plaid scarf, black pleated skirt, brown boots"
+    }
+   ]
+  }
+ ]
+}

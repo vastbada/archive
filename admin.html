@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>관리자 · Prompt Archive</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="bar">
+    <b>관리자</b>
+    <span class="status" id="status">연결 안 됨</span>
+    <a href="./" target="_blank">사이트 보기 ↗</a>
+  </header>
+
+  <!-- 1. 연결 -->
+  <section class="panel" id="connectPanel">
+    <h2>깃허브 연결</h2>
+    <p class="hint">토큰은 <b>이 브라우저에만</b> 저장돼요. 저장소에는 올라가지 않아요.</p>
+    <div class="row">
+      <label>아이디(owner)<input id="owner" placeholder="예: vast-bada"></label>
+      <label>저장소 이름<input id="repo" placeholder="예: prompt-archive"></label>
+      <label>브랜치<input id="branch" value="main"></label>
+    </div>
+    <label>토큰 (Fine-grained token)<input id="token" type="password" placeholder="github_pat_..."></label>
+    <div class="actions">
+      <button class="btn primary" id="connectBtn">연결하기</button>
+      <button class="btn ghost" id="logoutBtn">이 브라우저에서 토큰 지우기</button>
+    </div>
+  </section>
+
+  <!-- 2. 목록 + 편집 -->
+  <div class="work" id="work" hidden>
+    <aside class="listcol">
+      <div class="list-top">
+        <button class="btn primary wide" id="newBtn">＋ 새 프롬프트</button>
+        <input id="filter" placeholder="목록 검색">
+      </div>
+      <ul class="list" id="list"></ul>
+      <section class="stats" id="statsBox">
+        <div class="stats-head">
+          <b>방문자</b>
+          <button class="btn small" id="statsReload" title="새로고침">↻</button>
+        </div>
+        <div class="stats-body" id="statsBody">
+          <p class="hint">사이트 설정에서 GoatCounter 코드를 넣으면 방문자 수가 여기 보여요.</p>
+        </div>
+        <a class="btn small wide" id="statsLink" target="_blank" rel="noopener" hidden>GoatCounter 통계 페이지 열기 ↗</a>
+      </section>
+      <details class="site-set">
+        <summary>사이트 설정</summary>
+        <label>사이트 이름<input id="sTitle"></label>
+        <label>X 아이디 (@ 빼고)<input id="sX"></label>
+        <label>디자인
+          <select id="sTheme">
+            <option value="light">LIGHT — 밝은 버전 (기본)</option>
+            <option value="dark">DARK — 어두운 버전</option>
+          </select>
+        </label>
+        <label>GoatCounter 코드 (방문자 집계)
+          <input id="sGc" placeholder="예: vastbada  →  vastbada.goatcounter.com">
+        </label>
+        <button class="btn" id="saveSite">설정 저장</button>
+        <label class="gap-top">GoatCounter API 키 <small>(이 브라우저에만 저장)</small>
+          <input id="gcKey" type="password" placeholder="방문자 수를 여기서 바로 보려면">
+        </label>
+        <button class="btn small" id="saveGcKey">API 키 저장</button>
+      </details>
+    </aside>
+
+    <section class="panel editor" id="editor">
+      <div class="ed-head">
+        <h2 id="edTitle">새 프롬프트</h2>
+        <span class="hint" id="edId"></span>
+      </div>
+
+      <label>제목<input id="fTitle" placeholder="예: 비 갠 뒤 옥상"></label>
+      <details class="trans">
+        <summary>일본어 · 영어 번역 (선택 — 비워 두면 한국어로 보여요)</summary>
+        <div class="row">
+          <label>日本語 제목<input id="fTitleJa" placeholder="例: 雨上がりの屋上"></label>
+          <label>English 제목<input id="fTitleEn" placeholder="e.g. Rooftop after rain"></label>
+        </div>
+        <div class="row">
+          <label>日本語 메모<textarea id="fMemoJa" rows="2"></textarea></label>
+          <label>English 메모<textarea id="fMemoEn" rows="2"></textarea></label>
+        </div>
+      </details>
+      <div class="row">
+        <label>날짜<input id="fDate" type="date"></label>
+        <label>세팅 (선택)<input id="fSetting" placeholder="예: 28 6 0.1"></label>
+      </div>
+
+      <div class="field">
+        <span class="lbl">태그</span>
+        <div id="tagGroups"></div>
+        <input id="fExtraTags" placeholder="그 밖의 태그 (쉼표로 구분, 예: 치비, 남캐)">
+      </div>
+
+      <label>메모 — 날짜 아래에 작게 보이는 글
+        <textarea id="fMemo" rows="3" placeholder="사용 팁, 주의할 점, 추가 설명 등"></textarea>
+      </label>
+
+      <div class="field">
+        <span class="lbl">이미지 <small>첫 번째가 썸네일 · ◀ ▶로 순서 바꾸기</small></span>
+        <div class="imgs" id="imgs"></div>
+        <div class="img-add">
+          <input type="file" id="fFiles" accept="image/*" multiple>
+          <label class="check"><input type="checkbox" id="keepOriginal"> 원본 그대로 올리기 (NAI 메타데이터 유지, 용량 큼)</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">프롬프트 섹션</span>
+        <div id="sections"></div>
+        <div class="sec-add">
+          <button class="btn small" data-add="베이스">＋ 베이스</button>
+          <button class="btn small" data-add="캐릭터 1">＋ 캐릭터 1</button>
+          <button class="btn small" data-add="캐릭터 2">＋ 캐릭터 2</button>
+          <button class="btn small" data-add="네거티브">＋ 네거티브</button>
+          <button class="btn small" data-add="">＋ 직접 입력</button>
+        </div>
+      </div>
+
+      <div class="actions sticky">
+        <button class="btn primary" id="saveBtn">저장하고 올리기</button>
+        <button class="btn danger" id="deleteBtn" hidden>삭제</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
