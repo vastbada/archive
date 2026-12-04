@@ -48,7 +48,9 @@
     "v5"
    ],
    "date": "",
-   "images": [],
+   "images": [
+    "images/n-teaoxgbf-mx8zv2aa1.webp"
+   ],
    "memo": "",
    "setting": "",
    "sections": [
@@ -60,8 +62,7 @@
      "name": "네거티브",
      "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, watermark, signature, earrings, extra people, yellow tint, full body, sprocket holes, perforations, film strip holes, arrows, arrow marks, rows of arrows, speech bubble"
     }
-   ],
-   "from": "notion:201-250"
+   ]
   },
   {
    "id": "n-bmq4ik96",
