@@ -4419,7 +4419,10 @@
    "title": "불티",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-01",
    "images": [
@@ -4433,7 +4436,6 @@
      "text": "bust shot, from below, low angle, looking at viewer,\n2::wind::, 2::embers swirling::, 2::floating embers::,\nash particles, cinders, smoke, heat haze,\nhair blowing, coat fluttering,\ncold expression, narrow eyes,\nblack suit jacket, white dress shirt, loosened necktie,\n2::burning city background::, fire glow, night,\ncinematic lighting, orange rim lighting, high contrast"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "ブルティ",
    "title_en": "spark"
   },
