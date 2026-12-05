@@ -4884,7 +4884,10 @@
    "title": "닉",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-06",
    "images": [
@@ -4898,9 +4901,8 @@
      "text": "sticker sheet, chibi inset, 1.2::thick outline::, sticker, outlined, 2::border::, 2::frame border::, white border around sticker, solo, 2::fox ear costume::, 2::orange fox ears headband::, fox tail, green hawaiian shirt, loosened necktie, dark purple necktie, khaki pants, casual outfit, hands in pockets, 2::standing::, leaning back, head tilt, half-closed eyes, smirk, cool expression, 2::orange and green theme::, 2::city skyline background::, buildings silhouette, traffic light, paw print, star, sunglasses sticker, popsicle, tie sticker, fox paw, sparkle, small hearts, confetti, checkerboard pattern, flat color, cel shading,"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "nick",
-   "title_ja": "ニック"
+   "title_ja": "ニック",
+   "title_en": "nick"
   },
   {
    "id": "n-1o72v2zv",
