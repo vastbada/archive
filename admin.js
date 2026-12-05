@@ -179,6 +179,7 @@
       $("#connectPanel").hidden = true;
       $("#work").hidden = false;
       fillSite(); renderList(); edit(null);
+      loadRepoFiles().then(syncRepair).catch(() => {});
     } catch (e) {
       toast(e.status === 401 ? "토큰이 틀렸거나 만료됐어요" : e.status === 404 ? "저장소나 data.json을 찾을 수 없어요 (권한도 확인)" : "연결 실패: " + e.message, true);
     } finally { $("#connectBtn").disabled = false; }
@@ -191,6 +192,14 @@
 
   // ---------- 목록 ----------
   // ---------- 섞인 그림 · 겹친 id 찾기 ----------
+  let repoFiles = null; // 저장소에 실제로 있는 파일 목록
+  async function loadRepoFiles() {
+    const ref = await gh(`git/ref/heads/${encodeURIComponent(cfg.branch)}?_=${Date.now()}`);
+    const c = await gh(`git/commits/${ref.object.sha}`);
+    const t = await gh(`git/trees/${c.tree.sha}?recursive=1`);
+    repoFiles = t.truncated ? null : new Set((t.tree || []).filter((x) => x.type === "blob").map((x) => x.path));
+    return { ref, c, files: repoFiles };
+  }
   function findProblems() {
     const idCount = new Map(), imgCount = new Map();
     for (const p of db.prompts) {
@@ -199,30 +208,34 @@
     }
     const sharedImgs = new Set([...imgCount].filter(([, n]) => n > 1).map(([i]) => i));
     const dupIds = new Set([...idCount].filter(([, n]) => n > 1).map(([i]) => i));
-    const mixed = db.prompts.filter((p) => (p.images || []).some((i) => sharedImgs.has(i)));
-    return { sharedImgs, dupIds, mixed, nDup: db.prompts.filter((p) => dupIds.has(p.id)).length };
+    const missing = new Set(repoFiles ? [...imgCount.keys()].filter((i) => !repoFiles.has(i)) : []);
+    const mixed = db.prompts.filter((p) => (p.images || []).some((i) => sharedImgs.has(i) || missing.has(i)));
+    return { sharedImgs, dupIds, missing, mixed, nDup: db.prompts.filter((p) => dupIds.has(p.id)).length };
   }
   function syncRepair() {
     const box = $("#repairBox");
     if (!box || !db) return;
     const pr = findProblems();
     box.hidden = !pr.mixed.length && !pr.dupIds.size;
-    $("#repairText").textContent = `그림이 다른 글과 섞인 글 ${pr.mixed.length}개` + (pr.nDup ? ` · 번호(id)가 겹친 글 ${pr.nDup}개` : "") + "가 있어요.";
+    $("#repairText").textContent = `그림이 섞였거나 깨진 글 ${pr.mixed.length}개` + (pr.nDup ? ` · 번호(id)가 겹친 글 ${pr.nDup}개` : "") + "가 있어요.";
   }
   $("#repairBtn").addEventListener("click", async () => {
     if (busy) return;
     const pr0 = findProblems();
-    if (!confirm(`정리할까요?\n\n· 섞인 그림 ${pr0.sharedImgs.size}장을 글 ${pr0.mixed.length}개에서 빼고 저장소에서도 지워요.\n· 번호가 겹친 글은 각자 다른 번호로 바꿔요.\n· 직접 올린 다른 그림, 프롬프트, 날짜, 태그는 그대로예요.\n\n정리한 뒤 노션에서 다시 가져오면 빠진 그림이 제자리에 채워져요.`)) return;
+    if (!confirm(`정리할까요?\n\n· 섞이거나 깨진 그림 ${pr0.sharedImgs.size + pr0.missing.size}장을 글 ${pr0.mixed.length}개에서 빼고 저장소에서도 지워요.\n· 번호가 겹친 글은 각자 다른 번호로 바꿔요.\n· 직접 올린 다른 그림, 프롬프트, 날짜, 태그는 그대로예요.\n\n정리한 뒤 노션에서 다시 가져오면 빠진 그림이 제자리에 채워져요.`)) return;
     busy = true; $("#repairBtn").disabled = true; $("#repairBtn").textContent = "정리하는 중…";
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
         await loadDb();
+        const { ref, c: headCommit, files } = await loadRepoFiles();
         const next = JSON.parse(JSON.stringify(db));
         const before = db; db = next;
         const pr = findProblems();
         db = before;
         // 1) 섞인 그림 빼기
-        for (const p of next.prompts) p.images = (p.images || []).filter((i) => !pr.sharedImgs.has(i));
+        for (const p of next.prompts) p.images = (p.images || []).filter((i) => !pr.sharedImgs.has(i) && !pr.missing.has(i));
+        // 저장소에 실제로 있는 파일만 지우기 (없는 파일을 지우라고 하면 깃허브가 거절해요)
+        const toDelete = [...pr.sharedImgs].filter((path) => !files || files.has(path));
         // 2) 겹친 id 고치기 (첫 번째는 그대로, 나머지는 -2, -3…)
         const used = new Set(), seen = new Set();
         next.prompts.forEach((p) => { if (!pr.dupIds.has(p.id)) used.add(p.id); });
@@ -233,14 +246,12 @@
           used.add(id); p.id = id;
         }
         const blob = await gh("git/blobs", { method: "POST", body: JSON.stringify({ content: textToB64(JSON.stringify(next, null, 1) + "\n"), encoding: "base64" }) });
-        const ref = await gh(`git/ref/heads/${encodeURIComponent(cfg.branch)}?_=${Date.now()}`);
-        const headCommit = await gh(`git/commits/${ref.object.sha}`);
         const tree = await gh("git/trees", { method: "POST", body: JSON.stringify({
           base_tree: headCommit.tree.sha,
           tree: [{ path: "data.json", mode: "100644", type: "blob", sha: blob.sha },
-                 ...[...pr.sharedImgs].map((path) => ({ path, mode: "100644", type: "blob", sha: null }))],
+                 ...toDelete.map((path) => ({ path, mode: "100644", type: "blob", sha: null }))],
         }) });
-        const commit = await gh("git/commits", { method: "POST", body: JSON.stringify({ message: `정리: 섞인 그림 ${pr.sharedImgs.size}장 빼기, 겹친 id ${pr.nDup}개 고치기`, tree: tree.sha, parents: [ref.object.sha] }) });
+        const commit = await gh("git/commits", { method: "POST", body: JSON.stringify({ message: `정리: 섞이거나 깨진 그림 ${pr.sharedImgs.size + pr.missing.size}장 빼기, 겹친 id ${pr.nDup}개 고치기`, tree: tree.sha, parents: [ref.object.sha] }) });
         try {
           await gh(`git/refs/heads/${encodeURIComponent(cfg.branch)}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
           db = next; dbSha = blob.sha; rememberSave();
@@ -715,7 +726,8 @@
         if (i >= 0) d.prompts[i] = entry; else d.prompts.unshift(entry);
       }, `${cur.isNew ? "추가" : "수정"}: ${title}`);
       // 3) 뺀 이미지는 저장소에서도 지우기
-      for (const path of removed) await deleteFile(path, `이미지 삭제: ${title}`);
+      const stillUsed = new Set(db.prompts.flatMap((p) => p.images || []));
+      for (const path of removed) if (!stillUsed.has(path)) await deleteFile(path, `이미지 삭제: ${title}`).catch(() => {});
 
       const nextP = nextAfter && db.prompts.find((p) => p.id === nextAfter);
       if (nextP) {
@@ -737,7 +749,8 @@
       setBusy(true, "삭제 중…");
       const target = db.prompts.find((p) => p.id === cur.id) || {};
       await saveDb((d) => { d.prompts = d.prompts.filter((p) => p.id !== cur.id); }, `삭제: ${cur.title}`);
-      for (const path of target.images || []) await deleteFile(path, `이미지 삭제: ${cur.title}`);
+      const stillUsed = new Set(db.prompts.flatMap((p) => p.images || []));
+      for (const path of target.images || []) if (!stillUsed.has(path)) await deleteFile(path, `이미지 삭제: ${cur.title}`).catch(() => {});
       toast("삭제했어요");
       edit(null);
     } catch (e) {
