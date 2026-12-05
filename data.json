@@ -8359,7 +8359,10 @@
    "id": "n-1l15rfl2f4c",
    "title": "늑대랑 토끼",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "픽스",
+    "2"
    ],
    "date": "",
    "images": [
@@ -8373,7 +8376,8 @@
      "text": "high complexity, depthness, meta:golden era, full color, illustration, sketchy lineart, soft light coloring, cowboy shot, straight-on, 2::height difference ::, 2::white background ::, simple background, A cute, playful illustration on a plain white background. 3::B stands behind A and hugs A tightly from behind ::, both big arms wrapped firmly around A's chest and waist, squeezing, B's chin resting on top of A's head. A stands in front, much smaller, squished in the hug, cheeks flushed with heavy blush, eyes squeezed half shut, a sweat drop, mouth open in a flustered little complaint. B looks down calmly with sleepy half-lidded eyes, content. 3::two round thought bubbles connected by small dots ::. 2::on the upper left, a thought bubble coming from B's head shows a tiny fluffy [COLOR] rabbit with a little blush ::, wiggling nervously. 2::on the upper right, a thought bubble coming from A's head shows a big fierce [COLOR] wolf with sharp eyes ::, drawn with dramatic shading lines. 2::large loose handwritten Korean sound effect text reading \"꽈악\" written beside them on the left ::, wobbly squeeze lines around the hug. soft pastel colors, light shading, cute, comedic, cozy, affectionate"
     }
    ],
-   "from": "notion:01-50"
+   "title_ja": "オオカミとウサギ",
+   "title_en": "wolf and rabbit"
   },
   {
    "id": "n-1cu843pf2ba",
