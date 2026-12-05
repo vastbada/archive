@@ -111,6 +111,25 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   background: radial-gradient(circle at 35% 30%, #fff, var(--sky) 65%);
   box-shadow: 0 0 0 3px var(--sky-soft);
 }
+.brand-wrap { position: relative; display: flex; align-items: center; gap: 9px; justify-self: start; }
+button.brand-dot { border: 0; padding: 0; cursor: pointer; flex: none; transition: transform .2s, box-shadow .2s; }
+button.brand-dot:hover, button.brand-dot[aria-expanded="true"] { transform: scale(1.25); box-shadow: 0 0 0 4px var(--sky-soft), 0 0 12px var(--sky); }
+.notice-pop {
+  position: absolute; top: calc(100% + 12px); left: -6px; z-index: 50; width: max-content; max-width: min(320px, 86vw);
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 16px 12px; box-shadow: 0 18px 40px -14px rgba(20, 40, 80, .28);
+  animation: popIn .16s ease-out;
+}
+.notice-pop[hidden] { display: none; }
+.notice-pop::before {
+  content: ""; position: absolute; top: -6px; left: 9px; width: 10px; height: 10px; transform: rotate(45deg);
+  background: var(--surface); border-left: 1px solid var(--line); border-top: 1px solid var(--line);
+}
+.notice-title { margin: 0 0 8px; font-weight: 600; font-size: 13.5px; color: var(--sky-deep); }
+.notice-pop ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.notice-pop li { font-size: 13px; line-height: 1.45; color: var(--text-2); padding-left: 14px; position: relative; }
+.notice-pop li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--sky); }
+@keyframes popIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .brand b { font-weight: 700; font-size: 18px; letter-spacing: .06em; }
 .brand-sub { color: var(--text-3); font-size: 14px; letter-spacing: .02em; }
 .seg {
@@ -149,8 +168,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .top-right { justify-self: end; display: flex; align-items: center; gap: 10px; }
 .foot {
   max-width: 1320px; margin: 0 auto; padding: 22px 28px 40px;
-  display: flex; justify-content: space-between; align-items: center;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
   border-top: 1px solid var(--line); font-size: 13px; color: var(--text-3);
+}
+.foot > :last-child { justify-self: end; }
+.foot-notice { text-align: center; font-size: 12px; opacity: .85; }
+@media (max-width: 760px) {
+  .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 6px; }
+  .foot > :last-child { justify-self: center; }
+  .foot-notice { order: -1; }
 }
 .foot b { color: var(--text-2); }
 .x-link { font-size: 13px; color: var(--text-3); }

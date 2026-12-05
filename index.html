@@ -7,16 +7,22 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
-  <link rel="stylesheet" href="style.css?v=1206a">
+  <link rel="stylesheet" href="style.css?v=1206d">
 </head>
 <body data-theme="dark">
   <header class="top">
     <div class="top-inner">
-      <a class="brand" href="#" id="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <b id="siteTitle">BADA</b>
-        <span class="brand-sub">Prompt Archive</span>
-      </a>
+      <div class="brand-wrap">
+        <button class="brand-dot" id="noticeBtn" aria-label="이용 안내" aria-expanded="false"></button>
+        <a class="brand" href="#" id="brand">
+          <b id="siteTitle">BADA</b>
+          <span class="brand-sub">Prompt Archive</span>
+        </a>
+        <div class="notice-pop" id="noticePop" hidden>
+          <p class="notice-title" id="noticeTitle">♡ 이용 안내</p>
+          <ul id="noticeList"></ul>
+        </div>
+      </div>
       <nav class="seg" id="nav">
         <a href="#" data-view="all">All</a>
         <a href="#bookmark" data-view="bookmark">Bookmark</a>
@@ -86,6 +92,7 @@
 
   <footer class="foot">
     <span>© <b id="footTitle">BADA</b> Prompt Archive</span>
+    <span class="foot-notice" id="footNotice"></span>
     <a class="x-link" id="xLink" target="_blank" rel="noopener"></a>
   </footer>
 
@@ -127,6 +134,6 @@
   </dialog>
 
   <div class="toast" id="toast"></div>
-  <script src="app.js?v=1206a"></script>
+  <script src="app.js?v=1206d"></script>
 </body>
 </html>

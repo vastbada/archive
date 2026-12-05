@@ -29,6 +29,8 @@
       copied: (name) => `${name} 복사했어요`, copiedAll: "전체 복사했어요", copiedLink: "링크를 복사했어요",
       untitled: "제목 없음", other: "기타",
       aBookmark: "북마크", aClose: "닫기", aTheme: "다크/라이트 전환", aTop: "맨 위로", aBottom: "맨 아래로",
+      noticeTitle: "♡ 이용 안내", notice: ["프롬프트는 자유롭게 사용·수정 OK", "재배포·판매 금지", "에셋 사용은 DM 주세요"],
+      noticeShort: "Use & edit freely · No redistribution or resale · DM for asset use",
     },
     ja: {
       htmlLang: "ja", all: "Prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "キーワードを入力してください。",
@@ -45,6 +47,8 @@
       copied: (name) => `${name}をコピーしました`, copiedAll: "すべてコピーしました", copiedLink: "リンクをコピーしました",
       untitled: "無題", other: "その他",
       aBookmark: "ブックマーク", aClose: "閉じる", aTheme: "ダーク/ライト切り替え", aTop: "トップへ", aBottom: "一番下へ",
+      noticeTitle: "♡ ご利用について", notice: ["プロンプトは自由に使用・編集OK", "再配布・販売禁止", "素材のご利用はDMへ"],
+      noticeShort: "自由に使用・編集OK・再配布/販売禁止・素材のご利用はDMへ",
     },
     en: {
       htmlLang: "en", all: "Prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "Type a keyword to search.",
@@ -61,6 +65,8 @@
       copied: (name) => `Copied ${name}`, copiedAll: "Copied everything", copiedLink: "Link copied",
       untitled: "Untitled", other: "Other",
       aBookmark: "Bookmark", aClose: "Close", aTheme: "Toggle dark/light", aTop: "Back to top", aBottom: "Go to bottom",
+      noticeTitle: "♡ Notice", notice: ["Use & edit prompts freely", "No redistribution or resale", "DM for asset use"],
+      noticeShort: "Use & edit freely · No redistribution or resale · DM for asset use",
     },
   };
   // 태그·그룹·섹션 이름 번역 (저장은 한국어 그대로, 보여줄 때만 바꿈)
@@ -268,6 +274,9 @@
     lang = I18N[next] ? next : "ko";
     document.documentElement.lang = T().htmlLang;
     $("#q").placeholder = T().search;
+    $("#noticeTitle").textContent = T().noticeTitle;
+    $("#noticeList").innerHTML = T().notice.map((s) => `<li>${esc(s)}</li>`).join("");
+    $("#footNotice").textContent = T().noticeShort;
     $("#sort").options[0].text = T().sortNew;
     $("#sort").options[1].text = T().sortOld;
     $("#sort").options[2].text = T().sortName;
@@ -297,6 +306,11 @@
     setMenu(false);
   });
   document.addEventListener("click", (e) => { if (!e.target.closest("#lang")) setMenu(false); });
+  // 로고 옆 동그라미 → 이용 안내
+  const setNotice = (open) => { $("#noticePop").hidden = !open; $("#noticeBtn").setAttribute("aria-expanded", open); };
+  $("#noticeBtn").addEventListener("click", (e) => { e.stopPropagation(); setNotice($("#noticePop").hidden); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".brand-wrap")) setNotice(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNotice(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   function initialLang() {
     const q = new URLSearchParams(location.search).get("lang");
