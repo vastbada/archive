@@ -4641,7 +4641,10 @@
    "title": "전투메이드 - 샷건",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-04",
    "images": [
@@ -4655,7 +4658,6 @@
      "text": "2::maid outfit::, maid dress, frilly dress, puffy short sleeves, maid headdress,frilled apron, ribbon on head, bow on back, petticoat,2::holding shotgun::, 2::pump action shotgun::, 2::gripping shotgun with both hands::,gun smoke, muzzle flash, shell casing flying,\ndynamic pose, wide stance, leaning forward,serious expression, sharp eyes, determined,cowboy shot, low angle, front view,white background, simple background,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "バトルメイド - 散弾銃",
    "title_en": "Battle Maid - Shotgun"
   },
