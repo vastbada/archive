@@ -4444,7 +4444,10 @@
    "title": "루시퍼",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-01",
    "images": [
@@ -4458,7 +4461,6 @@
      "text": "bust shot, front view, looking at viewer,\n2::strong wind::, 3::black feathers falling::, 3::feathers swirling::,\nfloating feathers, feathers everywhere,\nhair blowing, floating hair,\nhalf-closed eyes, melancholic expression,\n2::black feathered wings::, torn wings, broken wings,\nblack coat, black dress shirt,\ndark black sky, backlit, rim lighting, high contrast,\ndark background, dramatic shadow,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "ルシファー",
    "title_en": "lucifer"
   },
