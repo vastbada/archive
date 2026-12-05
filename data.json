@@ -4730,7 +4730,11 @@
    "id": "n-lf0agfqt",
    "title": "락스 온더락 잡지",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
    "date": "2026-09-03",
    "images": [
@@ -4748,7 +4752,6 @@
      "text": "from above, front view, flat, standing, dark, night, indoor, multiple views, panel, bad hands, extra fingers, bad anatomy, speech bubble, text, watermark, signature, school uniform"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "ロックスオンザロック誌",
    "title_en": "Rocks on the Rocks Magazine"
   },
