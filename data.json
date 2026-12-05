@@ -4896,7 +4896,10 @@
    "title": "空虛",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-08",
    "images": [
@@ -4910,7 +4913,6 @@
      "text": "solo, upper body, 2::kneeling in rain::, 2::on both knees::, arms hanging limp at sides, 2::looking up at sky::, 2::head tilted back::, 2::rain falling on face::, soaking wet, wet hair, wet clothes, 2::empty eyes::, hollow eyes, parted lips, resigned expression, white dress shirt, disheveled, open collar, 2::blood soaking through shirt::, 2::blood spreading on chest::, 2::bloodstain growing on shirt front::, blood dripping, blood mixing with rain, red stain on white shirt, heavy rain, dark sky, puddle reflection, low angle, from front, cold tone, desaturated, dim lighting, cinematic lighting, high contrast, illustration"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "空虚",
    "title_en": "emptiness"
   },
