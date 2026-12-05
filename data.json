@@ -3330,24 +3330,25 @@
    "title": "DEEP pix.ver",
    "tags": [
     "1",
-    "픽스"
+    "픽스",
+    "가로"
    ],
    "date": "2026-10-17",
-   "images": [],
-   "memo": "",
+   "images": [
+    "images/n-70mdosay-mx9qenjw1.webp"
+   ],
+   "memo": "Recipe > Giant Name Cutout Cover\nhttp://t.co/rzoDejjb5e",
    "setting": "",
    "sections": [
     {
      "name": "베이스",
      "text": "beautiful light, best shadow, headline text: \"DEEP\" in huge bold printed English capitals, exactly four letters D, E, E, P, Illustration theme: image illustration of a song Artist: Unknown Song title: DEEP The giant word \"DEEP\" fills the entire width of the image in four huge, thick block capitals, spelled exactly D-E-E-P, with the letter E appearing twice, in the second and third positions, and the bright underwater illustration is visible through the letters. Outside the letters, the same underwater scene continues but much darker, sinking into deep navy and midnight blue, with faint light rays, dim drifting bubbles and shadowy fish silhouettes, so the letters look like bright windows into the sea. Only one character in the image. The character floats deep underwater with a calm, dreamy expression, eyes half-closed, hair and clothes drifting slowly upward in the water. Shafts of pale sunlight fall from the surface far above, small bubbles rising around them, a few silver fish and a faint glowing jellyfish drifting nearby. Place the character in the center of the screen and describe them from a front-facing camera angle. The overall illustration should be in a deep blue color scheme, bright turquoise inside the letters and dark navy outside them, with soft white light accents. The only text in the image is \"DEEP\", spelled D-E-E-P, no other text, no captions, no small lettering anywhere, especially in the corners"
-    },
-    {
-     "name": "네거티브",
-     "text": "Recipe > Giant Name Cutout Cover\nhttp://t.co/rzoDejjb5e"
     }
    ],
-   "from": "notion:100-150",
-   "title_ja": "DEEPピクス.ver"
+   "title_ja": "DEEPピクス.ver",
+   "title_en": "DEEP pix.ver",
+   "memo_ja": "レシピ > 巨大な名前の切り抜きカバー\nhttp://t.co/rzoDejjb5e",
+   "memo_en": "Recipe > Giant Name Cutout Cover\nhttp://t.co/rzoDejjb5e"
   },
   {
    "id": "n-s2q7vvqn",
