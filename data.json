@@ -2864,11 +2864,15 @@
    "id": "n-bir17ole",
    "title": "agnello mio",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
    "date": "",
    "images": [
-    "images/n-3effbf697b6b-1.webp"
+    "images/n-bir17ole-mx9x49r01.webp"
    ],
    "memo": "",
    "setting": "",
@@ -2878,9 +2882,8 @@
      "text": "solo, 2::papal vestments::, 2::white cassock::, 2::white zucchetto::, gold pectoral cross, 2::sitting on papal throne::, legs crossed, 2::chin resting on hand::, 3::closed eyes::, 2::smirk::, golden throne, red velvet, dark throne room, 3::light from door gap::, 2::door slightly open::, 3::narrow strip of light across face::, 2::band of light over eyes::, 2::rest of body in darkness::, 2::half face in shadow::, 2::dramatic shadow::, chiaroscuro, high contrast, dark atmosphere, cinematic lighting, full body, from below, low angle"
     }
    ],
-   "from": "notion:100-150",
-   "title_en": "my lamb",
-   "title_ja": "私の子羊"
+   "title_ja": "私の子羊",
+   "title_en": "my lamb"
   },
   {
    "id": "n-0j672fkh",
