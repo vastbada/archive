@@ -2912,9 +2912,12 @@
    "title": "OOTD - 5",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-10-01",
    "images": [
     "images/n-3f1fbf697b6b-1.webp"
    ],
@@ -2925,8 +2928,7 @@
      "name": "베이스",
      "text": "solo, upper body, front view, 2::baseball cap with [색] lop rabbit ears::, 2::floppy [색] bunny ears attached to cap::, [색] cap, [색] fur ears, bunny pin on cap, hair peeking from under cap, half-lidded eyes, parted lips, relaxed expression, 2::[색] overalls::, 2::denim overalls::, one strap unhooked, white t-shirt underneath, layered outfit, 2::squatting::, 2::crouching::, knees together, stud earring, white background, simple background, slightly from above, soft lighting, high detail, illustration"
     }
-   ],
-   "from": "notion:100-150"
+   ]
   },
   {
    "id": "n-nlehwbcs",
