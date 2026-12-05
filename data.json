@@ -4861,7 +4861,8 @@
     "세로",
     "1",
     "v4.5",
-    "v5"
+    "v5",
+    "픽스"
    ],
    "date": "2026-09-06",
    "images": [
@@ -4875,7 +4876,6 @@
      "text": "sticker sheet, chibi inset, 1.2::thick outline::, sticker, outlined, 2::border::, 2::frame border::, white border around sticker, solo, 2::rabbit ear costume::, 2::gray rabbit ears headband::, rabbit tail, 2::blue police uniform::, police badge, black utility belt, black vest, navy blue short sleeve shirt, dark pants, black boots, 2::sitting::, knees up, one arm resting on knee, head tilt, winking, peace sign, cheerful, bright smile, 2::light blue and gray theme::, 2::city skyline background::, buildings silhouette, traffic light, carrot, police badge sticker, paw print, star, donut, sparkle, small hearts, confetti, checkerboard pattern, flat color, cel shading,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "ジュディ",
    "title_en": "Judy"
   },
