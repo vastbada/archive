@@ -4490,7 +4490,10 @@
    "title": "납치",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-03",
    "images": [
@@ -4508,7 +4511,6 @@
      "text": "free hands, unbound, hands visible in front,\nhandcuffs, chain, tape,\nbare chest, shirtless, fully open shirt,\nlooking down, head down,\nstanding, lying,\ngradient background, complex background,\nspeech bubble, text, watermark, signature, bad anatomy, bad hands, extra fingers"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "拉致",
    "title_en": "hijacking"
   },
