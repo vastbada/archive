@@ -3921,7 +3921,10 @@
    "title": "악마 협박",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-29",
    "images": [
@@ -3935,9 +3938,8 @@
      "text": "from above, overhead shot, close-up,\n2::disembodied hand::, 2::pale hand grabbing hair::, 2::pulling hair back::, black dress shirt,\nsharp nails, long nails, pale skin, slender fingers,\nlooking up, exposed neck, bare neck,\ngritting teeth, pained expression,\nblack turtleneck,\ncinematic lighting, dramatic shadow,\ndark background, high contrast, dark aura"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "demonic threats",
-   "title_ja": "悪魔脅迫"
+   "title_ja": "悪魔脅迫",
+   "title_en": "demonic threats"
   },
   {
    "id": "n-stkwrxp0",
