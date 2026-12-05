@@ -4683,7 +4683,10 @@
    "title": "빨강 초록",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-05",
    "images": [
@@ -4701,7 +4704,6 @@
      "text": "colorful, rainbow, gradient, multicolored, black suit, white suit, grey suit, complex background, detailed background, scenery, smile, happy,speech bubble, text, watermark, signature, bad anatomy,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "赤緑",
    "title_en": "red green"
   },
