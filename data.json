@@ -2636,12 +2636,15 @@
   },
   {
    "id": "n-1qg7gk2d",
-   "title": "After the Kiss",
+   "title": "키스 뒤에",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "픽스",
+    "v4.5"
    ],
-   "date": "",
+   "date": "2026-09-01",
    "images": [
     "images/n-1qg7gk2d-mxaixe591.jpg"
    ],
@@ -2653,8 +2656,8 @@
      "text": "solo focus, upper body, 2::from front::, close-up, 2::own hand on own chin::, thumb pressing on lower lip, fingers gripping jaw, palm on chin, fingers spread on cheek, 2::smeared pink lipstick on lips::, pink lipstick smudge on fingers, pink lipstick stain on chin, 2::heavy breathing::, parted lips, panting, flushed face, heavy blush, half-closed eyes, unfocused eyes, dazed expression, messy hair, white dress shirt, open collar, top buttons undone, loosened necktie, disheveled shirt, 2::single pink lipstick kiss mark on chest::, pink lip print on collarbone, 3::solid red background::, simple background, from front"
     }
    ],
-   "from": "notion:100-150",
-   "title_ja": "キスの後"
+   "title_ja": "キスの後",
+   "title_en": "After the Kiss"
   },
   {
    "id": "n-0wfreipv",
