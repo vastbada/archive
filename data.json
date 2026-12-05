@@ -4029,7 +4029,9 @@
    "title": "주화입마",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5"
    ],
    "date": "2026-08-29",
    "images": [
@@ -4047,9 +4049,8 @@
      "text": "modern, western, calm, gentle,\nfull body, wide shot, multiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "Don't buy coins",
-   "title_ja": "コイン"
+   "title_ja": "コイン",
+   "title_en": "Don't buy coins"
   },
   {
    "id": "n-7n8jnj6n",
