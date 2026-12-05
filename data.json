@@ -2799,9 +2799,12 @@
    "title": "푸른 불꽃",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-09-19",
    "images": [
     "images/n-wojptumn-mxaixofk1.jpg"
    ],
@@ -2813,7 +2816,6 @@
      "text": "bust shot, side view, profile, looking down, eyes closed, solemn expression, 2::holding sword vertically::, 2::ornate western sword::, cross guard, silver blade, both hands on hilt, 2::black dress shirt::, 2::silver collar tips::, 2::silver button details::, 2::leather harness::, chest harness, black leather straps, buckles, silver chain necklace, cross pendant, star pendant, 3::dark ornate background::, 3::gothic decorative frame::, silver baroque frame, 2::blue flames below::, 2::blue fire rising::, blue aura, swirling blue energy, dark navy background, dark blue accents, high contrast, cinematic lighting, rim lighting"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "青い炎",
    "title_en": "blue flame"
   },
