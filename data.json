@@ -4345,7 +4345,10 @@
    "title": "벚꽃",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-31",
    "images": [
@@ -4363,7 +4366,6 @@
      "text": "calm, still, no wind, winter, snow,\nmultiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "桜",
    "title_en": "cherry blossoms"
   },
