@@ -2982,9 +2982,12 @@
    "title": "ℱ𝑜𝓇 𝒴𝑜𝓊, 𝒲𝒽𝑜 𝒲𝑒𝓇𝑒 𝒯𝓇𝓊𝑒",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-09-11",
    "images": [
     "images/n-zsh568wf-mxaixpvt1.jpg"
    ],
@@ -2996,8 +2999,8 @@
      "text": "solo, close-up, portrait, front view, 2::holding wilted violets::, 2::dried violet flowers in hands::, 2::withered purple flowers::, holding flowers near face, both hands cupping flowers, looking at viewer, melancholy, sad eyes,  expressionless, 2::black victorian dress::, 2::white lace trim::, frills, puffy sleeves, white collar, white cuffs, 2::black lace veil draped over head::, 2::sheer black mesh covering face::, 2::face visible through veil::, translucent fabric, 3::purple violet flower background::, 3::surrounded by violet bushes::, 2::lush purple flowers everywhere::, green leaves, dense foliage, flowers framing face, petals falling, soft natural lighting, dappled light through flowers, purple color palette, painterly, high detail, illustration"
     }
    ],
-   "from": "notion:100-150",
-   "title_ja": "ℱ𝑜𝓇 𝒴𝑜𝓊、𝒲𝒽𝑜 𝒲𝑒𝓇𝑒 𝒯𝓇𝓊𝑒"
+   "title_ja": "ℱ𝑜𝓇 𝒴𝑜𝓊, 𝒲𝒽𝑜 𝒲𝑒𝓇𝑒 𝒯𝓇𝓊𝑒",
+   "title_en": "ℱ𝑜𝓇 𝒴𝑜𝓊, 𝒲𝒽𝑜 𝒲𝑒𝓇𝑒 𝒯𝓇𝓊𝑒"
   },
   {
    "id": "n-ugqicwit",
