@@ -4784,7 +4784,10 @@
    "title": "오니-레드",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-06",
    "images": [
@@ -4798,9 +4801,8 @@
      "text": "bust shot, three quarter view, 4::leaning forward::, 2::resting chin on hand::, 2::hand on own chin::, looking at viewer, cold expression, half-closed eyes, 3::red oni half mask::, 3::red menpo::, hard mask, fangs on mask, spiky hair, messy hair, black kimono, open front, bare chest, 2::sleeve tattoo::, silver rings, chain necklace, 2::solid red background, simple background::, 3::traditional cloud motif::, 3::flowing cloud lines::, ornamental wisps, high contrast, cinematic lighting, rim lighting"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "Oni-Red",
-   "title_ja": "鬼赤"
+   "title_ja": "鬼赤",
+   "title_en": "Oni-Red"
   },
   {
    "id": "n-lh317bx1",
