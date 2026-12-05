@@ -4984,7 +4984,11 @@
    "id": "n-9h0kb55h",
    "title": "연인을 봉하다",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
    "date": "2026-09-13",
    "images": [
@@ -4998,9 +5002,8 @@
      "text": "upper body, from below, low angle, front view, negative space, 2::sky visible::, 2::standing in rain::, heavy rain, wet hair, wet clothes, wind, clothes fluttering, scratch on face, scar on cheek, blood on face, bruise, dirty face, 2::tears::, crying::, tears streaming down face, pained expression, conflicted expression, 2::holding talisman between fingers::, 2::arm extended forward::, 2::glowing talisman::, prayer beads on wrist, black kimono, haori, wet clothes, clinging, 3::torii gate behind::, stone lantern, night, dark sky, 2::lightning::, lightning bolt, storm clouds, dark aura, cinematic lighting, rim lighting, high contrast, dramatic shadow"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "seal one's lover",
-   "title_ja": "恋人を封じる"
+   "title_ja": "恋人を封じる",
+   "title_en": "seal one's lover"
   },
   {
    "id": "n-ngls2dxh",
