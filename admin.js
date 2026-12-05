@@ -190,7 +190,75 @@
   });
 
   // ---------- 목록 ----------
+  // ---------- 섞인 그림 · 겹친 id 찾기 ----------
+  function findProblems() {
+    const idCount = new Map(), imgCount = new Map();
+    for (const p of db.prompts) {
+      idCount.set(p.id, (idCount.get(p.id) || 0) + 1);
+      for (const i of p.images || []) imgCount.set(i, (imgCount.get(i) || 0) + 1);
+    }
+    const sharedImgs = new Set([...imgCount].filter(([, n]) => n > 1).map(([i]) => i));
+    const dupIds = new Set([...idCount].filter(([, n]) => n > 1).map(([i]) => i));
+    const mixed = db.prompts.filter((p) => (p.images || []).some((i) => sharedImgs.has(i)));
+    return { sharedImgs, dupIds, mixed, nDup: db.prompts.filter((p) => dupIds.has(p.id)).length };
+  }
+  function syncRepair() {
+    const box = $("#repairBox");
+    if (!box || !db) return;
+    const pr = findProblems();
+    box.hidden = !pr.mixed.length && !pr.dupIds.size;
+    $("#repairText").textContent = `그림이 다른 글과 섞인 글 ${pr.mixed.length}개` + (pr.nDup ? ` · 번호(id)가 겹친 글 ${pr.nDup}개` : "") + "가 있어요.";
+  }
+  $("#repairBtn").addEventListener("click", async () => {
+    if (busy) return;
+    const pr0 = findProblems();
+    if (!confirm(`정리할까요?\n\n· 섞인 그림 ${pr0.sharedImgs.size}장을 글 ${pr0.mixed.length}개에서 빼고 저장소에서도 지워요.\n· 번호가 겹친 글은 각자 다른 번호로 바꿔요.\n· 직접 올린 다른 그림, 프롬프트, 날짜, 태그는 그대로예요.\n\n정리한 뒤 노션에서 다시 가져오면 빠진 그림이 제자리에 채워져요.`)) return;
+    busy = true; $("#repairBtn").disabled = true; $("#repairBtn").textContent = "정리하는 중…";
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await loadDb();
+        const next = JSON.parse(JSON.stringify(db));
+        const before = db; db = next;
+        const pr = findProblems();
+        db = before;
+        // 1) 섞인 그림 빼기
+        for (const p of next.prompts) p.images = (p.images || []).filter((i) => !pr.sharedImgs.has(i));
+        // 2) 겹친 id 고치기 (첫 번째는 그대로, 나머지는 -2, -3…)
+        const used = new Set(), seen = new Set();
+        next.prompts.forEach((p) => { if (!pr.dupIds.has(p.id)) used.add(p.id); });
+        for (const p of next.prompts) {
+          if (!pr.dupIds.has(p.id)) continue;
+          if (!seen.has(p.id) && !used.has(p.id)) { seen.add(p.id); used.add(p.id); continue; }
+          let id; for (let k = 2; used.has(id = p.id + "-" + k); k++);
+          used.add(id); p.id = id;
+        }
+        const blob = await gh("git/blobs", { method: "POST", body: JSON.stringify({ content: textToB64(JSON.stringify(next, null, 1) + "\n"), encoding: "base64" }) });
+        const ref = await gh(`git/ref/heads/${encodeURIComponent(cfg.branch)}?_=${Date.now()}`);
+        const headCommit = await gh(`git/commits/${ref.object.sha}`);
+        const tree = await gh("git/trees", { method: "POST", body: JSON.stringify({
+          base_tree: headCommit.tree.sha,
+          tree: [{ path: "data.json", mode: "100644", type: "blob", sha: blob.sha },
+                 ...[...pr.sharedImgs].map((path) => ({ path, mode: "100644", type: "blob", sha: null }))],
+        }) });
+        const commit = await gh("git/commits", { method: "POST", body: JSON.stringify({ message: `정리: 섞인 그림 ${pr.sharedImgs.size}장 빼기, 겹친 id ${pr.nDup}개 고치기`, tree: tree.sha, parents: [ref.object.sha] }) });
+        try {
+          await gh(`git/refs/heads/${encodeURIComponent(cfg.branch)}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
+          db = next; dbSha = blob.sha; rememberSave();
+          toast(`정리했어요. 이제 노션에서 다시 가져오면 그림이 채워져요`);
+          break;
+        } catch (err) {
+          if ((err.status === 422 || err.status === 409) && attempt < 2) { await wait(2000); continue; }
+          throw err;
+        }
+      }
+      renderList(); edit(null);
+    } catch (err) {
+      toast("정리 실패: " + err.message, true);
+    } finally { busy = false; $("#repairBtn").disabled = false; $("#repairBtn").textContent = "정리하기"; syncRepair(); }
+  });
+
   function renderList() {
+    syncRepair();
     const q = $("#filter").value.trim().toLowerCase();
     const items = [...db.prompts]
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
@@ -208,7 +276,10 @@
         <div style="min-width:0"><div class="t">${esc(p.title)}</div><div class="s">${esc(p.date || "날짜 없음")}${p.from ? ` · ${esc(String(p.from).replace(/^notion:/, ""))}` : ""} · ${esc((p.tags || []).join(" "))}</div></div>
       </li>`).join("") || `<li class="s">항목이 없어요</li>`;
   }
-  $("#filter").addEventListener("input", renderList);
+  const syncClear = () => { $("#filterClear").hidden = !$("#filter").value; };
+  $("#filter").addEventListener("input", () => { syncClear(); renderList(); });
+  $("#filter").addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#filter").value) { $("#filter").value = ""; syncClear(); renderList(); } });
+  $("#filterClear").addEventListener("click", () => { $("#filter").value = ""; syncClear(); renderList(); $("#filter").focus(); });
   $("#noImgOnly").addEventListener("change", renderList);
   $("#list").addEventListener("click", (e) => {
     const li = e.target.closest("li[data-id]");
@@ -327,7 +398,8 @@
         const next = JSON.parse(JSON.stringify(db));
         const gone = next.prompts.filter((p) => selected.has(p.id));
         next.prompts = next.prompts.filter((p) => !selected.has(p.id));
-        const imgs = gone.flatMap((p) => p.images || []);
+        const keep = new Set(next.prompts.flatMap((p) => p.images || []));
+        const imgs = [...new Set(gone.flatMap((p) => p.images || []))].filter((x) => !keep.has(x));
         const blob = await gh("git/blobs", { method: "POST", body: JSON.stringify({ content: textToB64(JSON.stringify(next, null, 1) + "\n"), encoding: "base64" }) });
         const ref = await gh(`git/ref/heads/${encodeURIComponent(cfg.branch)}?_=${Date.now()}`);
         const headCommit = await gh(`git/commits/${ref.object.sha}`);

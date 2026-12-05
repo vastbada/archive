@@ -174,14 +174,21 @@
     const byIdMap = new Map(prompts.map((p) => [p.id, p]));
     const titleCount = new Map();
     const byDb = new Map();
+    // id: 노션 id 전체로 만들기 (앞 12자리만 쓰면 비슷한 때 만든 페이지끼리 겹쳐요)
+    const usedIds = new Set(); // 이번 묶음 안에서 쓴 id
+    const taken = (id, e) => usedIds.has(id) || (byIdMap.has(id) && byIdMap.get(id).title !== e.title);
     for (const e of entries) {
-      e.id = "n-" + (e.notionId ? e.notionId.slice(0, 12) : hash(e.stableKey));
+      const baseId = "n-" + (e.notionId ? hash(e.notionId) + e.notionId.slice(-4) : hash(e.stableKey));
+      let id = baseId;
+      for (let k = 2; taken(id, e); k++) id = baseId + "-" + k;
+      usedIds.add(id);
+      e.id = id;
       // 이미 올린 글 찾기: id 로, 없으면 같은 데이터베이스·같은 제목(같은 순번)으로
       let ex = byIdMap.get(e.id);
       if (!ex) {
         const k = e.db + "|" + e.title;
         const n = (titleCount.get(k) || 0) + 1; titleCount.set(k, n);
-        ex = prompts.filter((p) => p.from === "notion:" + e.db && p.title === e.title)[n - 1];
+        ex = prompts.filter((p) => (p.from === "notion:" + e.db || !p.from) && p.title === e.title)[n - 1];
       }
       e.target = ex ? ex.id : null;
       e.mode = !ex ? "new" : (!(ex.images || []).length && e.images.length ? "fill" : "skip");
@@ -285,7 +292,8 @@
           let prepped;
           try { prepped = await A().prepImage(file, keep); }
           catch (err) { log(`그림 하나를 읽지 못해 건너뛰어요: ${e.title}`); done++; progress(done, totalImgs); continue; }
-          const path = `images/${e.id}-${k + 1}.${prepped.ext}`;
+          // 파일 이름이 절대 겹치지 않게: 글 id + 시간 + 순번
+          const path = `images/${e.mode === "fill" ? e.target : e.id}-${Date.now().toString(36)}${k + 1}.${prepped.ext}`;
           const b = await gh("git/blobs", { method: "POST", body: JSON.stringify({ content: prepped.b64, encoding: "base64" }) });
           treeItems.push({ path, mode: "100644", type: "blob", sha: b.sha });
           paths.push(path);
