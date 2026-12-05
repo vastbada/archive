@@ -5240,11 +5240,14 @@
    "id": "n-ywzwrbhv",
    "title": "키치 프로필",
    "tags": [
-    "1"
+    "1",
+    "세로",
+    "v4.5",
+    "v5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-07-16",
    "images": [
-    "images/n-3a8fbf697b6b-2.webp",
     "images/n-3a8fbf697b6b-3.webp",
     "images/n-3a8fbf697b6b-4.webp"
    ],
@@ -5256,9 +5259,8 @@
      "text": "[핑크]\n3::pink background::, 2::white border, framed image::, 2::scattered heart background::, hand drawn doodles, sparkle pattern, plus sign pattern, heart pattern, y2k style, pop art elements, pastel pink, vibrant colors, flat color background, solo, upper body, close-up, looking at viewer, 2::pink tinted glasses::, adjusting glasses, looking over glasses, wink, candy in mouth, lollipop stick, parted lips, blush, multiple earrings, layered necklaces, pearl necklace, heart sticker on shoulder, painted nails, 2::pink plaid camisole::, frills, off shoulder, y2k style, decora, vibrant colors, bold outlines, illustration, high detail\n\n[블루]\n3::blue background::, 2::white border, framed image::, 2::scattered heart background::, hand drawn doodles, sparkle pattern, plus sign pattern, heart pattern, y2k style, pop art elements, pastel blue, vibrant colors, flat color background, solo, upper body, close-up, looking at viewer, 2::blue tinted glasses::, adjusting glasses, looking over glasses, wink, candy in mouth, lollipop stick, parted lips, blush, multiple earrings, layered necklaces, pearl necklace, heart sticker on shoulder, painted nails, 2::blue plaid camisole::, frills, off shoulder, y2k style, decora, vibrant colors, bold outlines\n\n[퍼플]\n3::purple background::, 2::white border, framed image::, 2::scattered heart background::, hand drawn doodles, sparkle pattern, plus sign pattern, heart pattern, y2k style, pop art elements, pastel purple, vibrant colors, flat color background, solo, upper body, close-up, looking at viewer, 2::purple tinted glasses::, adjusting glasses, looking over glasses, wink, candy in mouth, lollipop stick, parted lips, blush, multiple earrings, layered necklaces, pearl necklace, heart sticker on shoulder, painted nails, 2::purple plaid camisole::, frills, off shoulder, y2k style, decora, vibrant colors, bold outlines\n\n[블랙]\n3::black background::, 2::white border, framed image::, 2::scattered heart background::, hand drawn doodles, sparkle pattern, plus sign pattern, heart pattern, y2k style, pop art elements, dark black, vibrant colors, flat color background, solo, upper body, close-up, looking at viewer, 2::black tinted glasses::, adjusting glasses, looking over glasses, wink, candy in mouth, lollipop stick, parted lips, blush, multiple earrings, layered necklaces, pearl necklace, heart sticker on shoulder, painted nails, 2::black plaid camisole::, frills, off shoulder, y2k style, decora, vibrant colors, bold outlines"
     }
    ],
-   "from": "notion:01-50",
-   "title_en": "kitsch profile",
-   "title_ja": "キチプロフィール"
+   "title_ja": "キチプロフィール",
+   "title_en": "kitsch profile"
   },
   {
    "id": "n-or9lnxnm",
