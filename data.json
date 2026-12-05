@@ -6467,8 +6467,10 @@
     "2",
     "v4.5"
    ],
-   "date": "",
-   "images": [],
+   "date": "2026-07-29",
+   "images": [
+    "images/n-v8kmauu0-mxar5fi31.webp"
+   ],
    "memo": "",
    "setting": "",
    "sections": [
@@ -6477,7 +6479,6 @@
      "text": "2people, upper body, dark bedroom, night sky outside window, curtains, dark room lit only by TV, television glow on faces, blue TV light reflecting on faces, horror movie on TV screen, flickering TV light, nighttime, high quality, illustrated\n\nA (무서워하는 쪽):\nschool uniform, navy knit vest, white dress shirt, tie, hugging B from behind, one hand on B's head patting hair, crying expression, wide open mouth, tears streaming, shocked panicked face, trembling in fear, shaking, terrified expression, clinging to B, watching TV scared\n\nB (무덤덤한 쪽):\nschool uniform, white dress shirt, tie, annoyed expression, deadpan face, unamused, being hugged, being patted on head, unimpressed, not scared, watching TV"
     }
    ],
-   "from": "notion:2인실",
    "title_ja": "ホラー映画のように見る",
    "title_en": "Watch horror movies together"
   },
