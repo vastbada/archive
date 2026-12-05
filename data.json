@@ -4802,7 +4802,10 @@
    "title": "퇴마사",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-07",
    "images": [
@@ -4816,7 +4819,6 @@
      "text": "solo, upper body, front view, foreshortening,\n2::gripping cross tightly::, 2::clenching cross in fist::, 2::rosary beads wrapped around hand::, 2::holding cross up in front of chest::, white knuckle grip, other hand wiping mouth, bandage on cheek, nosebleed, blood on face, bruised, blue suit jacket, white dress shirt, black collar, intense gaze, serious expression, gritting teeth, 2::cyan light on face::, 2::teal colored lighting::, 2::blue-green rim lighting::, cool shadow on face, split lighting, 3::cyan and red and black palette::, 2::limited palette::, 2::three-tone color scheme::, 3::vivid red background::, 2::large kanji text behind::, high contrast, bold lineart, graphic style, illustration"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "退魔師",
    "title_en": "exorcist"
   },
