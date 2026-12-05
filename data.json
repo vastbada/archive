@@ -4316,7 +4316,10 @@
    "title": "천사 강림",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-31",
    "images": [
@@ -4334,7 +4337,6 @@
      "text": "dark, night, calm, still,\nblack wings, demon, devil, bat wings,\nsmall wings, folded wings,\nmultiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "天使降臨",
    "title_en": "angel descent"
   },
