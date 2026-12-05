@@ -2616,9 +2616,12 @@
    "title": "모노 피",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-09-01",
    "images": [
     "images/n-w3fnd0aa-mxaixcq81.jpg"
    ],
@@ -2630,7 +2633,6 @@
      "text": "5::mono, monochrome::, high contrast, ink wash,\n2::spot color::, (blue hair), (blue) blood only colored, blood from mouth, bleeding from mouth, blood dripping from chin, torn clothes, battle damage, ripped clothes, dress shirt, solo, kneeling, arms behind back, chains, shackles, smirk, torn white shirt, ripped clothes, barefoot, blood on clothes, dungeon, stone wall, single bare bulb, underlit, from above, close-up,"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "モノフィ",
    "title_en": "monophy"
   },
