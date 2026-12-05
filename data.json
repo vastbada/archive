@@ -2706,9 +2706,12 @@
    "title": "엘레베이터 안에서",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-09-15",
    "images": [
     "images/n-4oir1ebu-mxaixjfo1.jpg"
    ],
@@ -2720,7 +2723,6 @@
      "text": "solo, upper body, front view, 2::arm against elevator wall::, 2::kabedon pose::, 2::one hand pressed on wall::, 2::leaning forward::, 2::looking down at viewer::, other hand loosening necktie, chin tilted down, half-lidded eyes, smirk, intense gaze, black suit jacket, white dress shirt, loosened necktie, sleeves rolled up, 2::metal wall reflection::, distorted reflection, elevator buttons glowing, floor number display, harsh fluorescent light, cramped space, low angle, from below, close-up, illustration, high detail"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "エレベーターの中で",
    "title_en": "inside the elevator"
   },
