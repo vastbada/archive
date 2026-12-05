@@ -2570,9 +2570,12 @@
    "title": "위? 아래?",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-09-01",
    "images": [
     "images/n-gzciag0u-mxaixa7v1.jpg"
    ],
@@ -2584,7 +2587,6 @@
      "text": "half-lidded eyes, bored expression, aloof, looking down at viewer, parted lips, 1.3::low angle view, from below, looking up at him::, dramatic perspective, foreshortening, oversized black shirt, loose black shirt, rolled up sleeves, 1.2::midriff, exposed stomach, lifted shirt showing stomach::, one hand near stomach, black pants, casual streetwear, leaning back, relaxed pose, sitting on bed, laid-back posture, dark bedroom, dim room, indoor, bed, window with dark night, dramatic shadows, sensual atmosphere, aesthetic, highly detailed,"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "上？下？",
    "title_en": "stomach? under?"
   },
