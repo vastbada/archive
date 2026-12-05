@@ -4734,7 +4734,10 @@
    "title": "리트리버",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-06",
    "images": [
@@ -4748,7 +4751,6 @@
      "text": "bust shot, from above, high angle, looking up at viewer,\n2::bright smile::, 2::grin::, open mouth, sharp teeth, fangs,\n2::closed eyes::, 2::eyes closed smile::, 2::happy squint::,\nblush, excited,\n2::floppy dog ears::, 2::droopy animal ears::,\n2::dog tail::, 2::tail wagging::, tail motion blur,\nfloating hearts, heart symbols around,\n2::light blue pajama shirt::, 2::pajama top open::,\nsatin pajama, white trim, piping trim,\nbare chest, collarbone, open shirt, unbuttoned,\nmessy hair, bedhead,\nwhite background, simple background,\nsoft lighting, warm lighting"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "レトリーバー",
    "title_en": "retriever"
   },
