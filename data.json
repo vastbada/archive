@@ -3866,9 +3866,12 @@
    "title": "타락",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "2026-08-29",
+   "date": "",
    "images": [
     "images/n-1fwabudk-mxaiv5xi1.jpg"
    ],
@@ -3880,7 +3883,6 @@
      "text": "bust shot, three quarter view, looking at viewer,\n2::demon horns::, 2::small black horns::, curved horns,\n2::black feathered wings::, fallen angel,\nsmirk, glowing red eyes, slit pupils,\nblack turtleneck, silver chain necklace, silver ring,\ncinematic lighting, rim lighting, dramatic shadow,\ndark background, high contrast, embers, floating embers"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "堕落",
    "title_en": "corruption"
   },
