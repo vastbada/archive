@@ -4181,7 +4181,10 @@
    "title": "朔望月",
    "tags": [
     "1",
-    "가로"
+    "가로",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-30",
    "images": [
@@ -4199,7 +4202,6 @@
      "text": "color, colorful, vibrant,\nface visible, looking at viewer, front view,\nstanding, full body,\nshirtless, bare chest, bare back, bare shoulders,\nopen shirt, unbuttoned shirt, exposed chest,\nundressing, clothes off, nude, topless,\npanel, multiple views,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "シノディックムーン",
    "title_en": "synodic moon"
   },
