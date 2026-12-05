@@ -2842,11 +2842,14 @@
    "title": "먹빛 달무리",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "",
    "images": [
-    "images/n-3e5fbf697b6b-1.webp"
+    "images/n-bqytgei2-mx9x57c41.webp"
    ],
    "memo": "",
    "setting": "",
@@ -2856,7 +2859,6 @@
      "text": "modern traditional, full body, front view, 2::sitting indian style::, 2::cross-legged::, half-closed eyes, calm, relaxed, elegant, 2::one hand holding kiseru::, 2::fingers wrapped around pipe stem::, 3::smoking pipe::, exhaling smoke, smoke, 2::other hand resting on knee::, detailed hands, 2::modern hanbok::, 2::jeogori-style jacket::, traditional collar, norigae accessory, 3::black suit pants::, black outer robe, traditional fan on floor, 3::ink wash background::, 3::sumi-e background::, ink cranes, ink pine tree, ink mountains, brush strokes, monochrome background, cool blue tone, full moon, night sky, 2::moonlight::, cool lighting, cinematic lighting"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "ハンモック",
    "title_en": "Ink-colored moon halo"
   },
