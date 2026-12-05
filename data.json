@@ -5215,9 +5215,12 @@
    "title": "무녀님의 휴일",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v4.5",
+    "v5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-07-16",
    "images": [
     "images/n-jf3ffopb-mxaitnba1.jpg"
    ],
@@ -5229,7 +5232,6 @@
      "text": "full body, sitting, indian style, half-closed eyes, calm, relaxed, elegant, 2::holding kiseru::, 3::smoking pipe::, exhaling smoke, smoke, bow hairband, red bow hairband, large hair bow, 2::white pajamas::, frills, off shoulder, bow print, red cushion, 2::shouji::, east asian architecture, veranda, garden view, flowers, tree, peaceful, day, warm lighting, soft lighting"
     }
    ],
-   "from": "notion:01-50",
    "title_ja": "巫女の休日",
    "title_en": "Shaman's Holiday"
   },
