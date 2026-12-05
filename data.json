@@ -4141,7 +4141,9 @@
    "title": "버블껌",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5"
    ],
    "date": "2026-08-29",
    "images": [
@@ -4159,7 +4161,6 @@
      "text": "cute, bright, dress, skirt,\nfull body, wide shot, multiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "バブルガム",
    "title_en": "bubble gum"
   },
