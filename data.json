@@ -3896,7 +3896,10 @@
    "title": "데빌",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-29",
    "images": [
@@ -3910,7 +3913,6 @@
      "text": "bust shot, three quarter view, looking at viewer,\n2::demon horns::, 2::curved horns::,\n2::blood on face::, blood on lips, blood splatter,\n wicked smile, sharp teeth,\nwhite dress shirt, 2::blood on clothes::, loosened necktie,\ncinematic lighting, red lighting, dark background,\nhigh contrast, embers"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "デビル",
    "title_en": "devil"
   },
