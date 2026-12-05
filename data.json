@@ -4591,7 +4591,10 @@
    "title": "전투메이드 - 단검",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-04",
    "images": [
@@ -4605,7 +4608,6 @@
      "text": "2::maid outfit::, maid dress, frilly dress, puffy short sleeves, maid headdress, frilled apron, ribbon on head, bow on back, 2::holding dagger::, 2::reverse grip::, 2::blade pointing down::, 2::other hand lifting skirt slightly::, thigh holster, knife sheath on thigh,\nlunging forward, dynamic pose, mid-air, hair blowing,\nsharp eyes, focused expression, cold stare, full body, dutch angle, white background, simple background,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "戦闘メイド - 短剣",
    "title_en": "Battle Maid - Dagger"
   },
