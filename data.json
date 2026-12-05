@@ -2751,9 +2751,12 @@
    "title": "지하주차장",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-09-17",
    "images": [
     "images/n-cj6fghv1-mxaixlxj1.jpg"
    ],
@@ -2765,7 +2768,6 @@
      "text": "solo, upper body, front view, 2::leaning against concrete pillar::, one foot on wall, 2::looking at black phone::, phone screen light on face, cold stare, expressionless, dead eyes, black turtleneck, black slacks, long black coat, 2::black leather gloves soaked in blood::, 2::blood dripping from gloves::, blood on coat, blood splatter on floor, 2::dragging trail of blood on ground::, bloody footprints, 2::empty parking garage::, concrete walls, oil stain floor, single fluorescent tube light, cold green-grey tone, flickering light, security camera in corner, lonely, eerie, ominous, threatening, 3::noir atmosphere::, cinematic lighting, harsh shadow, high contrast, illustration, high detail"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "地下駐車場",
    "title_en": "Underground parking lot"
   },
