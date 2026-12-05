@@ -3971,7 +3971,10 @@
    "title": "대나무숲 수련",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-29",
    "images": [
@@ -3989,9 +3992,8 @@
      "text": "UC\nmodern, western, calm, standing still,\nfull body, wide shot, multiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "bamboo forest water lilies",
-   "title_ja": "竹林スイレン"
+   "title_ja": "竹林スイレン",
+   "title_en": "bamboo forest water lilies"
   },
   {
    "id": "n-zz6h93rp",
