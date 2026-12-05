@@ -312,6 +312,8 @@
     $("#bulkDelete").textContent = `선택한 ${selected.size}개 삭제`;
     $("#bulkDelete").disabled = !selected.size || busy;
     $("#bulkDateRow").hidden = !selecting;
+    $("#bulkTagBox").hidden = !selecting;
+    if (selecting) renderBulkTags();
     $("#bulkTrBtn").hidden = !selecting;
     $("#bulkTrBtn").textContent = `선택한 ${selected.size}개 일본어·영어 번역 채우기`;
     $("#bulkTrBtn").disabled = !selected.size || busy;
@@ -328,6 +330,61 @@
   $("#bulkNone").addEventListener("click", () => { selected.clear(); renderList(); syncBulk(); });
   $("#bulkVisible").addEventListener("click", () => { shown.forEach((id) => selected.add(id)); renderList(); syncBulk(); });
   $("#bulkDate").addEventListener("input", syncBulk);
+
+  // ---------- 여러 개 태그 바꾸기 ----------
+  const tagPlan = new Map(); // tag -> "add" | "del"
+  const extraTags = () => $("#bulkTagExtra").value.split(",").map((s) => s.trim()).filter(Boolean);
+  function renderBulkTags() {
+    const sel = db.prompts.filter((p) => selected.has(p.id));
+    const has = (t) => sel.filter((p) => (p.tags || []).includes(t)).length;
+    $("#bulkTagGroups").innerHTML = groups().map((g) => `<div class="btg"><span class="btg-label">${esc(g.label)}</span>` +
+      g.tags.map((t) => `<button type="button" class="btag ${tagPlan.get(t) || ""}" data-bt="${esc(t)}" data-g="${esc(g.label)}">${esc(t)}<small>${has(t)}</small></button>`).join("") +
+      `</div>`).join("");
+    const nAdd = [...tagPlan.values()].filter((v) => v === "add").length + extraTags().length;
+    const nDel = [...tagPlan.values()].filter((v) => v === "del").length;
+    $("#bulkTagBtn").textContent = `선택한 ${selected.size}개 태그 바꾸기` + (nAdd || nDel ? ` (＋${nAdd} －${nDel})` : "");
+    $("#bulkTagBtn").disabled = !selected.size || busy || !(nAdd || nDel);
+  }
+  $("#bulkTagGroups").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-bt]");
+    if (!b) return;
+    const t = b.dataset.bt, g = groups().find((x) => x.label === b.dataset.g);
+    const nextState = { undefined: "add", add: "del", del: undefined }[tagPlan.get(t)];
+    if (nextState) tagPlan.set(t, nextState); else tagPlan.delete(t);
+    // 하나만 고르는 그룹(방향·인원)은 하나를 붙이면 같은 그룹의 다른 ＋는 꺼요
+    if (nextState === "add" && g && !g.multi) g.tags.forEach((o) => { if (o !== t && tagPlan.get(o) === "add") tagPlan.delete(o); });
+    renderBulkTags();
+  });
+  $("#bulkTagExtra").addEventListener("input", renderBulkTags);
+  $("#bulkTagBtn").addEventListener("click", async () => {
+    const ids = new Set(selected);
+    const add = [...tagPlan].filter(([, v]) => v === "add").map(([t]) => t).concat(extraTags());
+    const del = new Set([...tagPlan].filter(([, v]) => v === "del").map(([t]) => t));
+    if (!ids.size || busy || !(add.length || del.size)) return;
+    const desc = [add.length ? "붙이기: " + add.join(", ") : "", del.size ? "빼기: " + [...del].join(", ") : ""].filter(Boolean).join("\n");
+    // 하나만 고르는 그룹에서 붙이는 태그가 있으면, 같은 그룹의 다른 태그는 자동으로 빠져요
+    const single = groups().filter((g) => !g.multi);
+    const swapOut = new Set();
+    for (const t of add) { const g = single.find((x) => x.tags.includes(t)); if (g) g.tags.forEach((o) => { if (o !== t) swapOut.add(o); }); }
+    if (!confirm(`${ids.size}개 글의 태그를 바꿀까요?\n\n${desc}` + (swapOut.size ? `\n(같은 그룹이라 자동으로 빠짐: ${[...swapOut].join(", ")})` : ""))) return;
+    busy = true; syncBulk();
+    try {
+      await saveDb((d) => {
+        d.prompts.forEach((p) => {
+          if (!ids.has(p.id)) return;
+          let tags = (p.tags || []).filter((t) => !del.has(t) && !swapOut.has(t));
+          for (const t of add) if (!tags.includes(t)) tags.push(t);
+          p.tags = tags;
+        });
+      }, `태그 바꾸기: ${ids.size}개 (${[...add.map((t) => "+" + t), ...[...del].map((t) => "-" + t)].join(" ")})`);
+      toast(`${ids.size}개 글의 태그를 바꿨어요`);
+      tagPlan.clear(); $("#bulkTagExtra").value = "";
+      if (cur && !cur.isNew && ids.has(cur.id)) edit(db.prompts.find((p) => p.id === cur.id));
+      renderList();
+    } catch (err) {
+      toast("태그 바꾸기 실패: " + err.message, true);
+    } finally { busy = false; syncBulk(); }
+  });
   $("#bulkDateBtn").addEventListener("click", async () => {
     const ids = new Set(selected);
     if (!ids.size || busy) return;

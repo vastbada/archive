@@ -154,6 +154,21 @@ textarea { resize: vertical; line-height: 1.55; }
 .list.selecting li { cursor: default; }
 .list li.sel { background: #fdecea; }
 .imp-debug pre { margin: 0; padding: 10px 12px; font-size: 11px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; color: #4b5563; max-height: 260px; overflow: auto; }
+.bulk-tag { border: 1px solid #dfe6ec; border-radius: 10px; padding: 10px; display: grid; gap: 7px; background: #fbfcfd; }
+.bulk-tag[hidden] { display: none; }
+.bulk-tag-head { font-size: 12.5px; line-height: 1.5; }
+.bulk-tag-head small { display: block; color: #7a8592; font-size: 11.5px; }
+.bulk-tag-head .plus { color: #2f6f96; font-weight: 600; }
+.bulk-tag-head .minus { color: #b4532a; font-weight: 600; }
+.btg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.btg-label { font-size: 11.5px; color: #7a8592; width: 30px; flex: none; }
+.btag { border: 1px solid #d5dde5; background: #fff; border-radius: 999px; padding: 3px 9px; font-size: 12px; cursor: pointer; color: #34495e; }
+.btag small { color: #98a3ae; margin-left: 3px; font-size: 10.5px; }
+.btag.add { background: #e3f1f9; border-color: #7fb4d4; color: #1f5d82; font-weight: 600; }
+.btag.add::before { content: "＋"; }
+.btag.del { background: #fbece4; border-color: #e3a789; color: #9a4520; font-weight: 600; text-decoration: line-through; }
+.btag.del::before { content: "－"; text-decoration: none; display: inline-block; }
+#bulkTagExtra { padding: 6px 9px; font-size: 12.5px; }
 .bulk-date { display: flex; gap: 6px; }
 .bulk-date[hidden] { display: none; }
 .bulk-date input { flex: 1; min-width: 0; padding: 6px 9px; }

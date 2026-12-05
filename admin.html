@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>관리자 · Prompt Archive</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="admin.css?v=1205f">
+  <link rel="stylesheet" href="admin.css?v=1206a">
 </head>
 <body>
   <header class="bar">
@@ -56,6 +56,12 @@
           </span>
         </div>
         <button class="btn small wide" id="bulkTrBtn" hidden>선택한 0개 일본어·영어 번역 채우기</button>
+        <div class="bulk-tag" id="bulkTagBox" hidden>
+          <div class="bulk-tag-head"><b>태그 바꾸기</b> <small>한 번 누르면 <span class="plus">＋붙이기</span>, 두 번 누르면 <span class="minus">－빼기</span>, 세 번 누르면 원래대로</small></div>
+          <div id="bulkTagGroups"></div>
+          <input id="bulkTagExtra" placeholder="그 밖의 태그 붙이기 (쉼표로 구분)">
+          <button class="btn small wide" id="bulkTagBtn">선택한 0개 태그 바꾸기</button>
+        </div>
         <div class="bulk-date" id="bulkDateRow" hidden>
           <input type="date" id="bulkDate">
           <button class="btn small" id="bulkDateBtn">선택한 0개 날짜 지정</button>
@@ -189,7 +195,7 @@
 
   <div class="toast" id="toast"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="admin.js?v=1205f"></script>
-  <script src="importer.js?v=1205f"></script>
+  <script src="admin.js?v=1206a"></script>
+  <script src="importer.js?v=1206a"></script>
 </body>
 </html>
