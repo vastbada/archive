@@ -5007,9 +5007,13 @@
   },
   {
    "id": "n-ngls2dxh",
-   "title": "冬柏",
+   "title": "동백",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
    "date": "2026-09-13",
    "images": [
@@ -5023,7 +5027,6 @@
      "text": "upper body, from above, overhead shot, 2::lying on back::, 2::holding fan above face::, 2::open fan casting shadow on face::, red fan, half-closed eyes, lazy expression, parted lips, white hanfu, loose robe, open front, sash belt untied, wide sleeves spread out, red silk fan, 2::white silk fabric spread around::, 2::red silk fabric draped::, white cloth, red cloth, flowing fabric, silk sheets, 2::peony petals scattered::, incense smoke, soft lighting, warm lighting, depth of field, dreamy,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "冬のヒノキ",
    "title_en": "winter cypress"
   },
