@@ -4566,7 +4566,10 @@
    "title": "전투메이드 - 개틀링건",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-04",
    "images": [
@@ -4580,9 +4583,8 @@
      "text": "2::maid outfit::, maid dress, frilly dress, puffy short sleeves, maid headdress, frilled apron, ribbon on head, bow on back, 2::holding minigun::, 2::gatling gun::, 2::aiming at viewer::, 2::bullet belt wrapped around body::, 2::ammunition belt draped over shoulder::, ammo belt around waist, 2::both hands gripping weapon::, intense grip, dynamic pose, leaning forward, wide stance, angry expression, gritting teeth, determined eyes, furrowed brows, cowboy shot, low angle, front view, white background, simple background,"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "Battle Maid – Gatling Gun",
-   "title_ja": "バトルメイド - ガトリングガン"
+   "title_ja": "バトルメイド - ガトリングガン",
+   "title_en": "Battle Maid – Gatling Gun"
   },
   {
    "id": "n-ny7g34oc",
