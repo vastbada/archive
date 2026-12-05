@@ -1647,10 +1647,13 @@
   {
    "id": "n-ixwuswqa",
    "title": "SOS",
-   "tags": [],
-   "date": "",
+   "tags": [
+    "v5",
+    "1"
+   ],
+   "date": "2026-10-27",
    "images": [
-    "images/n-ixwuswqa-mx98tn2f1.webp"
+    "images/n-ixwuswqa-mx9px5cw1.webp"
    ],
    "memo": "",
    "setting": "",
