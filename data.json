@@ -4395,7 +4395,10 @@
    "title": "Thunder",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-01",
    "images": [
@@ -4409,7 +4412,6 @@
      "text": "upper body, from below, low angle, looking down at viewer,\n2::strong wind::, 2::storm::, rain, heavy rain,\nhair blowing, coat fluttering dramatically,\ngritting teeth, intense gaze,\nblack trench coat, open front, white dress shirt, loosened necktie,\n3::lightning behind character::, 3::lightning bolt::,\ndark clouds, stormy sky, thunder,\ncinematic lighting, rim lighting, high contrast, silhouette"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "雷"
   },
   {
