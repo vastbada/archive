@@ -4919,7 +4919,10 @@
    "title": "던전에서 만남을 추구하면 안되는 이유",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-09",
    "images": [
@@ -4933,9 +4936,8 @@
      "text": "solo, full body, front view,2::squatting::, 2::crouching low::, knees apart, wide stance,2::tongue out::, 2::licking lips::, sharp teeth, wild grin,2::one hand reaching toward viewer::, fingers spread, foreshortening,2::baseball bat resting on shoulder::, 2::bat over shoulder::, other hand gripping bat,2::blood on bat::, 2::bloody baseball bat::, blood dripping from bat, 2::blood puddle on floor::, 2::blood splatter on ground::, blood drops,2::blood splatter on suit::, 2::blood stains on clothes::, blood on hands, blood on face,black pinstripe suit jacket, black slacks, light blue dress shirt, red necktie,black dress shoes, striped socks,3::black background::, 2::red accent lighting::, 2::red rim lighting::,red highlight, harsh shadow, high contrast,low angle, dynamic angle,bold lineart, illustration"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "Why You Shouldn't Seek Meeting in Dungeons",
-   "title_ja": "ダンジョンで出会いを求めてはいけない理由"
+   "title_ja": "ダンジョンで出会いを求めてはいけない理由",
+   "title_en": "Why You Shouldn't Seek Meeting in Dungeons"
   },
   {
    "id": "n-okvla1yj",
