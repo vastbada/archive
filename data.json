@@ -4941,7 +4941,11 @@
    "id": "n-okvla1yj",
    "title": "아빠는딸바봉",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
    "date": "2026-09-10",
    "images": [
@@ -4955,9 +4959,8 @@
      "text": "upper body, side view, 2::lying on side::, relaxed pose, one arm under head, 2::pink theme::, white background, simple background, 2::sleep mask on forehead::, 2::eye mask pushed up::, gentle smile, half-closed eyes, sleepy expression, blush, 2::light pink pajama shirt::, satin pajama, white trim, piping trim, unbuttoned, open collar, 3::surrounded by clouds::, 3::lying on clouds::, soft fluffy clouds, cloud bed, 2::pink clouds::, 2::white and pink clouds::, 2::heart stickers::, 2::star stickers::, scattered stickers, flat sticker style, pastel heart, pastel star, dreamy, pastel colors, soft lighting, warm lighting, depth of field"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "Dad is a daughter",
-   "title_ja": "パパは娘バボン"
+   "title_ja": "パパは娘バボン",
+   "title_en": "Dad is a daughter"
   },
   {
    "id": "n-232587rh",
