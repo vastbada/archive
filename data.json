@@ -4000,7 +4000,10 @@
    "title": "빗속 전투",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-29",
    "images": [
@@ -4018,7 +4021,6 @@
      "text": "modern, western, bright, outdoor,\nfull body, wide shot, multiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "雨の中の戦い",
    "title_en": "battle in the rain"
   },
