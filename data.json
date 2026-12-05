@@ -3264,9 +3264,13 @@
    "id": "n-z8vo7sdm",
    "title": "血蝶 (혈접)",
    "tags": [
-    "세로"
+    "세로",
+    "픽스",
+    "v4.5",
+    "v5",
+    "1"
    ],
-   "date": "",
+   "date": "2026-10-14",
    "images": [
     "images/n-3f8fbf697b6b-1.webp"
    ],
@@ -3278,7 +3282,6 @@
      "text": "solo, cowboy shot, front view, 2::holding dagger across chest::, 2::short blade held horizontally::, blood on blade, 2::thigh holster::, 2::dagger strapped to thigh::, thigh strap, looking at viewer, cold stare, expressionless, pale skin, 2::black china dress::, 2::black cheongsam::, high slit, mandarin collar, white trim, fishnet stockings, garter straps, 2::red butterflies flying around::, 2::scattered red butterflies::, red butterfly petals, rain, rain streaks, dark forest background, misty, fog, desaturated, cold tone, high contrast, rim lighting, dark atmosphere, illustration, high detail"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "血蝶（血接）",
    "title_en": "Blood connection"
   },
