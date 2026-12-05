@@ -4519,7 +4519,10 @@
    "title": "바다 스티커사진",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-09-03",
    "images": [
@@ -4533,7 +4536,6 @@
      "text": "sticker sheet, chibi inset, 1.2::thick outline::, sticker, outlined,\n2::border::, 2::frame border::, white border around sticker,\nsolo, 2::ocean blue and white theme::,\n2::sitting on rock::, one knee up, arm resting on knee, looking up, gentle smile, wind,\nwhite linen shirt, sleeves rolled up, open collar, navy shorts, barefoot,\nshell necklace, anchor bracelet,\n2::ocean background::, seaside, blue sky, waves,\nwhale, jellyfish, sea turtle, starfish, seashell, coral, anchor, lighthouse, sailboat, compass, treasure chest, pearl, bubble, wave,\nsparkle, small stars,\nflat color, cel shading,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "シーステッカー写真",
    "title_en": "sea ​​sticker photo"
   },
