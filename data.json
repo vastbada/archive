@@ -5645,9 +5645,10 @@
    "title": "님들 제가 회사 폭발시킴요",
    "tags": [
     "1",
-    "v4.5"
+    "v4.5",
+    "세로"
    ],
-   "date": "",
+   "date": "2026-08-03",
    "images": [
     "images/n-fr7f0zbe-mxaiu7fo1.jpg"
    ],
@@ -5659,9 +5660,8 @@
      "text": "expressionless, blank stare, deadpan expression, empty eyes, wrinkled dress shirt, untucked shirt, loosened tie hanging undone, messy disheveled office worker, tired salaryman, sitting at desk, both hands resting on keyboard, massive mushroom cloud explosion erupting from top of head, fire and smoke bursting upward, simple blue sky background, centered composition, front view, colorful, bold colors, anime illustration style,"
     }
    ],
-   "from": "notion:01-50",
-   "title_en": "Guys, I'm going to blow up the company.",
-   "title_ja": "私は会社を爆発させます。"
+   "title_ja": "私は会社を爆発させます。",
+   "title_en": "Guys, I'm going to blow up the company."
   },
   {
    "id": "n-92hnbkkj",
