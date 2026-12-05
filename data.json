@@ -4376,7 +4376,8 @@
     "세로",
     "1",
     "v4.5",
-    "v5"
+    "v5",
+    "픽스"
    ],
    "date": "2026-08-31",
    "images": [
@@ -4390,7 +4391,6 @@
      "text": "bust shot, front view, looking at viewer, 2::sandstorm::, 2::strong wind::, sand particles, hair blowing, cloak fluttering, 2::scarf fluttering::, scarf blowing in wind, 2::squinting::, furrowed brows, narrow eyes, cold expression, hooded cloak, 3::scarf covering mouth, black goggles on forehead::, leather armor, belt, buckle, layered clothing, worn fabric, desert, sand dunes, harsh sunlight, cinematic lighting, rim lighting, high contrast, dust cloud, particles"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "黄沙萬里（黄砂万里）",
    "title_en": "10,000 miles of yellow sand"
   },
