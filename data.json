@@ -3946,7 +3946,10 @@
    "title": "악마 협박 - 2",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-29",
    "images": [
@@ -3960,7 +3963,6 @@
      "text": "upper body, from behind, looking back, looking at viewer,\n2::disembodied hands::, 2::pale hands on shoulders from behind::,\n2::arms wrapping around::,\nsharp nails, long nails, pale skin, slender fingers,\nover shoulder, wide eyes, cold sweat,\nblack turtleneck,\ncinematic lighting, rim lighting, backlit,\ndark background, high contrast, dark aura, smoke"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "悪魔脅迫 - 2",
    "title_en": "Demonic Intimidation - 2"
   },
