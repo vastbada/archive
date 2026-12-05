@@ -2661,9 +2661,12 @@
    "title": "𝓥𝓲𝓸𝓵𝓮𝓽 𝓖𝓻𝓪𝓿𝓮",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-09-11",
    "images": [
     "images/n-0wfreipv-mxaixg2y1.jpg"
    ],
@@ -2675,8 +2678,8 @@
      "text": "solo, upper body, front view, 2::sitting against gravestone::, 2::leaning back on tombstone::, old weathered gravestone, 2::hugging knees::, head tilted down, looking at viewer, parted lips, half-lidded eyes, melancholy, empty gaze, black suit jacket, 2::purple dress shirt::, 2::neon purple shirt::, black necktie, disheveled, 2::surrounded by flowers::, 2::purple flowers blooming around::, 2::yellow flowers scattered::, dense flowers, flowers climbing gravestone, lush floral, night, dark sky, stars, moonlight, 3::black and neon purple and neon yellow palette::, 2::purple ambient glow::, cool lighting, rim lighting, dark atmosphere, ethereal, dreamlike, high detail, painterly, illustration"
     }
    ],
-   "from": "notion:100-150",
-   "title_ja": "𝓥𝓲𝓸𝓵𝓮𝓽"
+   "title_ja": "𝓥𝓲𝓸𝓵𝓮𝓽 𝓖𝓻𝓪𝓿𝓮",
+   "title_en": "𝓥𝓲𝓸𝓵𝓮𝓽 𝓖𝓻𝓪𝓿𝓮"
   },
   {
    "id": "n-3kvw7e9x",
