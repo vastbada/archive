@@ -4113,7 +4113,9 @@
    "title": "도시 소녀 시골",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5"
    ],
    "date": "2026-08-29",
    "images": [
@@ -4131,7 +4133,6 @@
      "text": "dark, night, gothic, standing,\nmultiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "都市の女の子田舎",
    "title_en": "city ​​girl countryside"
   },
