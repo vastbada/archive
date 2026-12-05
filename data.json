@@ -3286,9 +3286,13 @@
    "id": "n-accbqtjq",
    "title": "夜雨窗前候君歸",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
-   "date": "",
+   "date": "2026-10-15",
    "images": [
     "images/n-3fafbf697b6b-1.webp"
    ],
@@ -3300,9 +3304,8 @@
      "text": "solo, upper body, from behind, 2::sitting by circular window::, 2::round moon gate window::, 2::one hand reaching toward rain::, hand extended upward, fingers spread, sheer curtains blowing, translucent curtain, wind, 2::white flowing robe::, 2::fully clothed::, 2::robe fully covering body::, robe tied at waist, sash belt secured, 2::rain falling outside window::, rain streaks, garden view through window, flowers beyond window, tassels hanging from window frame, east asian architecture, wooden window frame, 2::blue tone::, cool lighting, night, dim interior, ethereal, dreamlike, melancholy, nostalgic, illustration, high detail"
     }
    ],
-   "from": "notion:100-150",
-   "title_en": "Waiting for your return in front of the window on a rainy night",
-   "title_ja": "雨の夜窓の前で君の帰りを待っている"
+   "title_ja": "雨の夜窓の前で君の帰りを待っている",
+   "title_en": "Waiting for your return in front of the window on a rainy night"
   },
   {
    "id": "n-mw4heg44",
