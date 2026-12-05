@@ -2774,9 +2774,12 @@
    "title": "수묵화 호랑이",
    "tags": [
     "가로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-09-20",
    "images": [
     "images/n-gu1rqjyj-mxaixn931.jpg"
    ],
@@ -2788,7 +2791,6 @@
      "text": "solo, upper body, side view, 2::facing enormous tiger::, 2::standing against giant tiger::, 3::massive ink tiger::, 3::tiger painted in bold brush strokes::, tiger baring fangs, tiger crouching, ready to pounce, 2::staring down the tiger::, intense gaze, fearless, gritting teeth, wind, robes fluttering, hair whipping, dark hanfu, wide sleeves, sash belt, 2::character and tiger face to face::, tension, standoff, 3::east asian ink wash painting::, 3::sumi-e::, 3::shanshui painting::, 2::bold black ink brush strokes::, wet ink, ink splatter, ink bleeding, rice paper texture, xuan paper, rough brush marks, 5::monochrome::, greyscale, misty, fog, white negative space, pine tree silhouette, rocky cliff, traditional chinese painting, traditional media"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "水墨画トラ",
    "title_en": "ink painting tiger"
   },
