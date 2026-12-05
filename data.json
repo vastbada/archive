@@ -4460,7 +4460,11 @@
    "id": "n-r0l2y7et",
    "title": "잡지-화이트",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
    "date": "2026-09-03",
    "images": [
@@ -4478,9 +4482,8 @@
      "text": "bare chest, shirtless, open shirt,standing, lying,\nsmile, happy,complex background, detailed background,\nbad anatomy, bad hands, extra fingers"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "Magazine - White",
-   "title_ja": "雑誌 - ホワイト"
+   "title_ja": "雑誌 - ホワイト",
+   "title_en": "Magazine - White"
   },
   {
    "id": "n-hrsgs9zz",
