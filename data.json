@@ -4536,7 +4536,11 @@
    "id": "n-sstbtvgn",
    "title": "하트 모래",
    "tags": [
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스",
+    "가로"
    ],
    "date": "2026-09-04",
    "images": [
@@ -4554,7 +4558,6 @@
      "text": "from above, front view, flat, standing,\ndark, night, indoor,\nmultiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "ハート砂",
    "title_en": "heart sand"
   },
