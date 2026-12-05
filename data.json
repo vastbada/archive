@@ -4615,7 +4615,11 @@
    "id": "n-qbxnfkru",
    "title": "전투메이드 - 권총",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
    "date": "2026-09-04",
    "images": [
@@ -4629,9 +4633,8 @@
      "text": "2::maid outfit::, black maid dress, white frilled apron, maid headdress,puffy short sleeves, white frills, buttons on chest,white thighhighs, petticoat,\n2::dual wielding::, 2::holding pistol in each hand::, 2::two handguns::,2::firing::, 2::muzzle flash::, gun smoke, shell casing flying,2::arms spread wide::, 2::aiming both guns outward::,dynamic pose, leaning forward, wind, skirt fluttering,serious expression, sharp eyes, cold stare,cowboy shot, low angle, front view,white background, simple background,"
     }
    ],
-   "from": "notion:50-100",
-   "title_en": "Battle Maid - Pistol",
-   "title_ja": "戦闘メイド - ピストル"
+   "title_ja": "戦闘メイド - ピストル",
+   "title_en": "Battle Maid - Pistol"
   },
   {
    "id": "n-6v1cm2ah",
