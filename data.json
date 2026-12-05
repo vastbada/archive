@@ -2728,9 +2728,13 @@
    "id": "n-zd8cpm4i",
    "title": "가을 스티커",
    "tags": [
-    "세로"
+    "세로",
+    "v5",
+    "v4.5",
+    "픽스",
+    "1"
    ],
-   "date": "",
+   "date": "2026-09-21",
    "images": [
     "images/n-zd8cpm4i-mxaixkp81.jpg"
    ],
@@ -2742,7 +2746,6 @@
      "text": "sticker sheet, chibi inset, 2::thick outline::, sticker, outlined, 2::border::, 2::white border around sticker::, solo, 2::autumn theme::, 2::orange and yellow theme::, 2::sitting::, knees up, one arm resting on knee, other hand reaching up, 2::catching falling leaf::, head tilt, half-closed eyes, gentle smile, warm expression, 2::falling leaves::, 2::leaves in wind::, scattered maple leaves, beige trench coat, open front, knit sweater underneath, dark pants, brown boots, 2::beret::, knit scarf, ginkgo leaf, maple leaf, chestnut, acorn, pinecone, cinnamon roll, squirrel, mushroom, sparkle, small hearts, 2::warm golden background::, warm lamp light, flat color, cel shading,"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "秋のステッカー",
    "title_en": "fall stickers"
   },
