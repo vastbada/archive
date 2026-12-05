@@ -4169,7 +4169,9 @@
    "title": "경례",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "v4.5"
    ],
    "date": "2026-08-29",
    "images": [
@@ -4187,7 +4189,6 @@
      "text": "cute, smiling, casual, bright,\nfull body, wide shot, multiple views, panel,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "敬礼",
    "title_en": "salute"
   },
