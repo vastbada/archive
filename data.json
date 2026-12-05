@@ -2683,9 +2683,12 @@
    "title": "세탁",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "픽스",
+    "v4.5"
    ],
-   "date": "",
+   "date": "2026-09-14",
    "images": [
     "images/n-3kvw7e9x-mxaixhip1.jpg"
    ],
@@ -2697,7 +2700,6 @@
      "text": "solo, upper body, front view,2::lying face down on white table::, 2::propped up on elbows::,2::chin resting on hand::, 2::resting chin on palm::,half-lidded eyes, bored expression, drowsy, staring at viewer,oversized hoodie, shorts,headphones around neck,laundromat background, row of washing machines, laundry spinning,fluorescent light, white folding table,laundry basket on floor, detergent bottle,2::flat color::, 2::pop art color::, bold colors, simple shading,2::colorful palette::, pastel pink walls, mint green machines, yellow floor,slightly low angle,high contrast, bold lineart, illustration"
     }
    ],
-   "from": "notion:100-150",
    "title_ja": "洗濯",
    "title_en": "laundry"
   },
