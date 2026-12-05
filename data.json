@@ -7937,9 +7937,10 @@
    "title": "도서관에서",
    "tags": [
     "2",
-    "v4.5"
+    "v4.5",
+    "세로"
    ],
-   "date": "",
+   "date": "2026-07-15",
    "images": [
     "images/n-10bdnam640d-mxaiym2j1.jpg"
    ],
@@ -7959,7 +7960,6 @@
      "text": "surprised, looking up, reaching up, arm up, school uniform, dark jacket, standing on tiptoes"
     }
    ],
-   "from": "notion:01-50",
    "title_ja": "図書館で",
    "title_en": "at the library"
   },
