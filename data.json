@@ -4297,7 +4297,10 @@
    "title": "월하독작",
    "tags": [
     "1",
-    "가로"
+    "가로",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
    "date": "2026-08-30",
    "images": [
@@ -4315,7 +4318,6 @@
      "text": "color, colorful, vibrant,\nmodern, western, panel, multiple views,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "月下独作",
    "title_en": "Wolha Dokjak"
   },
