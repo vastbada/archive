@@ -3783,12 +3783,15 @@
   },
   {
    "id": "n-urrtgbq3",
-   "title": "滿月",
+   "title": "만월",
    "tags": [
     "가로",
-    "1"
+    "1",
+    "v5",
+    "v4.5",
+    "픽스"
    ],
-   "date": "",
+   "date": "2026-08-30",
    "images": [
     "images/n-3c9fbf697b6b-1.webp",
     "images/n-3c9fbf697b6b-2.webp"
@@ -3805,7 +3808,6 @@
      "text": "벗는 경우\n네거\n3::nipples::, 3::areola::, 3::exposed nipples::, 3::visible nipples::, chest detail"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "満月",
    "title_en": "full moon"
   },
