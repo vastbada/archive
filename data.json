@@ -4824,10 +4824,13 @@
   },
   {
    "id": "n-mq2kop9y",
-   "title": "퇴마사2",
+   "title": "퇴마사 - 2",
    "tags": [
     "세로",
-    "1"
+    "1",
+    "v5",
+    "픽스",
+    "v4.5"
    ],
    "date": "2026-09-07",
    "images": [
@@ -4841,7 +4844,6 @@
      "text": "solo, full body, dynamic pose, 2::slashing with sword::, 2::katana swing::, 2::mid-air slash::, school uniform, flowing coat, clothes fluttering, motion blur, blood splatter, ink splatter, 3::cyan and red and black palette::, 2::limited palette::, 2::three-tone color scheme::, 3::cyan background with red and black splatter::, 2::large kanji text behind::, graphic composition, dutch angle, dynamic angle, high contrast, bold lineart, graphic style, illustration,"
     }
    ],
-   "from": "notion:50-100",
    "title_ja": "退魔師2",
    "title_en": "exorcist 2"
   },
