@@ -864,28 +864,46 @@
     link.href = `https://${code}.goatcounter.com`;
     link.hidden = false;
     const key = getGcKey();
-    if (!key) {
-      body.innerHTML = `<p class="hint">집계는 켜져 있어요. 아래 버튼으로 통계를 보거나, 사이트 설정에 API 키를 넣으면 여기서 바로 보여요.</p>`;
-      return;
-    }
     body.innerHTML = `<p class="hint">불러오는 중…</p>`;
-    try {
-      const now = new Date(), day = 864e5;
-      const ranges = [["오늘", 0], ["7일", 6], ["30일", 29]];
-      const totals = await Promise.all(ranges.map(([, back]) =>
-        gcGet(code, key, `stats/total?start=${ymd(new Date(now - back * day))}&end=${ymd(now)}`)));
-      let top = [];
-      try {
-        const hits = await gcGet(code, key, `stats/hits?start=${ymd(new Date(now - 29 * day))}&end=${ymd(now)}&limit=5`);
-        top = (hits.hits || []).slice(0, 5);
-      } catch (e) {}
+    const now = new Date(), day = 864e5;
+    const ranges = [["오늘", 0], ["7일", 6], ["30일", 29]];
+    const render = (nums, top, note) => {
       body.innerHTML = `
         <div class="stat-grid">
-          ${ranges.map(([label], i) => `<div class="stat"><b>${Number(totals[i].total ?? 0).toLocaleString()}</b><span>${label}</span></div>`).join("")}
+          ${ranges.map(([label], i) => `<div class="stat"><b>${esc(nums[i])}</b><span>${label}</span></div>`).join("")}
         </div>
-        ${top.length ? `<ul class="top-paths">${top.map((h) => `<li><span>${esc(h.title || h.path)}</span><span>${Number(h.count ?? 0).toLocaleString()}</span></li>`).join("")}</ul>` : ""}`;
+        ${top && top.length ? `<ul class="top-paths">${top.map((h) => `<li><span>${esc(h.title || h.path)}</span><span>${Number(h.count ?? 0).toLocaleString()}</span></li>`).join("")}</ul>` : ""}
+        ${note ? `<p class="hint">${note}</p>` : ""}`;
+    };
+    // 1) API 키가 있으면 API로 (많이 본 글까지)
+    let apiErr = "";
+    if (key) {
+      try {
+        const totals = await Promise.all(ranges.map(([, back]) =>
+          gcGet(code, key, `stats/total?start=${ymd(new Date(now - back * day))}&end=${ymd(now)}`)));
+        let top = [];
+        try {
+          const hits = await gcGet(code, key, `stats/hits?start=${ymd(new Date(now - 29 * day))}&end=${ymd(now)}&limit=5`);
+          top = (hits.hits || []).slice(0, 5);
+        } catch (e) {}
+        render(totals.map((t) => Number(t.total ?? 0).toLocaleString()), top);
+        return;
+      } catch (e) { apiErr = e.message || String(e); console.warn("[GoatCounter API]", e); }
+    }
+    // 2) 공개 방문자 수(counter)로 — 키 없이 숫자만
+    try {
+      const nums = await Promise.all(ranges.map(async ([, back]) => {
+        const r = await fetch(`https://${code}.goatcounter.com/counter/TOTAL.json?start=${ymd(new Date(now - back * day))}&_=${Date.now()}`);
+        if (r.status === 404) return "0";
+        if (!r.ok) throw new Error(r.status);
+        const j = await r.json();
+        return String(j.count ?? 0).trim();
+      }));
+      render(nums, null, "숫자는 최대 몇 시간 늦게 바뀌어요. 많이 본 글은 아래 통계 페이지에서 볼 수 있어요.");
     } catch (e) {
-      body.innerHTML = `<p class="hint">여기서 숫자를 불러오지 못했어요 (${esc(e.message)}). 아래 버튼으로 통계 페이지에서 확인해 주세요.</p>`;
+      body.innerHTML = `<p class="hint">여기서 숫자를 불러오지 못했어요${apiErr ? ` (API: ${esc(apiErr)})` : ""}.<br>
+        GoatCounter → <b>Settings</b>에서 <b>"Allow adding visitor counts on your website"</b>를 켜고 저장한 뒤 ↻ 를 눌러 주세요.
+        그 전엔 아래 버튼으로 통계 페이지에서 확인할 수 있어요.</p>`;
     }
   }
 
