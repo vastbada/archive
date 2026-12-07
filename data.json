@@ -6443,9 +6443,11 @@
    "title": "그만해라",
    "tags": [
     "세로",
-    "MANHWA"
+    "MANHWA",
+    "v5",
+    "2"
    ],
-   "date": "",
+   "date": "2026-09-03",
    "images": [
     "images/n-u8d1hiek-mxaj07z41.png"
    ],
@@ -6457,7 +6459,6 @@
      "text": "3koma, 3panels, vertical comic strip, single character, thin white border\n\n[Panel 1]: Close-up, 2::a pair of hands reaching from off-screen, fingers gently poking and touching A's cheeks::, A looking up with wide surprised eyes, slightly parted lips. A handwritten speech bubble with black text on a white background floating near A's head reading \"?\"\n\n[Panel 2]: Closer medium close-up, 2::the off-screen hands still playing with A's cheeks, pinching and pulling softly::, A's expression shifting to annoyed, brows furrowing, glaring. A handwritten speech bubble with black text on a white background floating near A's head reading \"그만해라.\"\n\n[Panel 3]: Extreme close-up, 3::A grabbing one of the off-screen hands with both hands, biting down on the fingers::, A's eyes glaring upward with fierce annoyed expression, teeth sinking into the hand. Soft, rounded, bubbly sound effect lettering near A's mouth reading \"앙!\"\n\n2::continuous zoom-in: surprised → annoyed → angry reaction::, 3::progressive close-up escalation across all three panels::, off-screen hands visible in every panel, only A's face shown"
     }
    ],
-   "from": "notion:만화",
    "title_ja": "やめて",
    "title_en": "stop it"
   },
