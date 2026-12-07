@@ -7558,10 +7558,14 @@
    "tags": [
     "2",
     "v5",
-    "픽스"
+    "픽스",
+    "세로"
    ],
-   "date": "",
-   "images": [],
+   "date": "2026-10-17",
+   "images": [
+    "images/n-59mwec-mxcqk3bt1.webp",
+    "images/n-59mwec-mxcqk4xb2.webp"
+   ],
    "memo": "",
    "setting": "",
    "sections": [
@@ -7570,7 +7574,6 @@
      "text": "high complexity, depthness, meta:golden era, monochrome, greyscale, manga, screentone, from side, full body, 2::indian style::,\n\nA black-and-white manga panel, ink and screentone, a wholesome family moment between two siblings, plain white background. Side view: the camera looks at both characters from the side, and they face each other in profile.\n\nOn the left, the character in a Korean-style high school uniform 3::sits cross-legged on the floor::, both knees bent out to the sides, ankles tucked in front of the body, back slightly hunched: a dark tailored blazer with a small embroidered school emblem on the chest pocket, a white collared shirt, a striped necktie, and a small blank name tag pinned above the pocket. They cover their mouth with the back of one hand, face flushed with heavy blush lines across the cheeks, eyes darting away to the side, shoulders hunched, flustered and shy, a few small sweat drops and a tiny steam puff near the head.\n\nOn the right, their little sibling, a small toddler in a white t-shirt, shorts and tiny sneakers, stands on tiptoe holding out a small bunch of hand-picked wildflowers with both arms stretched forward, eyes squeezed shut with effort and pride, a determined little face.\n\nA large oval speech bubble floats between them near the top, with the tail pointing to the little sibling, and reads \"Please! Marry me!\" in bold english.\n\nNo room, no walls, no props: the two characters sit on a pure white background with only a soft gray floor shadow beneath them. Fine pen linework, soft gray screentone shading on the characters, solid black ink on the blazer, clean white space."
     }
    ],
-   "from": "notion:01-50",
    "title_ja": "お兄さん。私と結婚してください！",
    "title_en": "Brother. Marry me!"
   },
