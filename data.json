@@ -3439,15 +3439,18 @@
    ],
    "date": "2026-08-30",
    "images": [
-    "images/n-3c9fbf697b6b-1.webp",
-    "images/n-3c9fbf697b6b-2.webp"
+    "images/n-3c9fbf697b6b-1.webp"
    ],
-   "memo": "벗는 경우\n네거\n3::nipples::, 3::areola::, 3::exposed nipples::, 3::visible nipples::, chest detail",
+   "memo": "",
    "setting": "",
    "sections": [
     {
      "name": "베이스",
      "text": "blue and white theme, navy and white,\nupper body, side view, profile,\nsolo, 2::sitting on pagoda roof::, 2::sitting on traditional roof::,\none arm resting on thigh, relaxed pose, silhouette,\n3::enormous full moon::, 3::giant moon behind character::,\nnight sky, clouds, east asian architecture,\n2::ukiyo-e::, 2::traditional japanese art::, 2::ink wash painting::,\ntraditional media, paper texture, textured, brush strokes,\nlimited palette, dreamlike, mysterious, fantasy,\nhighly detailed, intricate, scenery\n\n2::wearing hanfu::, 2::inner robe visible::, 2::outer robe closed::, layered robes, sash belt tied,"
+    },
+    {
+     "name": "네거티브",
+     "text": "벗는 경우\n네거\n3::nipples::, 3::areola::, 3::exposed nipples::, 3::visible nipples::, chest detail"
     }
    ],
    "title_ja": "満月",
