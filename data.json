@@ -7550,6 +7550,14 @@
     {
      "name": "베이스",
      "text": "high complexity, depthness, meta:golden era, monochrome, greyscale, manga, screentone, straight-on, three-quarter view, 2::upper body ::,\n\nmanga panel, ink and screentone, a tense, teasing moment between A and B, plain white background.\n\nA is on the left and slightly in front, B is on the right and slightly behind, B a little taller, the top of A's head reaching about B's chin. 3::A is turning around mid-motion, twisting the upper body back toward B and looking back over the shoulder up at B ::, 3::reaching back with one gloved hand to grip B's loose necktie and pull it down ::. 3::B leans down toward A, pulled by the tie, head tilted ::, faces close.\n\nNo room, no walls, no props. Fine pen linework, soft gray screentone shading on the characters, solid black ink on the suit. Cool, elegant, noir romance manga mood."
+    },
+    {
+     "name": "A",
+     "text": "A, upper body, white collared shirt, sleeves rolled up, thin black necktie, 2::black chest harness ::, leather straps across the chest and shoulders, silver buckles, black gloves, turning around, looking back, looking up, looking at another, source#necktie grab, pulling necktie, parted lips, serious, no jacket"
+    },
+    {
+     "name": "B",
+     "text": "B, upper body, black suit, open jacket, white collared shirt, loose black necktie, leaning forward, head tilt, looking down, looking at another, target#necktie grab, half-closed eyes, smirk"
     }
    ],
    "title_ja": "嫌管",
@@ -7574,6 +7582,14 @@
     {
      "name": "베이스",
      "text": "high complexity, depthness, meta:golden era, full color, illustration, sketchy lineart, soft light coloring, cowboy shot, straight-on, 2::height difference ::, 2::white background ::, simple background, A cute, playful illustration on a plain white background. 3::B stands behind A and hugs A tightly from behind ::, both big arms wrapped firmly around A's chest and waist, squeezing, B's chin resting on top of A's head. A stands in front, much smaller, squished in the hug, cheeks flushed with heavy blush, eyes squeezed half shut, a sweat drop, mouth open in a flustered little complaint. B looks down calmly with sleepy half-lidded eyes, content. 3::two round thought bubbles connected by small dots ::. 2::on the upper left, a thought bubble coming from B's head shows a tiny fluffy [COLOR] rabbit with a little blush ::, wiggling nervously. 2::on the upper right, a thought bubble coming from A's head shows a big fierce [COLOR] wolf with sharp eyes ::, drawn with dramatic shading lines. 2::large loose handwritten Korean sound effect text reading \"꽈악\" written beside them on the left ::, wobbly squeeze lines around the hug. soft pastel colors, light shading, cute, comedic, cozy, affectionate"
+    },
+    {
+     "name": "A",
+     "text": "A, pajamas, pastel yellow pajama shirt, pajama shorts, standing, target#hug from behind, squished, blush, sweatdrop, half-closed eyes, open mouth, embarrassed, flustered"
+    },
+    {
+     "name": "B",
+     "text": "B, pajamas, grey sleeveless pajama top, long grey pajama pants, standing, source#hug from behind, arms around another, chin on another's head, half-closed eyes, sleepy, calm, content"
     }
    ],
    "title_ja": "オオカミとウサギ",
@@ -7597,6 +7613,14 @@
     {
      "name": "베이스",
      "text": "high complexity, depthness, meta:golden era, full color, illustration, 2male, exactly two men, A and B, cowboy shot, side view, slightly from below, 2::both characters walking toward the right, side by side ::, 2::A on the right, half a step ahead, B on the left, slightly behind ::, 1.7::both bodies facing right, shoulders almost touching ::, 2::A laughing wildly while B remains completely expressionless ::, distinct contrasting expressions, separate character actions,\n\n2::flat solid deep red background ::, 3::large white handwritten English text \"KILL KILL KILL\" across the red background ::, 2::rough white brushstroke lettering behind both characters ::, bold expressive calligraphy, dry brush texture, irregular hand-painted capital letters, oversized typography, uneven spacing, white paint streaks, rough brush edges, letters partially obscured by character silhouettes, no scenery, no objects,\n\ndeep red, black and white palette, sharp shadows, stylish, dangerous, darkly comedic"
+    },
+    {
+     "name": "A",
+     "text": "A, 3::no jacket ::, 2::grey glen check waistcoat worn over the shirt ::, white dress shirt with thin navy pinstripes, sleeves rolled up, cufflinks, burgundy necktie with a small dot pattern, grey checked suit trousers, black sunglasses, 2::walking half a step ahead of B ::, 2::head tilted back slightly, chin lifted a little ::, 3::laughing uncontrollably ::, 2.5::eyes tightly shut, wild unhinged laughter ::, open mouth, 2::both arms hanging down, one arm swinging loosely beside body ::, 2::red blood splattered across the waistcoat, shirt sleeves and trousers ::, blood dripping from fingers, empty hands, no phone"
+    },
+    {
+     "name": "B",
+     "text": "B, royal navy blue suit, navy single-breasted jacket, black dress shirt, navy blue necktie, navy suit trousers, 2::walking slightly behind A ::, 3::one hand holding a smartphone firmly against ear ::, 3::other hand completely tucked inside trouser pocket ::, 2.5::head upright, eyes lowered, expressionless bored face ::, closed mouth, relaxed eyebrows, calm indifferent expression, straight posture, relaxed shoulders, no laughter, no blood"
     }
    ],
    "title_ja": "殺す"
@@ -7655,6 +7679,14 @@
      "text": "high complexity, depthness, meta:golden era, full color, 2::upper body ::, A stylish magazine cover style composition without text. 3::a plain solid deep red background ::. 3::A in the upper left, shown large from the chest up, head bowed down and tilted heavily to one side, face leaning down toward B, looking down at the viewer through the bangs ::, 3::B in the lower right in the foreground, shown close-up from the chest up, one hand pulling red tinted round sunglasses down the nose, winking at the viewer ::, 3::A's hand reaching down and resting lightly on top of B's head, fingers in B's hair ::, 2::A and B overlapping diagonally, A behind and above, B in front and below ::. 2::Chinese-style clothing, mandarin collars, frog button fastenings, tassels, prayer beads ::. black, white, red and gold palette, clean lineart, stylish, editorial, dramatic"
     },
     {
+     "name": "A",
+     "text": "A, black changshan with a high mandarin collar and black frog buttons, a long black coat draped over the shoulders, a strand of black prayer beads wrapped around the wrist, a jade pendant with a red tassel, red tinted round sunglasses, upper body, head down, head tilt, looking down, source#hand on another's head, smirk, parted lips"
+    },
+    {
+     "name": "B",
+     "text": "B, white changshan with a high mandarin collar and black frog buttons, red cloud pattern embroidery, a red bead necklace with tassels, red tinted round sunglasses, upper body, adjusting eyewear, pulling down sunglasses, one eye closed, wink, open mouth, target#hand on another's head, looking at viewer"
+    },
+    {
      "name": "네거티브",
      "text": "worst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, twisted, duplicate, fusion, unfinished, 3::text, japanese text, chinese text, title, logo ::, magazine title, barcode, numbers, watermark, signature, comic, 2::panel, inset, border ::, multiple views, 2::earrings ::, full body, extra people, yellow tint, detailed background, head back, chin up, looking up"
     }
@@ -7680,6 +7712,18 @@
     {
      "name": "베이스",
      "text": "high complexity, depthness, meta:golden era, 2people, upper body, close-up, front view, height difference, A standing behind B, back hug, intimate pose, B in front, black fitted shirt, blushing, embarrassed expression, looking away, 3::several red hickeys on the side of B's neck ::, kiss marks, 2::heart-shaped hand gesture on one side of the chest::, 2::off-center hand heart::, 2::hands framing one nipple::, 1.5::nipple centered inside the heart shape::, hands positioned on one side of chest, fingers forming a heart outline, both hands making one heart, A behind, white t-shirt, leaning close from behind, mischievous smile, teasing expression, face near neck, romantic tension, playful teasing, clean white background, manga illustration, detailed lineart, subtle nipple outline"
+    },
+    {
+     "name": "A",
+     "text": "A, 2::white dress shirt::, upper body, source#hug from behind, heart hands, hand on another's chest, chin on another's shoulder, half-closed eyes, smug, tongue out, blush, looking at another"
+    },
+    {
+     "name": "B",
+     "text": "B, black fitted t-shirt, tight shirt, grey pants, upper body, target#hug from behind, target#hand on another's chest, hands in pockets, flustered, embarrassed, blush, sweatdrop, wavy mouth, looking away, stiff posture"
+    },
+    {
+     "name": "네거티브",
+     "text": "heart gesture at center of chest, hands over sternum, multiple hand hearts, extra fingers, extra hands, malformed hands"
     }
    ],
    "title_ja": "バックハグソンハート",
@@ -7729,6 +7773,14 @@
      "text": "2::upper body ::, from above, close-up, 2::dutch angle, diagonal composition, both bodies lying diagonally across the image from the upper right to the lower left ::, 2::B lying on the back on the floor with the head toward the lower left, the face seen upside down, chin tilted up ::, 2::A leaning over B from the upper right, kissing B, tongue kiss ::, 2::A pinning both of B's hands to the floor beside B's head, fingers interlocked ::, only the upper bodies in frame, cropped at the chest, plain white background fading into soft shadow, small white breath clouds, dim light from one side, deep shadows, black, white and grey palette with a faint red tint, film noir, tense, heated, clean lineart"
     },
     {
+     "name": "A",
+     "text": "A, black long trench coat, black suit jacket, black dress shirt, loosened dark red necktie hanging down, black leather gloves, upper body, leaning over, source#kiss, source#holding hands, interlocked fingers, eyes closed"
+    },
+    {
+     "name": "B",
+     "text": "B, white dress shirt with the collar open, black suspenders, loosened black necktie, rolled-up sleeves, a leather shoulder holster, upper body, lying on back, upside-down, head back, target#kiss, target#holding hands, interlocked fingers, eyes closed, blush, open mouth"
+    },
+    {
      "name": "네거티브",
      "text": "UC:\nworst quality, bad quality, displeasing, lowres, bad anatomy, bad hands, extra digit, fewer digits, missing fingers, fused fingers, twisted, duplicate, fusion, unfinished, text, watermark, signature, comic, multiple views, panel, earrings, extra people, yellow tint, full body, standing, from side, nude, legs, lower body, horizontal composition, vertical composition"
     }
@@ -7754,6 +7806,14 @@
     {
      "name": "베이스",
      "text": "manga style, black ink, clean lineart, screentone shading, cowboy shot, straight-on, 2::plain white background ::, simple background, 2::A standing right behind B, A much taller, A leaning the head down over B's head ::, 2::A's hand reaching around from behind and squishing B's cheeks, A's other arm wrapped around B's waist ::, B gripping A's wrist with one hand, a matching pajama set shared between them, A wearing only the pajama pants, B wearing only the oversized pajama shirt, playful, teasing, cozy"
+    },
+    {
+     "name": "A",
+     "text": "A, shirtless, bare chest, striped pajama pants, cowboy shot, source#hug from behind, hand on another's cheek, arm around another's waist, looking down at another, grin, teasing"
+    },
+    {
+     "name": "B",
+     "text": "B, oversized striped pajama shirt worn as a dress, long sleeves covering the hands, bare legs, cowboy shot, target#hug from behind, cheek squish, pout, one eye closed, blush, holding another's wrist, annoyed"
     },
     {
      "name": "네거티브",
