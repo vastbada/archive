@@ -6220,34 +6220,19 @@
    "sections": [
     {
      "name": "베이스",
-     "text": "2people, full body, A kissing B, A standing on B's shoes barefoot, A on tiptoe, A reaching up to kiss B, height difference, B pressing A against bedroom wall, wall background, cozy bedroom interior, soft warm lighting, anime style, high quality, illustrated\n\nA(키스 받는 쪽)\npajamas, soft pajama set, barefoot, standing on B's shoes, tiptoe, reaching up, kissing B, eyes closed, hands gripping B's shirt\n\nB(벽으로 밀어 키스 하는 쪽)\nwhite dress shirt, black trousers, black oxford shoes, pressing A against wall, being kissed, eyes closed, arms around A, tall"
+     "text": "2people, full body, A kissing B, A standing on B's shoes barefoot, A on tiptoe, A reaching up to kiss B, height difference, B pressing A against bedroom wall, wall background, cozy bedroom interior, soft warm lighting, anime style, high quality, illustrated"
+    },
+    {
+     "name": "A (키스 받는 쪽)",
+     "text": "pajamas, soft pajama set, barefoot, standing on B's shoes, tiptoe, reaching up, kissing B, eyes closed, hands gripping B's shirt"
+    },
+    {
+     "name": "B (벽으로 밀어 키스 하는 쪽)",
+     "text": "white dress shirt, black trousers, black oxford shoes, pressing A against wall, being kissed, eyes closed, arms around A, tall"
     }
    ],
    "title_ja": "出勤前にキス",
    "title_en": "kiss before going to work"
-  },
-  {
-   "id": "n-v8kmauu0",
-   "title": "공포영화 같이보기",
-   "tags": [
-    "세로",
-    "2",
-    "v4.5"
-   ],
-   "date": "2026-07-29",
-   "images": [
-    "images/n-v8kmauu0-mxar5fi31.webp"
-   ],
-   "memo": "",
-   "setting": "",
-   "sections": [
-    {
-     "name": "베이스",
-     "text": "2people, upper body, dark bedroom, night sky outside window, curtains, dark room lit only by TV, television glow on faces, blue TV light reflecting on faces, horror movie on TV screen, flickering TV light, nighttime, high quality, illustrated\n\nA (무서워하는 쪽):\nschool uniform, navy knit vest, white dress shirt, tie, hugging B from behind, one hand on B's head patting hair, crying expression, wide open mouth, tears streaming, shocked panicked face, trembling in fear, shaking, terrified expression, clinging to B, watching TV scared\n\nB (무덤덤한 쪽):\nschool uniform, white dress shirt, tie, annoyed expression, deadpan face, unamused, being hugged, being patted on head, unimpressed, not scared, watching TV"
-    }
-   ],
-   "title_ja": "ホラー映画のように見る",
-   "title_en": "Watch horror movies together"
   },
   {
    "id": "n-suxlcmnw",
@@ -6292,7 +6277,15 @@
    "sections": [
     {
      "name": "공용",
-     "text": "5::chibi, chibi only, chibi style, SD::, single scene, 2::both characters in same frame::, 2::one kicking the other::, 2::flying kick hitting::, impact effect, speed lines, shockwave, motion blur, from side, full body,\n\nA (차는 쪽):\n2::flying kick::, 2::dropkick::, mid-air, 2::one leg extended forward::, 2::foot hitting other's face::, angry, furious, clenched teeth, popping vein, anger vein, oversized t-shirt, shorts, sneakers\n\nB (맞는 쪽):\n2::getting kicked::, 2::hit in face::, 2::knocked back::, 2::flying backward::, flailing arms, wide eyes, shocked expression, soul leaving body, dizzy, sweat drop, hoodie, shorts, sneakers"
+     "text": "5::chibi, chibi only, chibi style, SD::, single scene, 2::both characters in same frame::, 2::one kicking the other::, 2::flying kick hitting::, impact effect, speed lines, shockwave, motion blur, from side, full body,"
+    },
+    {
+     "name": "A (차는 쪽)",
+     "text": "2::flying kick::, 2::dropkick::, mid-air, 2::one leg extended forward::, 2::foot hitting other's face::, angry, furious, clenched teeth, popping vein, anger vein, oversized t-shirt, shorts, sneakers"
+    },
+    {
+     "name": "B (맞는 쪽)",
+     "text": "2::getting kicked::, 2::hit in face::, 2::knocked back::, 2::flying backward::, flailing arms, wide eyes, shocked expression, soul leaving body, dizzy, sweat drop, hoodie, shorts, sneakers"
     }
    ],
    "from": "notion:치비",
@@ -6961,7 +6954,15 @@
    "sections": [
     {
      "name": "공용",
-     "text": "2people, upper body, close-up, looking at viewer, faces close together, cheek to cheek, holding another's face, hands on face, indoor, soft lighting, candid photo, black clothes\n\nA\none eye closed, wink, open mouth, tongue out, big smile, laughing,\nhands on male's face, bare shoulders, black tank top, spaghetti strap,\n\nB\nneutral expression, straight face, closed mouth,black shirt, short sleeves"
+     "text": "2people, upper body, close-up, looking at viewer, faces close together, cheek to cheek, holding another's face, hands on face, indoor, soft lighting, candid photo, black clothes"
+    },
+    {
+     "name": "A",
+     "text": "one eye closed, wink, open mouth, tongue out, big smile, laughing,\nhands on male's face, bare shoulders, black tank top, spaghetti strap,"
+    },
+    {
+     "name": "B",
+     "text": "neutral expression, straight face, closed mouth,black shirt, short sleeves"
     }
    ],
    "title_ja": "ここを見て",
@@ -7101,7 +7102,15 @@
    "sections": [
     {
      "name": "베이스",
-     "text": "2people, upper body, dark bedroom, night sky outside window, curtains, dark room lit only by TV, television glow on faces, blue TV light reflecting on faces, horror movie on TV screen, flickering TV light, nighttime, high quality, illustrated\n\nA (무서워하는 쪽):\nschool uniform, navy knit vest, white dress shirt, tie, hugging B from behind, one hand on B's head patting hair, crying expression, wide open mouth, tears streaming, shocked panicked face, trembling in fear, shaking, terrified expression, clinging to B, watching TV scared\n\nB (무덤덤한 쪽):\nschool uniform, white dress shirt, tie, annoyed expression, deadpan face, unamused, being hugged, being patted on head, unimpressed, not scared, watching TV"
+     "text": "2people, upper body, dark bedroom, night sky outside window, curtains, dark room lit only by TV, television glow on faces, blue TV light reflecting on faces, horror movie on TV screen, flickering TV light, nighttime, high quality, illustrated"
+    },
+    {
+     "name": "A (무서워하는 쪽)",
+     "text": "school uniform, navy knit vest, white dress shirt, tie, hugging B from behind, one hand on B's head patting hair, crying expression, wide open mouth, tears streaming, shocked panicked face, trembling in fear, shaking, terrified expression, clinging to B, watching TV scared"
+    },
+    {
+     "name": "B (무덤덤한 쪽)",
+     "text": "school uniform, white dress shirt, tie, annoyed expression, deadpan face, unamused, being hugged, being patted on head, unimpressed, not scared, watching TV"
     }
    ],
    "title_ja": "ホラー映画のように見る",
@@ -7124,7 +7133,15 @@
    "sections": [
     {
      "name": "베이스",
-     "text": "2people, sitting on staircase, sitting on stairs, facing each other, school staircase, indoor stairs, warm lighting, cozy atmosphere, intimate conversation, summer school uniform, short sleeve white uniform, high quality, illustrated\n\nA\nsummer school uniform, short sleeve white uniform, sitting relaxed, looking at B softly, gentle expression\n\nB\nsummer school uniform, short sleeve white uniform, sitting with knees up, arms around knees, looking at A"
+     "text": "2people, sitting on staircase, sitting on stairs, facing each other, school staircase, indoor stairs, warm lighting, cozy atmosphere, intimate conversation, summer school uniform, short sleeve white uniform, high quality, illustrated"
+    },
+    {
+     "name": "A",
+     "text": "summer school uniform, short sleeve white uniform, sitting relaxed, looking at B softly, gentle expression"
+    },
+    {
+     "name": "B",
+     "text": "summer school uniform, short sleeve white uniform, sitting with knees up, arms around knees, looking at A"
     }
    ],
    "title_ja": "覚えて階段で騒いで怒っていた私たち二人",
@@ -7173,12 +7190,20 @@
    "images": [
     "images/n-1pd3x8acbed-mxaiyu1d1.jpg"
    ],
-   "memo": "",
+   "memo": "찐빠가 조금씩 있습니다. 가중치 조절해서 편하게 사용해주세요.",
    "setting": "",
    "sections": [
     {
      "name": "공용",
-     "text": "2people, amusement park background, simple background, anime style, standing side by side, upper body, romantic, cute, date\n\nA(아이스크림 들고있는): \ndenim jacket, shoulder bag, holding ice cream cone, 2::looking at pamphlet::, leaning toward B, curious expression\n\nB(아이스크림 먹는): \nplaid jacket, white shirt, 1.5::holding amusement park pamphlet::, 2::eating ice cream, open mouth, looking at ice cream::, leaning toward A"
+     "text": "2people, amusement park background, simple background, anime style, standing side by side, upper body, romantic, cute, date"
+    },
+    {
+     "name": "A (아이스크림 들고있는)",
+     "text": "denim jacket, shoulder bag, holding ice cream cone, 2::looking at pamphlet::, leaning toward B, curious expression"
+    },
+    {
+     "name": "B (아이스크림 먹는)",
+     "text": "plaid jacket, white shirt, 1.5::holding amusement park pamphlet::, 2::eating ice cream, open mouth, looking at ice cream::, leaning toward A"
     }
    ],
    "title_ja": "遊園地デート",
@@ -7196,12 +7221,20 @@
    "images": [
     "images/n-1qvkzx06509-mxaiyvfl1.jpg"
    ],
-   "memo": "",
+   "memo": "여캐일 경우 옷만 바꿔주시면 됩니다.\nwhite dress shirt, white pants > white dress, white one piece",
    "setting": "",
    "sections": [
     {
      "name": "공용",
-     "text": "2people, upper body, outdoors, grass field, green grass, sunny day, natural lighting, warm atmosphere, soft focus, side view, 2::both facing each other::, 2::eye contact::, 2::both in same frame::, 2::single scene::, 2::no panel division::,\n\nA(누워있는)\n2::lying on lap::, 2::head on other's lap::, 2::lap pillow::, 2::looking up at other::, upper body only, side view, relaxed, white dress shirt, white pants\n\nB(앉아있는)\n2::sitting::, 2::offering lap::, 2::looking down at other::, 2::stroking other's hair::, 2::hand on other's head::, 2::gently patting head::, gentle expression, gentle smile, white dress shirt, white pants"
+     "text": "2people, upper body, outdoors, grass field, green grass, sunny day, natural lighting, warm atmosphere, soft focus, side view, 2::both facing each other::, 2::eye contact::, 2::both in same frame::, 2::single scene::, 2::no panel division::,"
+    },
+    {
+     "name": "A (누워있는)",
+     "text": "2::lying on lap::, 2::head on other's lap::, 2::lap pillow::, 2::looking up at other::, upper body only, side view, relaxed, white dress shirt, white pants"
+    },
+    {
+     "name": "B (앉아있는)",
+     "text": "2::sitting::, 2::offering lap::, 2::looking down at other::, 2::stroking other's hair::, 2::hand on other's head::, 2::gently patting head::, gentle expression, gentle smile, white dress shirt, white pants"
     }
    ],
    "title_ja": "草原の上の午後",
@@ -7224,7 +7257,15 @@
    "sections": [
     {
      "name": "공통",
-     "text": "2characters, 2others, upper body, 2::face to face::, 2::close distance::, noses almost touching, 2::prison interrogation room::, 2::concrete wall::, iron bars, fluorescent light, dim lighting, cold atmosphere, 2::tense atmosphere::, 2::both characters in same frame::,\n\nA(형사): standing, back to viewer, from behind, 2::grabbing B's collar::, pulling B close, aggressive, shoulders visible, white dress shirt, 2::loosened dark necktie::, rolled up sleeves, black slacks,\n\nB(죄수): standing, pushed against wall, 2::smirking::, looking at A, unfazed, chin up, 2::orange prison jumpsuit::, prison uniform, number tag on chest, grabbed by collar,"
+     "text": "2characters, 2others, upper body, 2::face to face::, 2::close distance::, noses almost touching, 2::prison interrogation room::, 2::concrete wall::, iron bars, fluorescent light, dim lighting, cold atmosphere, 2::tense atmosphere::, 2::both characters in same frame::,"
+    },
+    {
+     "name": "A (형사)",
+     "text": "standing, back to viewer, from behind, 2::grabbing B's collar::, pulling B close, aggressive, shoulders visible, white dress shirt, 2::loosened dark necktie::, rolled up sleeves, black slacks,"
+    },
+    {
+     "name": "B (죄수)",
+     "text": "standing, pushed against wall, 2::smirking::, looking at A, unfazed, chin up, 2::orange prison jumpsuit::, prison uniform, number tag on chest, grabbed by collar,"
     }
    ],
    "from": "notion:01-50",
@@ -7243,12 +7284,20 @@
    "images": [
     "images/n-cx6z4zd2c6-mxaiyy2h1.jpg"
    ],
-   "memo": "",
+   "memo": "여캐, 남캐 가능해요. 눈태그 빼주시거나 B를 앞에 먼저 써주시고 외형태그를 넣어주시면 눈을 감고 있습니다.",
    "setting": "",
    "sections": [
     {
      "name": "공통",
-     "text": "2characters, upper body, 2others, full body, standing, face to face, 2::kiss::, 2::grabbing wrist::, height difference, close distance, from side, indoors, living room, wooden floor, cozy room, warm lighting,\n\nA(키스하는) : , 2::grabbing B's wrist::, pulling B close, other hand on B's back, leaning down, kissing B, tilted head, pajamas, 2::smiling while kissing::, happy expression, relaxed,\n\nB(키스받는): 2::wrist grabbed by A::, arm pulled up, other hand on A's chest, leaning back slightly, being kissed, on tiptoes, pajamas, closed eyes, blush"
+     "text": "2characters, upper body, 2others, full body, standing, face to face, 2::kiss::, 2::grabbing wrist::, height difference, close distance, from side, indoors, living room, wooden floor, cozy room, warm lighting,"
+    },
+    {
+     "name": "A (키스하는)",
+     "text": "2::grabbing B's wrist::, pulling B close, other hand on B's back, leaning down, kissing B, tilted head, pajamas, 2::smiling while kissing::, happy expression, relaxed,"
+    },
+    {
+     "name": "B (키스받는)",
+     "text": "2::wrist grabbed by A::, arm pulled up, other hand on A's chest, leaning back slightly, being kissed, on tiptoes, pajamas, closed eyes, blush"
     }
    ],
    "from": "notion:01-50",
@@ -7273,11 +7322,19 @@
    "sections": [
     {
      "name": "공용",
-     "text": "2::both characters in same frame::, 2::single scene::, 2::no panel division::,\nupper body, front view, close-up,\neye contact, faces close, noses almost touching,\ntense atmosphere, cinematic lighting, dramatic shadow,\ndark background, high contrast\n\nA(넥타이 당기는쪽):\non left, 2::grabbing other's necktie::, 2::pulling tie aggressively::,\nfurious, gritting teeth, veins,\nblack suit jacket, black dress shirt, no necktie"
+     "text": "2::both characters in same frame::, 2::single scene::, 2::no panel division::,\nupper body, front view, close-up,\neye contact, faces close, noses almost touching,\ntense atmosphere, cinematic lighting, dramatic shadow,\ndark background, high contrast"
+    },
+    {
+     "name": "A (넥타이 당기는쪽)",
+     "text": "on left, 2::grabbing other's necktie::, 2::pulling tie aggressively::,\nfurious, gritting teeth, veins,\nblack suit jacket, black dress shirt, no necktie"
     },
     {
      "name": "B",
      "text": "on right, 2::being pulled by necktie::, 2::grabbed by tie::,\nsmirk, provoked expression, unfazed,\nwhite dress shirt, black necktie, loosened necktie"
+    },
+    {
+     "name": "네거티브",
+     "text": "split screen, panel, border, divided, separate panels,\nfriendly, gentle, calm, holding hands,\n3characters, extra person,\nbad hands, extra fingers, bad anatomy,\nspeech bubble, text, watermark, signature"
     }
    ],
    "from": "notion:01-50",
@@ -7297,12 +7354,20 @@
    "images": [
     "images/n-syq55953e0-mxaiz0n91.jpg"
    ],
-   "memo": "",
+   "memo": "boxer briefs를 여캐는 panties, 로 바꿔주세요",
    "setting": "",
    "sections": [
     {
      "name": "공용",
-     "text": "2::both characters in same frame::, 2::single scene::, 2::no panel division::, 2people, upper body, kitchen, dining table, indoor, dim lighting, intimate atmosphere\n\nA(뽀뽀하는 쪽)\n2::standing between other's legs::, 2::leaning down::,\n2::kissing other's inner thigh::, 2::lips on other's leg::,\n2::both hands on other's thighs::, 2::gripping other's thighs::,eyes closed, half-closed eyes, intense expression, white dress shirt, unbuttoned shirt, open collar, loosened necktie, sleeves rolled up\n\nB(받는 쪽)\n2::lying on table::, 2::lying on back on table::, 2::legs apart::, 2::one leg raised::, 2::looking down at other::,\n2::hand on other's head::,heavy blush, flustered, embarrassed, parted lips, averting eyes, messy hair, hair spread out on table, pajamas, boxer briefs, disheveled clothes,"
+     "text": "2::both characters in same frame::, 2::single scene::, 2::no panel division::, 2people, upper body, kitchen, dining table, indoor, dim lighting, intimate atmosphere"
+    },
+    {
+     "name": "A (뽀뽀하는 쪽)",
+     "text": "2::standing between other's legs::, 2::leaning down::,\n2::kissing other's inner thigh::, 2::lips on other's leg::,\n2::both hands on other's thighs::, 2::gripping other's thighs::,eyes closed, half-closed eyes, intense expression, white dress shirt, unbuttoned shirt, open collar, loosened necktie, sleeves rolled up"
+    },
+    {
+     "name": "B (받는 쪽)",
+     "text": "2::lying on table::, 2::lying on back on table::, 2::legs apart::, 2::one leg raised::, 2::looking down at other::,\n2::hand on other's head::,heavy blush, flustered, embarrassed, parted lips, averting eyes, messy hair, hair spread out on table, pajamas, boxer briefs, disheveled clothes,"
     }
    ],
    "from": "notion:01-50",
@@ -7425,7 +7490,15 @@
    "sections": [
     {
      "name": "공용",
-     "text": "close-up, upper body, from side, 2::kiss::,\ndramatic lighting, dark background, high contrast\n\nA\n2::standing over other::, tongue on another's lips, licking blood from another's lips, 2::hand gripping other's jaw::,2::initiating kiss::, half-closed eyes, intense gaze,\ndark shirt\n\nB\n2::head tilted back::, 2::chin grabbed::, looking up,1.2::blood on lips::, slight blush, half-closed eyes,white shirt, open collar,"
+     "text": "close-up, upper body, from side, 2::kiss::,\ndramatic lighting, dark background, high contrast"
+    },
+    {
+     "name": "A",
+     "text": "2::standing over other::, tongue on another's lips, licking blood from another's lips, 2::hand gripping other's jaw::,2::initiating kiss::, half-closed eyes, intense gaze,\ndark shirt"
+    },
+    {
+     "name": "B",
+     "text": "2::head tilted back::, 2::chin grabbed::, looking up,1.2::blood on lips::, slight blush, half-closed eyes,white shirt, open collar,"
     }
    ],
    "from": "notion:01-50",
@@ -7449,7 +7522,15 @@
    "sections": [
     {
      "name": "베이스",
-     "text": "2people, upper body, from side, 2::both characters in profile::, 3::A calmly handing white envelope to B::, 2::sweet confession moment, warm tender atmosphere::, classroom, afternoon sunlight, sunlight through window\n\nA\nschool uniform, blazer, side view, 3::holding white envelope out toward B with hand::, 2::looking at B::, 2::watching B's reaction::,  shy, blush, relaxed posture\n\nB\nschool uniform, sweater vest, side view, 3::staring at white envelope, too shy to take it::, 2::both hands clutching own chest::, 2::looking away::, 2::avoiding eye contact::, heavy blush, parted lips, flustered,"
+     "text": "2people, upper body, from side, 2::both characters in profile::, 3::A calmly handing white envelope to B::, 2::sweet confession moment, warm tender atmosphere::, classroom, afternoon sunlight, sunlight through window"
+    },
+    {
+     "name": "A",
+     "text": "school uniform, blazer, side view, 3::holding white envelope out toward B with hand::, 2::looking at B::, 2::watching B's reaction::,  shy, blush, relaxed posture"
+    },
+    {
+     "name": "B",
+     "text": "school uniform, sweater vest, side view, 3::staring at white envelope, too shy to take it::, 2::both hands clutching own chest::, 2::looking away::, 2::avoiding eye contact::, heavy blush, parted lips, flustered,"
     }
    ],
    "title_ja": "告白の日",
@@ -7499,12 +7580,16 @@
     "images/n-59mwec-mxcqk3bt1.webp",
     "images/n-59mwec-mxcqk4xb2.webp"
    ],
-   "memo": "",
+   "memo": "픽스는 한글이 안 나와서 \"형아. 나랑 결혼해!\" in bold Korean Hangul. 를 > \"Please! Marry me!\" in bold english. 로 변경하셔야 합니다. 픽스는 A black부터 복사해 써주세요.",
    "setting": "",
    "sections": [
     {
      "name": "베이스",
-     "text": "high complexity, depthness, meta:golden era, monochrome, greyscale, manga, screentone, from side, full body, 2::indian style::,\n\nA black-and-white manga panel, ink and screentone, a wholesome family moment between two siblings, plain white background. Side view: the camera looks at both characters from the side, and they face each other in profile.\n\nOn the left, the character in a Korean-style high school uniform 3::sits cross-legged on the floor::, both knees bent out to the sides, ankles tucked in front of the body, back slightly hunched: a dark tailored blazer with a small embroidered school emblem on the chest pocket, a white collared shirt, a striped necktie, and a small blank name tag pinned above the pocket. They cover their mouth with the back of one hand, face flushed with heavy blush lines across the cheeks, eyes darting away to the side, shoulders hunched, flustered and shy, a few small sweat drops and a tiny steam puff near the head.\n\nOn the right, their little sibling, a small toddler in a white t-shirt, shorts and tiny sneakers, stands on tiptoe holding out a small bunch of hand-picked wildflowers with both arms stretched forward, eyes squeezed shut with effort and pride, a determined little face.\n\nA large oval speech bubble floats between them near the top, with the tail pointing to the little sibling, and reads \"Please! Marry me!\" in bold english.\n\nNo room, no walls, no props: the two characters sit on a pure white background with only a soft gray floor shadow beneath them. Fine pen linework, soft gray screentone shading on the characters, solid black ink on the blazer, clean white space."
+     "text": "high complexity, depthness, meta:golden era, monochrome, greyscale, manga, screentone, from side, full body, 2::indian style::,"
+    },
+    {
+     "name": "본문 (픽스는 여기부터)",
+     "text": "A black-and-white manga panel, ink and screentone, a wholesome family moment between two siblings, plain white background. Side view: the camera looks at both characters from the side, and they face each other in profile.\n\nOn the left, the character in a Korean-style high school uniform 3::sits cross-legged on the floor::, both knees bent out to the sides, ankles tucked in front of the body, back slightly hunched: a dark tailored blazer with a small embroidered school emblem on the chest pocket, a white collared shirt, a striped necktie, and a small blank name tag pinned above the pocket. They cover their mouth with the back of one hand, face flushed with heavy blush lines across the cheeks, eyes darting away to the side, shoulders hunched, flustered and shy, a few small sweat drops and a tiny steam puff near the head.\n\nOn the right, their little sibling, a small toddler in a white t-shirt, shorts and tiny sneakers, stands on tiptoe holding out a small bunch of hand-picked wildflowers with both arms stretched forward, eyes squeezed shut with effort and pride, a determined little face.\n\nA large oval speech bubble floats between them near the top, with the tail pointing to the little sibling, and reads \"Please! Marry me!\" in bold english.\n\nNo room, no walls, no props: the two characters sit on a pure white background with only a soft gray floor shadow beneath them. Fine pen linework, soft gray screentone shading on the characters, solid black ink on the blazer, clean white space."
     }
    ],
    "title_ja": "お兄さん。私と結婚してください！",
