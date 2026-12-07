@@ -41,6 +41,35 @@
  },
  "prompts": [
   {
+   "id": "p-mxct3gic",
+   "title": "낙서 귀 배너 (고양이·강아지)",
+   "tags": [
+    "가로",
+    "2",
+    "v5"
+   ],
+   "date": "2026-12-07",
+   "images": [
+    "images/p-mxct3gic-mxct3gid1.webp"
+   ],
+   "memo": "",
+   "setting": "1600x512",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "high complexity, depthness, meta:golden era, full color, 2::upper body ::, straight-on, soft studio lighting, 2::soft rim light outlining both characters ::, A couple shot. 3::a plain clean solid black background, simple background, no objects ::. 3::A in front on the left, B standing right behind A on the right, B leaning in close with the chin near A's head, both looking at the viewer ::. 3::hand-drawn white chalk doodles drawn over the image like a sticker edit ::, 3::white doodle cat ears drawn on top of A's head, a white doodle cat tail curling beside A, a tiny doodle cat face ::, 3::white doodle floppy puppy ears drawn on top of B's head, a white doodle wagging puppy tail beside B, a tiny doodle paw print ::, small doodle stars, little hearts, scribble lines"
+    },
+    {
+     "name": "A",
+     "text": "A, black suit, black jacket, white shirt, black necktie, upper body, target#hug from behind, looking at viewer, pout, slight blush"
+    },
+    {
+     "name": "B",
+     "text": "B, navy suit, navy jacket, white shirt, navy necktie, upper body, source#hug from behind, chin on another's head, looking at viewer, gentle smile"
+    }
+   ]
+  },
+  {
    "id": "n-teaoxgbf",
    "title": "film📸",
    "tags": [
