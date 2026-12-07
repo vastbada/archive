@@ -41,10 +41,29 @@
  },
  "prompts": [
   {
+   "id": "p-mxd7gsd1",
+   "title": "아라비안 크리스마스 - 양탄자 선물 배달",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-07",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from below, looking at viewer, dutch angle, solo, 2::sitting on a flying carpet piled with wrapped gift boxes, leaning forward and tossing a small gift toward the viewer with one hand, the other hand gripping the edge of the carpet, tassels and ribbons fluttering ::, a mischievous wink, hair blowing in the wind, an open red vest with white fur trim over a bare chest, a green sash, loose white trousers, a santa hat, a gold arm cuff, a small monkey in a tiny santa hat on the shoulder, a night city of domes and minarets below strung with colored lights, a huge full moon, falling snow, red, gold and midnight blue palette, arabian nights, Christmas, playful, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxd7ccnb",
    "title": "아라비안 크리스마스 - 선물 실은 낙타",
    "tags": [
-    "세로",
+    "가로",
     "1",
     "v5"
    ],
