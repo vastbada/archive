@@ -41,6 +41,63 @@
  },
  "prompts": [
   {
+   "id": "p-mxd7kquj",
+   "title": "청화백자",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-07",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from side, looking at viewer, solo, 2::sitting among tall blue and white porcelain vases, holding a small porcelain cup with both hands, the blue floral pattern on the robe flowing off the sleeves and continuing across the vases and the wall behind as one connected pattern ::, a calm faint smile, a white hanfu-style robe with wide sleeves painted with cobalt blue peonies, vines and cranes, a blue tassel at the waist, white porcelain hairpins, a white wall painted with the same cobalt blue vines, a painted crane taking flight from a vase, scattered blue petals, only two colors, pure white and cobalt blue, blue and white porcelain style, flat colors, elegant, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxd7kqui",
+   "title": "타로 카드 - THE HERMIT",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-07",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "2::a single tarot card filling the image, an ornate gold art nouveau border, a roman numeral at the top, a name banner at the bottom ::, 2::inside the card: cowboy shot, straight-on, standing on a crescent moon, one hand raising a glowing lantern, the other hand holding a long staff wrapped in ivy ::, eyes lowered, a serene mysterious smile, a long hooded cloak scattered with star embroidery over layered robes, a large halo of radiating gold lines behind the head, a starry night sky inside the frame, two pillars with sun and moon symbols on both sides, white lilies at the feet, flat colors, deep navy, gold and ivory palette, tarot card design, clean lineart, text, english text, a roman numeral at the top and capital letters on the bottom banner, Text: THE HERMIT"
+    }
+   ]
+  },
+  {
+   "id": "p-mxd7kquh",
+   "title": "달토끼와 계수나무",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-07",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "cowboy shot, from side, solo, 2::kneeling on the surface of the moon beside a stone mortar, holding a long wooden pestle with both hands, pounding glowing medicine, two white rabbits sitting on the rim of the mortar watching ::, a gentle focused expression, a white layered hanfu-style robe with silver cloud embroidery, long ribbons floating weightlessly, a silver crescent ornament at the waist, a huge osmanthus tree with tiny golden blossoms behind, a pale moon palace with curved roofs in the distance, the blue Earth small in the black sky, drifting stardust and golden petals, soft silver moonlight, silver, pale blue and gold palette, east asian fantasy, quiet, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxd7gsd1",
    "title": "아라비안 크리스마스 - 양탄자 선물 배달",
    "tags": [
