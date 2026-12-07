@@ -41,6 +41,25 @@
  },
  "prompts": [
   {
+   "id": "p-mxd7ccnb",
+   "title": "아라비안 크리스마스 - 선물 실은 낙타",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-07",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from side, looking at viewer, solo, 2::standing beside a camel, one hand holding the reins, the other arm resting on a huge red sack of gifts tied to the saddle, the camel wearing a wreath and small bells around its neck ::, a warm easy grin, a red robe with white fur trim worn open at the chest, a wide gold sash, a white headscarf held by a gold circlet, a gold pendant, leather bracers, a desert at night, a bright star above the dunes, a caravan of lantern lights far behind, a few snowflakes drifting, red, gold and deep blue palette, arabian nights, Christmas, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxct3gic",
    "title": "낙서 귀 배너 (고양이·강아지)",
    "tags": [
