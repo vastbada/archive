@@ -67,7 +67,9 @@
      "name": "B",
      "text": "B, navy suit, navy jacket, white shirt, navy necktie, upper body, source#hug from behind, chin on another's head, looking at viewer, gentle smile"
     }
-   ]
+   ],
+   "title_ja": "落書き耳バナー（猫・子犬）",
+   "title_en": "Doodle ears banner (cat/dog)"
   },
   {
    "id": "n-teaoxgbf",
@@ -1186,7 +1188,9 @@
     }
    ],
    "title_ja": "燃え尽きた",
-   "title_en": "Burnt Out"
+   "title_en": "Burnt Out",
+   "memo_ja": "https://pixai.art/ja/recipes/2047210358662045729?utm_medium=referral&utm_source=copy_web&utm_campaign=recipe-share&utm_content=link-c\nRecipeのTinted Sketchを使用しました",
+   "memo_en": "https://pixai.art/ko/recipes/2047210358662045729?utm_medium=referral&utm_source=copy_web&utm_campaign=recipe-share&utm_content=link-c\nI used Tinted Sketch from Recipe."
   },
   {
    "id": "n-i8aymj7g",
@@ -1417,7 +1421,9 @@
     }
    ],
    "title_ja": "同じ",
-   "title_en": "SAME"
+   "title_en": "SAME",
+   "memo_ja": "名前だけを修正してください",
+   "memo_en": "Please just edit the name"
   },
   {
    "id": "n-mc0u7unw",
@@ -2252,7 +2258,9 @@
     }
    ],
    "title_ja": "美少年拉致",
-   "title_en": "Kidnapping a pretty boy"
+   "title_en": "Kidnapping a pretty boy",
+   "memo_ja": "キャラクター目タグを引いてください",
+   "memo_en": "Please remove the character eye tag."
   },
   {
    "id": "n-gzciag0u",
@@ -6846,7 +6854,9 @@
     }
    ],
    "title_ja": "遊園地デート",
-   "title_en": "amusement park date"
+   "title_en": "amusement park date",
+   "memo_ja": "チンパが少しずつあります。重みを調整して楽に使用してください。",
+   "memo_en": "There is a little bit of Jjinpa. Please adjust the weight to use it comfortably."
   },
   {
    "id": "n-1qvkzx06509",
@@ -6877,7 +6887,9 @@
     }
    ],
    "title_ja": "草原の上の午後",
-   "title_en": "afternoon on the grass"
+   "title_en": "afternoon on the grass",
+   "memo_ja": "女性の場合は服だけを交換してください。\nwhite dress shirt, white pants > white dress, white one piece",
+   "memo_en": "If it's a female character, just change the clothes.\nwhite dress shirt, white pants > white dress, white one piece"
   },
   {
    "id": "n-1sbjyn8b7bc",
@@ -6941,7 +6953,9 @@
    ],
    "from": "notion:01-50",
    "title_ja": "手首を持ってキス",
-   "title_en": "hold my wrist and kiss"
+   "title_en": "hold my wrist and kiss",
+   "memo_ja": "女キャ、ナムキャ可能です。目タグを外してくださったり、Bを先に書いてくれて見た目タグを入れてくださると目を閉じています。",
+   "memo_en": "Female and male are available. If you remove the eye tag or write B first and add the appearance tag, the eyes are closed."
   },
   {
    "id": "n-1x6suy72ea0",
@@ -7011,7 +7025,9 @@
    ],
    "from": "notion:01-50",
    "title_ja": "太ももにポポ",
-   "title_en": "kiss on thigh"
+   "title_en": "kiss on thigh",
+   "memo_ja": "boxer briefs をキャッチする panties, に変えて下さい",
+   "memo_en": "Please change boxer briefs to female panties."
   },
   {
    "id": "n-da75j3a0c3",
@@ -7232,7 +7248,9 @@
     }
    ],
    "title_ja": "お兄さん。私と結婚してください！",
-   "title_en": "Brother. Marry me!"
+   "title_en": "Brother. Marry me!",
+   "memo_ja": "フィックスはハングルが出てこなかったので「お兄さん。私と結婚して！」 in bold Korean Hangul.を > \"Please! Marry me!\" in bold english.に変更する必要があります。フィックスはA blackからコピーして書いてください。",
+   "memo_en": "Fix couldn't speak Korean, so he said, \"Hyung, marry me!\" in bold Korean Hangul. > \"Please! Marry me!\" in bold english. You must change it to . Please copy and write the fix starting from A black."
   },
   {
    "id": "n-ilp28z2996",
@@ -7564,7 +7582,9 @@
      "text": "upper body, straight-on, looking at viewer, solo, 2::walking toward the camera, an ornate silver double-barreled shotgun resting across the back of one shoulder, one hand gripping the stock, the barrels sticking out behind the head ::, a cigarette between the lips, the tiny ember glowing, smoke drifting sideways, a cold steady gaze, hair blowing, the shotgun covered in baroque engravings and curling floral reliefs, a black military uniform with a stand-up collar and silver buttons, a long black coat with silver trim and silver epaulettes hanging open, black gloves, a pitch dark gothic street behind, a few dying embers in the air, 2::very dark, low key lighting, deep black shadows covering most of the image ::, only the silver metal and the face catching a thin rim light, gothic dark fantasy, black, silver and dull ember red palette, clean lineart"
     }
    ],
-   "from": "notion:251-300"
+   "from": "notion:251-300",
+   "title_ja": "ダークファンタジーガン - 肩に散弾銃",
+   "title_en": "Dark fantasy gun - shoulder shotgun"
   },
   {
    "id": "n-mfhx037fad",
@@ -7591,7 +7611,9 @@
      "text": "gold, brass"
     }
    ],
-   "from": "notion:251-300"
+   "from": "notion:251-300",
+   "title_ja": "ダークファンタジーガン - ウンクリン狙撃",
+   "title_en": "Dark Fantasy Gun - Crouching Sniper"
   },
   {
    "id": "n-14y9dve819b",
@@ -7614,7 +7636,9 @@
      "text": "upper body, straight-on, looking at viewer, solo, 2::holding an oversized ornate silver pistol upright beside the face with one hand, the barrel pointing up, a single silver bullet held between the teeth, the other hand pushing a magazine into the grip ::, a playful dangerous grin, the pistol covered in baroque engravings and floral reliefs, a black military uniform with a stand-up collar and silver buttons, a long black coat with silver trim and silver epaulettes draped over the shoulders, black gloves, a black stone wall behind, one small candle far behind, 2::very dark, low key lighting, deep black shadows covering most of the image ::, only the silver metal and half of the face catching a thin rim light, gothic dark fantasy, black, silver and dim amber palette, clean lineart"
     }
    ],
-   "from": "notion:251-300"
+   "from": "notion:251-300",
+   "title_ja": "ダークファンタジーガン - 弾丸の魚の装填",
+   "title_en": "Dark fantasy gun - bite the bullet and reload"
   },
   {
    "id": "n-1ysgpgd8da9",
@@ -7636,7 +7660,9 @@
      "text": "cowboy shot, from side, solo, 2::kneeling on both knees on the wet ground, leaning the whole body forward against an enormous ornate silver greatsword planted upright in the ground, both arms wrapped loosely around the long hilt, the forehead resting against the crossguard, the weight resting on the sword ::, head bowed, eyes lowered to the ground, rain dripping from the chin, wet hair hanging over the face, the huge blade towering above the body, covered in baroque engravings, scrollwork and thorn vine reliefs, raindrops running down the metal, a black military uniform with a stand-up collar and silver buttons, a long black coat with silver trim and silver epaulettes, the soaked coat tails spread on the ground, black gloves, heavy rain falling in long streaks, puddles on black stone, a ruined gothic gate barely visible behind, 2::very dark, low key lighting, deep black shadows covering most of the image ::, only the edge of the blade and the profile catching a thin cold rim light, gothic dark fantasy, black, dull silver and dark navy palette, quiet, clean lineart"
     }
    ],
-   "from": "notion:251-300"
+   "from": "notion:251-300",
+   "title_en": "Dark Fantasy Greatsword",
+   "title_ja": "ダークファンタジー大剣"
   },
   {
    "id": "n-1pvoux1d725",
@@ -7658,7 +7684,9 @@
      "text": "upper body, from above, looking at viewer, foreshortening, solo, 2::lying on the back on a stone coffin lid, aiming an oversized ornate silver revolver up at the viewer with one outstretched arm, the arm foreshortened toward the camera, the muzzle facing the viewer in the center foreground, the other hand resting on the chest, both arms inside the frame ::, half-closed eyes, hair spread out, the revolver covered in baroque engravings and thorn vine reliefs, a black military uniform with a stand-up collar and silver buttons, a long black coat with silver trim and silver epaulettes spread open underneath, black gloves, red roses scattered around the body, burnt-out candles, 2::very dark, low key lighting, deep black shadows covering most of the image ::, only the silver metal, the face and the red roses catching a thin cold light from above, gothic dark fantasy, black, silver and deep red palette, quiet, clean lineart"
     }
    ],
-   "from": "notion:251-300"
+   "from": "notion:251-300",
+   "title_ja": "ダークファンタジーガン - 棺の上に横たわって狙う",
+   "title_en": "Dark fantasy gun - aim while lying on the coffin"
   },
   {
    "id": "n-nhqg698790",
@@ -7680,7 +7708,8 @@
      "text": "2::a single classic engraved postage stamp filling the image, a white border with perforated edges, an ornate oval frame in the center with laurel leaves and scrollwork ::, 2::inside the oval frame: a profile portrait, bust shot, from side, facing right, chin slightly raised, calm noble expression ::, a royal dress uniform with a high stand-up collar, fringed epaulettes, a sash across the chest, a row of medals, braided cords on the shoulder, a small crown, 2::monochrome print, everything drawn in a single deep blue ink on cream paper, fine cross-hatching and engraved lines ::, small star ornaments in the four corners, a ribbon banner under the oval, plain dark navy background behind the stamp, a soft shadow under the stamp, antique stamp design, clean lineart, text, english text, small neat capital letters on the ribbon banner and a number in the two lower corners, Text: [NAME]"
     }
    ],
-   "from": "notion:251-300"
+   "from": "notion:251-300",
+   "title_ja": "ロイヤルスタンプ - プリンス"
   },
   {
    "id": "n-h8eyis36da",
@@ -7702,7 +7731,8 @@
      "text": "2::a single classic engraved postage stamp filling the image, a white border with perforated edges, an ornate oval frame in the center with laurel leaves and scrollwork ::, 2::inside the oval frame: a profile portrait, bust shot, from side, facing left, chin slightly raised, calm noble expression ::, an off-shoulder ball gown with lace trim, bare shoulders, a pearl choker, a small tiara, 2::monochrome print, everything drawn in a single deep blue ink on cream paper, fine cross-hatching and engraved lines ::, small star ornaments in the four corners, a ribbon banner under the oval, plain dark navy background behind the stamp, a soft shadow under the stamp, antique stamp design, clean lineart, text, english text, small neat capital letters on the ribbon banner and a number in the two lower corners, Text: [NAME]"
     }
    ],
-   "from": "notion:251-300"
+   "from": "notion:251-300",
+   "title_ja": "ロイヤルスタンプ - プリンセス"
   },
   {
    "id": "n-g6fxeb8fba",
@@ -7724,7 +7754,8 @@
      "text": "cowboy shot, from side, wide shot, solo, 2::sitting on top of a washing machine in a late-night laundromat, one knee pulled up, heavy platform boots resting on the next machine, blowing a bubble of gum, headphones around the neck ::, a bored sideways glance at viewer, a ripped black band t-shirt, a studded leather jacket slipping off one shoulder, a short tartan skirt with chains, torn fishnet tights, a spiked choker, silver rings, black nail polish, a row of washing machines with round glass doors, black clothes spinning inside one of them, flickering fluorescent tube lights, a cracked checkered floor, stickers and graffiti tags on the machines, a red neon \"24H\" sign glowing in the window, rain on the glass, cold green-white light with red neon accents, black, deep red and pale green palette, moody, clean lineart"
     }
    ],
-   "from": "notion:201-250"
+   "from": "notion:201-250",
+   "title_ja": "ゴス様式の洗面所"
   }
  ]
 }
