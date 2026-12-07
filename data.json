@@ -7748,6 +7748,14 @@
     {
      "name": "베이스",
      "text": "cowboy shot, straight-on, plain light grey background, simple background, A stylish wedding themed couple illustration. 2::A sitting on the floor, B sitting sideways on A's lap, B's body turned to the side, leaning back against A's chest ::, B's legs bent to one side, knees together, A's arms loosely around B from behind, both of A's hands resting relaxed on B's knee, 2::A's both wrists cuffed together with silver handcuffs, a short silver chain between the wrists ::, B holding a small bouquet of white roses near the face, two large red teddy bears sitting on both sides behind them, a bunch of white and red heart-shaped balloons floating above the teddy bears, red, white, black and grey palette, clean lineart, stylish, flat colors"
+    },
+    {
+     "name": "A",
+     "text": "A, black wedding tuxedo, black tailcoat, white dress shirt, black bow tie, a white rose boutonniere, black dress trousers, handcuffs, cuffed wrists, bound wrists, sitting on floor, source#hug from behind, arms around another, hand on another's knee, relaxed, expressionless, looking at viewer"
+    },
+    {
+     "name": "B",
+     "text": "B, short white wedding dress, white mini dress with layered tulle skirt, a lace bodice, a short white bridal veil, white lace gloves, sitting on lap, sitting sideways, legs to the side, target#hug from behind, holding bouquet, head tilt, parted lips, looking at viewer"
     }
    ],
    "title_ja": "契約結婚",
