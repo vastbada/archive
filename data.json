@@ -41,6 +41,27 @@
  },
  "prompts": [
   {
+   "id": "p-mxdf086k",
+   "title": "아라비안 크리스마스 - 램프의 산타걸",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [
+    "images/p-mxdf086k-mxdf086l1.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "waist up, straight-on, looking at viewer, 1.5:::q, licking lips, a closed mouth smile, the tip of the tongue peeking out at one corner of the mouth::, 2::sitting on silk cushions, holding an ornate golden oil lamp in both hands, a soft plume of sparkling red and emerald smoke rising from the lamp's spout and drifting up beside the head::, tiny gift boxes, candy canes and gold stars floating in the smoke,\ncrimson red velvet bandeau top with white fur trim along the top and bottom edges, gold coin fringe, bare shoulders, bare midriff, 1.5::sheer crimson red silk shawl scattered with small embroidered gold stars, draped over both arms::, white fur cuffs on both wrists, a large red ribbon bow in the hair, delicate gold waist chain with a dangling emerald, stacked gold bangles,\n2::palace rooftop at night, crimson red curtains scattered with small embroidered gold stars, tied back with gold tassels on both sides of the frame, a huge crescent moon in a deep midnight-blue sky filled with stars, distant domes and minarets as dark silhouettes::, 1.5::small metallic gold star ornaments suspended on fine threads at varying heights along the top of the frame::, glowing brass star lanterns near the cushions, warm amber lantern light on the face and hands, cool blue moonlight outlining the hair and shoulders, a low table with dates, sweets and a silver teapot in the background, crimson, snow white, midnight blue and antique gold palette, Arabian Nights, Christmas, santa costume, whimsical, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxd7rezh",
    "title": "아라비안 크리스마스 - 야자수 트리 장식",
    "tags": [
