@@ -41,6 +41,44 @@
  },
  "prompts": [
   {
+   "id": "p-mxeo6wkr",
+   "title": "대해적 선장 - 달밤 선장실",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from side, solo, 2::leaning over a sea chart on a wooden table, one hand holding a brass compass over the map, the other hand propping up the chin, eyes lifting from the map to glance at the viewer ::, a calm unreadable half smile, no hat, a deep teal velvet frock coat with silver embroidery and silver buttons, a high white cravat with a pearl pin, a silver-trimmed vest, lace cuffs, black leather gloves with one glove taken off and lying on the map, a silver signet ring, a captain's cabin at night, tall stern windows showing a calm moonlit sea, a single candle in a brass holder, a globe, a spyglass, a parrot asleep on a perch, cold blue moonlight with a small warm candle glow on the face, deep teal, silver and midnight blue palette, quiet, elegant, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxeo6wkq",
+   "title": "대해적 선장 - 폭풍 속 옥좌",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from below, looking down at viewer, solo, 2::sitting sprawled on a throne-like captain's chair on the quarterdeck, one boot up on a treasure chest, one hand resting on the hilt of a cutlass planted point-down, the other hand raising a gold goblet ::, a wide fearless grin, a huge black tricorn hat with a long red feather and a gold skull emblem, a long black captain's coat with gold embroidery and heavy gold buttons draped over the shoulders like a cape, a white ruffled shirt open at the chest, a wide red sash, crossed leather belts with a flintlock pistol, gold rings on every finger, a black jolly roger flag snapping overhead, torn sails and rigging, storm clouds split by lightning, huge waves crashing over the rail, gold coins spilling from the chest, lantern light from below on the face, black, crimson and gold palette, dramatic, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxempipf",
    "title": "해군 - 신병 입대 첫날",
    "tags": [
