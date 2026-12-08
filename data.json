@@ -7072,29 +7072,6 @@
    "title_en": "Steampunk - Christmas toy store checkout counter"
   },
   {
-   "id": "n-v3ezvwd2fd",
-   "title": "총 - 검은 군복",
-   "tags": [
-    "1",
-    "v5",
-    "가로"
-   ],
-   "date": "2026-12-05",
-   "images": [
-    "images/n-v3ezvwd2fd-mxaiyaqm1.jpg"
-   ],
-   "memo": "",
-   "setting": "",
-   "sections": [
-    {
-     "name": "베이스",
-     "text": "upper body, from side, looking at viewer, foreshortening, extreme perspective, 2::standing on the left side of the image, one arm stretched toward the camera, aiming an oversized ornate silver handgun at the viewer, the huge muzzle filling the upper right foreground, much larger than the face ::, parted lips, a cold stare, the face visible behind the gun on the left, 2::the polished silver gun covered in baroque engravings, scrollwork and curling floral reliefs ::, a black military officer's uniform with a stand-up collar, silver epaulettes, silver buttons and a black leather cross strap, black leather gloves, harsh flash light, bright white reflections on the metal and leather, shadowy tall windows streaked with rain behind, dark interior, a faint blue glow, black, silver and cold blue palette, high contrast, dramatic, clean lineart"
-    }
-   ],
-   "title_ja": "銃 - 黒軍服",
-   "title_en": "gun - black military uniform"
-  },
-  {
    "id": "n-13n6z9lf576",
    "title": "웨딩촬영",
    "tags": [
@@ -8289,6 +8266,29 @@
    "from": "notion:251-300",
    "title_ja": "ダークファンタジーガン - 棺の上に横たわって狙う",
    "title_en": "Dark fantasy gun - aim while lying on the coffin"
+  },
+  {
+   "id": "n-v3ezvwd2fd",
+   "title": "다크판타지 총 - 검은 군복",
+   "tags": [
+    "1",
+    "v5",
+    "가로"
+   ],
+   "date": "2026-12-06",
+   "images": [
+    "images/n-v3ezvwd2fd-mxaiyaqm1.jpg"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from side, looking at viewer, foreshortening, extreme perspective, 2::standing on the left side of the image, one arm stretched toward the camera, aiming an oversized ornate silver handgun at the viewer, the huge muzzle filling the upper right foreground, much larger than the face ::, parted lips, a cold stare, the face visible behind the gun on the left, 2::the polished silver gun covered in baroque engravings, scrollwork and curling floral reliefs ::, a black military officer's uniform with a stand-up collar, silver epaulettes, silver buttons and a black leather cross strap, black leather gloves, harsh flash light, bright white reflections on the metal and leather, shadowy tall windows streaked with rain behind, dark interior, a faint blue glow, black, silver and cold blue palette, high contrast, dramatic, clean lineart"
+    }
+   ],
+   "title_ja": "銃 - 黒軍服",
+   "title_en": "gun - black military uniform"
   },
   {
    "id": "n-nhqg698790",
