@@ -41,6 +41,158 @@
  },
  "prompts": [
   {
+   "id": "p-mxempipm",
+   "title": "해군 - 제독 집무실",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from below, looking down at viewer, solo, 2::sitting behind a heavy wooden desk, fingers laced together in front of the mouth, elbows on the desk, a cold measuring gaze ::, a navy admiral's dress uniform, a dark navy double-breasted coat with gold buttons, wide gold braid stripes on the sleeves, gold epaulettes with stars, rows of medals and ribbons on the chest, a gold aiguillette, a white peaked cap with gold oak leaves on the visor resting on the desk, white gloves, a large sea chart with fleet markers on the wall behind, a ship model in a glass case, a national flag on a stand, a window showing warships in a harbor, cold daylight, navy blue, white and gold palette, commanding, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxempipl",
+   "title": "해군 - 함장 함교",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from side, solo, 2::standing on the bridge of a warship, one hand gripping the rail, the other hand raising binoculars to the eyes, the coat blowing in the sea wind ::, a firm calm expression, a navy captain's uniform, a dark navy coat with four gold sleeve stripes, a white shirt and black necktie, a white peaked cap with a gold emblem, a long black bridge coat draped over the shoulders, white gloves, bridge windows and navigation instruments behind, a radar screen glowing, grey waves and a stormy horizon, sea spray on the glass, navy blue, steel grey and gold palette, tense, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxempipk",
+   "title": "해군 - 부함장 작전실",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from above, solo, 2::leaning over a chart table with both hands planted on the map, looking up sharply at the viewer, a pencil between the fingers ::, narrowed eyes, a navy commander's uniform, a dark navy jacket with three gold sleeve stripes, the jacket unbuttoned, a white shirt with the sleeves rolled up, a loosened black necktie, a wristwatch, a headset around the neck, a dark operations room, glowing blue tactical screens, a sea chart with rulers and dividers, red and green indicator lights, coffee mugs, deep navy, cyan and red accent palette, focused, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxempipj",
+   "title": "해군 - 대위 갑판 위 예식",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, straight-on, looking at viewer, solo, 2::standing at attention on the deck, saluting sharply with one white-gloved hand at the visor of the cap ::, a confident proud smile, a navy lieutenant's white dress uniform, a white high-collared jacket with gold buttons, black shoulder boards with two gold stripes, a ceremonial sword at the hip with a gold knot, a white peaked cap with a gold emblem, medals on the chest, a row of sailors in white as blurred silhouettes behind, signal flags strung across the sky, a bright blue sky, seagulls, sunlight, white, navy blue and gold palette, crisp, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxempipi",
+   "title": "해군 - 소위 첫 당직",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from side, looking at viewer, solo, 2::standing at the helm console at night, both hands gripping a clipboard to the chest, glancing sideways at the viewer with a nervous stiff smile, a drop of sweat on the cheek ::, a navy ensign's uniform, a dark navy jacket with a single thin gold sleeve stripe, a white shirt and black necktie, a peaked cap slightly too big, a flashlight clipped to the belt, a dim bridge lit by red night lights and green instrument glow, a compass and a ship's wheel, a dark sea and a few stars through the window, deep navy, red and green glow palette, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxempiph",
+   "title": "해군 - 갑판장 호루라기",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from below, solo, 2::standing with one boot on a mooring bollard, one hand on the hip, the other hand raising a silver bosun's whistle to the lips, shouting orders with the chin raised ::, a fierce grin, a navy chief petty officer's working uniform, a dark navy work jacket with rank chevrons on the sleeve, sleeves rolled up over tattooed forearms, a white undershirt, a garrison cap, a coil of rope over one shoulder, work gloves tucked in the belt, a busy warship deck, thick mooring ropes, an anchor chain, deck cranes, sailors hauling lines as blurred figures behind, harsh sunlight and sea spray, navy blue, white and rust orange palette, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxempipg",
+   "title": "해군 - 수병 갑판 청소",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from above, looking up at viewer, solo, 2::kneeling on the wet deck, leaning on the handle of a deck brush with both hands, wiping the forehead with the back of a wrist, looking up with a tired grin ::, soap suds on the cheek, a navy sailor's uniform, a white sailor shirt with a wide navy blue collar with white stripes, a black neckerchief, a white round sailor cap pushed back on the head, sleeves rolled up, a bucket of soapy water, a wet wooden deck reflecting the sky, a coiled hose, the grey side of a gun turret behind, bright midday sun, a seagull on the railing, white, navy blue and sky blue palette, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxempipf",
+   "title": "해군 - 신병 입대 첫날",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-08",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, straight-on, looking at viewer, solo, 2::standing stiffly on the pier, hugging a huge canvas duffel bag with both arms, the sailor cap slipping down over one eye, staring up wide-eyed with the mouth slightly open ::, a nervous overwhelmed expression, a brand new navy sailor's uniform slightly too large, a white sailor shirt with a wide navy blue collar, a black neckerchief tied crooked, a paper name tag pinned to the chest, the enormous grey hull of a warship towering behind and filling the background, a gangway, thick mooring ropes, other recruits as blurred silhouettes, morning fog over the harbor, white, navy blue and pale grey palette, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxdf086k",
    "title": "아라비안 크리스마스 - 램프",
    "tags": [
