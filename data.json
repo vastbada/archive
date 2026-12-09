@@ -41,6 +41,111 @@
  },
  "prompts": [
   {
+   "id": "p-mxg4asrh",
+   "title": "CD 커버 - CHECK IN",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-09",
+   "images": [
+    "images/p-mxg4asrh-mxg4asu90.webp"
+   ],
+   "memo": "",
+   "setting": "1024x1024",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a square CD jewel case design filling the image, only one large compact disc in the center ::, 1.2::thin white technical line art of the case frame, screws and circles around the disc ::, 1.4::inside the disc: a profile portrait, from side, facing left, a calm bored expression ::, 1.8::a wired earpiece in the ear, the center hole of the disc placed over the ear with concentric rings around it ::, 1.2::wearing a hotel bellhop cap with a gold band, a bellhop jacket collar with gold buttons ::, 1.3::an old gold hotel room key with a plain blank tag lying on top of the disc at the lower right, the key casting a small shadow on the disc ::, 1.5::a small rectangular cream paper label stuck on the upper right corner of the case like a sticker, slightly tilted, with a thin dark border ::, 1.1::a grid pattern and a star on the label ::, small lines of tiny white data text scattered around the frame, a barcode strip, flat colors, limited palette, 1.6::everything in deep red and cream with gold accents ::, retro futuristic CD cover design, clean lineart, text, english text, 1.5::bold dark red capital letters printed on the cream paper label in the upper right ::, Text: CHECK IN"
+    }
+   ]
+  },
+  {
+   "id": "p-mxg4asri",
+   "title": "CD 커버 - HALO",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-09",
+   "images": [
+    "images/p-mxg4asri-mxg4asua0.webp"
+   ],
+   "memo": "",
+   "setting": "1024x1024",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a square CD jewel case design filling the image, only one large compact disc in the center ::, 1.2::thin white technical line art of the case frame, screws and circles around the disc ::, 1.4::inside the disc: a profile portrait, from side, facing left, slightly parted lips, a calm expression ::, 1.7::large soft white feathers covering the eyes like a blindfold, the eyes completely hidden behind the feathers ::, 1.8::the center hole of the disc placed over the ear with concentric rings around it ::, 1.2::a headpiece of layered white feather wings on the side of the head, a thin white strap on a bare shoulder ::, 1.3::a few large soft white feathers lying on top of the disc at the lower right, the feathers casting small shadows on the disc ::, 1.5::a small oval white paper label with a scalloped edge stuck on the upper right corner of the case like a sticker, slightly tilted, with a thin silver border ::, 1.1::a tiny pair of wings drawn under the letters ::, small lines of tiny data text scattered around the frame, a barcode strip, flat colors, limited palette, 1.6::everything in white, pale cream and soft grey with silver accents ::, retro futuristic CD cover design, clean lineart, text, english text, 1.5::bold grey capital letters printed on the white oval paper label in the upper right ::, Text: HALO"
+    }
+   ]
+  },
+  {
+   "id": "p-mxg4asrj",
+   "title": "CD 커버 - BAD LUCK",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-09",
+   "images": [
+    "images/p-mxg4asrj-mxg4asub0.webp"
+   ],
+   "memo": "",
+   "setting": "1024x1024",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a square CD jewel case design filling the image, only one large compact disc in the center ::, 1.2::thin white technical line art of the case frame, screws and circles around the disc ::, 1.4::inside the disc: a profile portrait, from side, facing left, a tired blank expression ::, 1.8::a wired earphone in the ear with the black cord hanging down, the center hole of the disc placed over the earphone with concentric rings around it ::, 1.2::small demon horns, a few hair clips, a bandage on the cheek, a spiked choker, layered chain necklaces ::, a black band t-shirt collar, small bat wings behind the shoulders, 1.3::several silver safety pins and a cross hair clip lying on top of the disc at the lower right, casting small shadows on the disc ::, 1.5::a small torn scrap of white paper stuck on the upper right corner of the case with strips of black tape, crooked, with ragged edges ::, 1.1::a safety pin through one corner of the paper and a small skull doodle ::, small lines of tiny white data text scattered around the frame, a barcode strip, flat colors, limited palette, 1.6::everything in black and dark grey with electric blue and purple accents ::, retro futuristic CD cover design, clean lineart, text, english text, 1.5::rough hand-stamped black capital letters printed on the torn white paper in the upper right ::, Text: BAD LUCK"
+    }
+   ]
+  },
+  {
+   "id": "p-mxg4asrk",
+   "title": "CD 커버 - IN BLOOM",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-09",
+   "images": [
+    "images/p-mxg4asrk-mxg4asuc0.webp"
+   ],
+   "memo": "",
+   "setting": "1024x1024",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a square CD jewel case design filling the image, only one large compact disc in the center ::, 1.2::thin white technical line art of the case frame, screws and circles around the disc ::, 1.4::inside the disc: a profile portrait, from side, facing left, closed eyes, a quiet expression ::, 1.8::the center hole of the disc placed over the ear with concentric rings around it ::, 1.4::a crown of large black butterflies on top of the head ::, 1.2::small pressed flowers stuck on the cheek and forehead, a black strap top on bare shoulders ::, 1.3::two black butterflies resting on top of the disc at the lower right with a few small pressed daisies beside them, casting small shadows on the disc ::, 1.5::a small cream paper specimen tag with a punched hole and a thin string stuck on the upper right corner of the case, slightly tilted ::, 1.1::fine ruled lines on the tag and one tiny pressed flower taped beside the letters ::, small lines of tiny white data text scattered around the frame, a barcode strip, flat colors, limited palette, 1.6::everything in black and pale blue grey, only the small flowers in orange, blue and yellow ::, retro futuristic CD cover design, clean lineart, text, english text, 1.5::thin black serif capital letters printed on the cream paper tag in the upper right ::, Text: IN BLOOM"
+    }
+   ]
+  },
+  {
+   "id": "p-mxg4asrl",
+   "title": "CD 커버 - SALUTE",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-09",
+   "images": [
+    "images/p-mxg4asrl-mxg4asud0.webp"
+   ],
+   "memo": "",
+   "setting": "1024x1024",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a square CD jewel case design filling the image, only one large compact disc in the center ::, 1.2::thin white technical line art of the case frame, screws and circles around the disc ::, 1.4::inside the disc: a profile portrait, from side, facing left, a cold sideways glance ::, 1.8::the center hole of the disc placed over the ear with concentric rings around it ::, 1.4::wearing a peaked military cap with a gold emblem pulled low over the eyes, a white gloved hand holding the brim of the cap ::, 1.2::a dark high-collar uniform jacket with a braided cord on the shoulder ::, 1.3::a single white glove and a gold cap badge lying on top of the disc at the lower right, casting small shadows on the disc ::, 1.5::a small cream paper label shaped like a postage stamp with perforated edges stuck on the upper right corner of the case, slightly tilted ::, 1.1::a red stripe band across the top of the label and a round ink postmark overlapping one corner ::, small lines of tiny white data text scattered around the frame, a barcode strip, flat colors, limited palette, 1.6::everything in deep navy and black with cream, red accents and gold details ::, retro futuristic CD cover design, clean lineart, text, english text, 1.5::bold dark red stencil capital letters printed on the cream stamp label in the upper right ::, Text: SALUTE"
+    }
+   ]
+  },
+  {
    "id": "p-mxg22jid",
    "title": "호텔 - 빨간 리본 러기지 카트",
    "tags": [
