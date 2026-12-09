@@ -41,6 +41,69 @@
  },
  "prompts": [
   {
+   "id": "p-mxg22jid",
+   "title": "호텔 - 빨간 리본 러기지 카트",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-09",
+   "images": [
+    "images/p-mxg22jid-mxg22jl50.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "cowboy shot, from side, looking at viewer, solo, 2::sitting inside a tall brass hotel luggage cart, back against one of the poles, both legs visible, one leg stretched up with the foot resting on the opposite pole, the other leg bent with the knee up and the foot flat on the cart floor, one hand holding an old room key by its tassel ::, a cool bored gaze, a black tailored blazer over a deep red silk slip dress, sheer black tights, black high heels, black gloves, a huge dark red satin bow tied to the top bar of the cart with long ribbons hanging down, black leather suitcases with red straps stacked on the cart floor, a single red rose lying on the red carpet of the cart, a plain black wall behind, a hard spotlight from the side, brass gleaming in the dark, black, deep red and brass gold palette, dark, stylish, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxg22jie",
+   "title": "호텔 - 파스텔 수하물 보관소",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-09",
+   "images": [
+    "images/p-mxg22jie-mxg22jl60.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, straight-on, symmetrical composition, looking at viewer, solo, 2::leaning out of an arched service window, both arms resting on the marble ledge, holding up a round luggage claim tag between two fingers, head tilted ::, a friendly teasing smile, a pastel lilac double-breasted porter jacket with gold buttons, a small round cap, a name badge, a pale yellow velvet curtain behind inside the window, a curved wooden arch frame painted soft pink, a row of colorful luggage tags and a rubber stamp on the ledge, a small cart with pastel suitcases visible behind the curtain, flat colors, lilac, soft pink and pale yellow palette, retro hotel, playful, clean lineart, text, english text, a row of elegant cream serif capital letters curved above the arch, Text: LUGGAGE"
+    }
+   ]
+  },
+  {
+   "id": "p-mxg22jif",
+   "title": "호텔 - 끝없는 복도의 벨보이",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-09",
+   "images": [
+    "images/p-mxg22jif-mxg22jl70.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "cowboy shot, from behind, looking back at viewer, solo, 2::walking down a long hotel corridor carrying a small oil lantern, turning the head back over the shoulder, one finger raised to the lips ::, a faint knowing smile, the lantern lighting half of the face, a black bellhop uniform with red piping and gold buttons, a round cap, a ring of many keys hanging from the belt, an endless corridor with identical dark doors and brass numbers, a deep red carpet with a repeating pattern, dim wall sconces fading into darkness, one door slightly open with red light leaking out, long shadows, very dark, low key lighting, black, deep red and amber palette, eerie, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxeo6wkr",
    "title": "해적 - 달밤 선장실",
    "tags": [
