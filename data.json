@@ -41,6 +41,33 @@
  },
  "prompts": [
   {
+   "id": "p-mxhhlu1r",
+   "title": "홍콩 2인 크리스마스",
+   "tags": [
+    "세로",
+    "2",
+    "v5"
+   ],
+   "date": "2026-12-10",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "two people, lap pillow, cowboy shot, from side, inside an old Hong Kong apartment on Christmas night, a carved wooden daybed with silk cushions, a Christmas tree with warm lights and tinsel behind, red paper lanterns, a carved wooden window with neon signs glowing red and green outside, soft warm lamp light, 1960s old Hong Kong film mood, film grain, deep red, jade green and gold palette, clean lineart"
+    },
+    {
+     "name": "A",
+     "text": "sitting on the daybed, B's head resting on the lap, 2::looking down at B::, head rest, chin resting on one hand, the elbow propped on the armrest, a soft amused smile, a black three-piece suit, a white dress shirt, a black necktie loosened, target#lap pillow"
+    },
+    {
+     "name": "B",
+     "text": "lying on the back with the head on A's lap, 2::looking up at A with wide eyes::, a small smile, holding a small reindeer plush toy on the chest with both hands, knees bent, a red and white fur-trimmed hooded cape over a white high-collar silk outfit with knot buttons, the hood up, source#lap pillow"
+    }
+   ]
+  },
+  {
    "id": "p-mxhghdch",
    "title": "크리스마스 케익",
    "tags": [
