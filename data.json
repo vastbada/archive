@@ -41,6 +41,29 @@
  },
  "prompts": [
   {
+   "id": "p-mxhvsnqm",
+   "title": "고양이랑 노는 날",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-11",
+   "images": [
+    "images/p-mxhvsnqm-mxhvsnte0.webp",
+    "images/p-mxhvsnqm-mxhvsnte1.webp",
+    "images/p-mxhvsnqm-mxhvsnte2.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a manga style poster page with one continuous pale blue background across the whole page, a faint grid pattern, halftone dots and scattered white stars ::, small cat paw prints trailing across the background, 1.6::a large squatting figure on the left overlapping the edges of exactly three stacked comic panels on the right, the panels floating on the same background, thin black panel borders ::, sketchy manga lineart with soft muted colors, blue and cream tones with small red accents, solo, 1.5::left: full body, squatting low, hugging a fluffy black cat to the chest with both arms, cheek pressed against the cat's head, eyes closed with a soft happy smile, light blush, the face large and clearly visible, the cat looking at viewer with a smug face ::, an oversized blue and white pinstriped button-up shirt with rolled sleeves, the top two buttons undone, a loose red and white striped necktie, loose wide black trousers with the hems resting on the shoes, black canvas high-top sneakers with white soles and white laces, top panel: dangling a feather cat toy, a black cat leaping at it, middle panel: lying on the floor, a cat sitting on the face, a muffled annoyed look, bottom panel: the cat batting at the loose necktie with a paw, a surprised face, small motion lines, sweat drops, sparkle marks and small hearts, red only on the necktie, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxhhlu1r",
    "title": "홍콩 2인 크리스마스",
    "tags": [
