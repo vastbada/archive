@@ -41,6 +41,27 @@
  },
  "prompts": [
   {
+   "id": "p-mxhghdch",
+   "title": "크리스마스 케익",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-10",
+   "images": [
+    "images/p-mxhghdch-mxhghdf90.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "from above, full body, looking at viewer, solo, 2::lying on the back on a large ornate porcelain plate placed on a table, hugging a small christmas tree in a burlap pot to the chest ::, a teasing smile, :q, 2::a short red velvet santa dress with white fur trim, a white fur capelet tied with a red ribbon, white fur cuffs ::, red mary jane shoes, white knee socks, 2::a small white flocked christmas tree decorated with tiny red and pale blue baubles and a gold star on top ::, 2::a flat lay on a tablecloth of wide horizontal stripes in deep red and cream, an ornate antique gold frame around the edges of the image ::, a plate with a slice of strawberry cake with blueberries and berry sauce beside the character, a small wrapped gift box with a red ribbon, a silver fork and knife, a long blue satin ribbon with tiny gold stars winding across the table, 2::christmas ornaments scattered on the table: red and gold glass baubles, small gold bells, red and white candy canes, gingerbread cookies, white snowflake ornaments and gold stars ::, flat colors, deep red, cream, white and blue palette, festive, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxg4asrh",
    "title": "CD 커버 - CHECK IN",
    "tags": [
