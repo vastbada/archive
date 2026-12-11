@@ -41,6 +41,64 @@
  },
  "prompts": [
   {
+   "id": "p-mxiy4okw",
+   "title": "크리스마스 리본 - 셔츠",
+   "tags": [
+    "세로",
+    "2",
+    "v5"
+   ],
+   "date": "2026-12-11",
+   "images": [
+    "images/p-mxiy4okw-mxiy4ono0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "two people, upper body, from side, back to back, 2::two people standing back to back, tied together around the waists like a christmas present with a wide glossy red satin ribbon wrapped many times and finished with a huge bow at the side, a small gift tag hanging from the bow ::, simple white background, flat colors, red, white and black palette, cute, comedic, festive, clean lineart"
+    },
+    {
+     "name": "A",
+     "text": "standing back to back with B, the body turned to the side, 2::covering the face with both hands out of happiness, peeking through the fingers, a wide happy smile visible under the hands, heavy blush, little sparkles around the head ::, 1.5::a white dress shirt with rolled sleeves, a brown reindeer antler headband ::, a small heart speech bubble beside the head"
+    },
+    {
+     "name": "B",
+     "text": "standing back to back with A, looking back over the shoulder at A, 2::flustered, blush stickers, diagonal blush lines on the cheeks, wide eyes, a wobbly open mouth, sweat drops ::, one hand frozen in the air, 1.5::a black dress shirt with the top buttons undone, a santa hat with a white pom-pom slightly tilted ::, a scribbled spiral speech bubble beside the head"
+    }
+   ]
+  },
+  {
+   "id": "p-mxiy4okx",
+   "title": "크리스마스 리본 - 루돌프와 산타",
+   "tags": [
+    "세로",
+    "2",
+    "v5"
+   ],
+   "date": "2026-12-11",
+   "images": [
+    "images/p-mxiy4okx-mxiy4onp0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "two people, upper body, from side, back to back, 2::two people standing back to back, tied together around the waists like a christmas present with a wide glossy red satin ribbon wrapped many times and finished with a huge bow at the side, a small gift tag hanging from the bow ::, simple white background, flat colors, red, white and brown palette, cute, comedic, festive, clean lineart"
+    },
+    {
+     "name": "A",
+     "text": "standing back to back with B, the body turned to the side, glancing back over the shoulder at B, 2::flustered, heavy blush, sweat drops, an awkward open-mouthed grimace ::, one hand tugging at the red ribbon around the waist, 1.5::a reindeer costume, a brown fluffy hooded onesie with small antlers on the hood, a round red nose, a small gold bell on the collar ::, a scribbled spiral speech bubble beside the head"
+    },
+    {
+     "name": "B",
+     "text": "standing back to back with A, looking back over the shoulder at A, 2::a teasing smile with the tongue slightly out, light blush, one finger pressed to the cheek ::, 1.5::a santa costume, a short red velvet dress with white fur trim, a white fur capelet, white fur cuffs, a santa hat with a white pom-pom ::, a small heart speech bubble beside the head"
+    }
+   ]
+  },
+  {
    "id": "p-mxhvsnqm",
    "title": "고양이랑 노는 날",
    "tags": [
