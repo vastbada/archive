@@ -41,6 +41,69 @@
  },
  "prompts": [
   {
+   "id": "p-mxkojn6d",
+   "title": "요괴의 겨울 - 눈 속의 노천온천",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-13",
+   "images": [
+    "images/p-mxkojn6d-mxkojn950.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from side, looking at viewer, solo, 2::sitting in a steaming outdoor hot spring surrounded by snow-covered rocks, a small wooden tray floating on the water with a sake bottle and cup, a snow monkey yokai with a towel on its head soaking beside ::, a lazy contented smile, cheeks flushed from the heat, wet hair stuck to the neck, a white towel folded on the head, 2::thick steam rising and mixing with falling snow, snow piled on a stone lantern, a red wooden railing half buried in snow ::, soft lantern light glowing through the steam at dusk, warm orange and cold blue palette, cozy, relaxed, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxkojn6e",
+   "title": "요괴의 겨울 - 지붕 위의 까마귀 텐구",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-13",
+   "images": [
+    "images/p-mxkojn6e-mxkojn960.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "cowboy shot, from below, looking down at viewer, solo, 2::crouching on the snow-covered edge of a temple roof, only the snowy roof edge visible at the bottom of the image, large black crow wings spread wide and dusted with snow, black feathers drifting down ::, 2::one forearm resting loosely on the knee, a red tengu mask with a long nose dangling from the fingers by its cord ::, a sharp amused grin, the face clearly visible, a black and white mountain monk outfit, pom-pom tassels on the chest, a short black cape, tall wooden geta with one tooth, a pale grey winter sky with snow blowing sideways, strong silhouette against the sky, black, white and red palette, dramatic, wild, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxkojn6f",
+   "title": "요괴의 겨울 - 얼어붙은 강의 요괴 장터",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-13",
+   "images": [
+    "images/p-mxkojn6f-mxkojn970.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "cowboy shot, from side, looking at viewer, solo, 2::browsing a strange night market held on a frozen river, stalls made of paper lanterns and wooden crates, holding up a glowing glass jar with a tiny snow spirit trapped inside to look at it closely ::, a curious excited smile, 2::a quilted white haori over an navy kimono, a fluffy white scarf, a small paper charm stuck to the sleeve ::, a one-eyed shopkeeper yokai behind the stall, masks and charms hanging on strings, lantern light reflecting on the ice, snow falling, warm orange lanterns against blue night, indigo, red and orange palette, lively, mysterious, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxkgnmv9",
    "title": "요괴 크리스마스 - 우산 요괴와 선물 배달",
    "tags": [
