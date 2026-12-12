@@ -41,6 +41,27 @@
  },
  "prompts": [
   {
+   "id": "p-mxkptcyi",
+   "title": "요괴의 겨울 - 설녀",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-13",
+   "images": [
+    "images/p-mxkptcyi-mxkptd1a0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, three-quarter view, looking at viewer, half-closed eyes, mysterious smile, 1.7::holding one hand near lips, gently blowing sparkling frost from the palm, delicate ice crystals forming into white camellias::, 1.5::pure white furisode kimono with pale blue snowflake embroidery, translucent long flowing sleeves, silver obi, delicate crystal hair ornaments::, hair flowing in the cold wind, visible breath, snow-covered bamboo forest at midnight, heavy snowfall, pale blue moonlight, frozen branches, ethereal atmosphere, icy blue and white color palette, soft bloom, japanese folklore, yokai"
+    }
+   ]
+  },
+  {
    "id": "p-mxkprjdn",
    "title": "요괴의 겨울 - 노천온천 오니",
    "tags": [
