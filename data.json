@@ -41,6 +41,27 @@
  },
  "prompts": [
   {
+   "id": "p-mxkpxck2",
+   "title": "요괴의 겨울 - 달밤의 텐구",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-13",
+   "images": [
+    "images/p-mxkpxck2-mxkpxcmu0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "full body, dynamic angle, from below, 1.7::sitting on the edge of a snow-covered japanese shrine roof, one knee raised, the other leg dangling freely, elbow resting on raised knee, chin resting on hand::, looking down at viewer, arrogant smirk, 1.8::a pair of enormous black crow wings partially spread behind the body::, black yamabushi robes, loose hakama, red pompom cords, small black tokin hat, wooden geta, black feather fan in one hand, scattered black feathers, enormous full moon behind the wings, snowy mountain peaks, winter night, dark blue sky, dramatic backlighting, japanese folklore"
+    }
+   ]
+  },
+  {
    "id": "p-mxkptcyi",
    "title": "요괴의 겨울 - 설녀",
    "tags": [
