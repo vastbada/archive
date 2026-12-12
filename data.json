@@ -268,7 +268,15 @@
    "sections": [
     {
      "name": "베이스",
-     "text": "1.7::a large figure at the bottom center of the image, upper body cropped at the chest, two tiny chibi versions of the same character floating above on the left and right ::, 1.6::one arm crossed under the chest supporting the other elbow, hand on own chin, thinking, deeply furrowed brows, eyes looking up to the side, a troubled frown, sweat drops on the forehead, agonizing over a decision ::, 1.3::a white dress shirt, a necktie ::, 1.5::the left chibi as a tiny angel with small white feathered wings, a golden halo, a white frilly dress, holding a heart-tipped wand, whispering toward the big figure ::, 1.5::the right chibi as a tiny devil with small black bat wings, little horns and a pointed tail, a black outfit, holding a small pitchfork, grinning and whispering toward the big figure ::, 1.2::thin white outlines around the two chibis like stickers ::, a pastel background with polka dots, small hearts and scalloped checkered shapes, flat colors, pastel pink, sky blue and cream palette, cute, comedic, clean lineart"
+     "text": "two people, 1.7::A large at the bottom center of the image, upper body cropped at the chest, the whole face and the arm raised to the chin visible, two tiny chibi versions of B floating above on the left and right ::, 1.2::thin white outlines around the two chibis like stickers ::, a pastel background with polka dots, small hearts and scalloped checkered shapes, flat colors, pastel pink, sky blue and cream palette, cute, comedic, clean lineart"
+    },
+    {
+     "name": "A",
+     "text": "1.6::upper body, one arm crossed under the chest supporting the other elbow, hand on own chin, thinking, deeply furrowed brows, eyes looking up to the side, a troubled frown, sweat drops on the forehead, agonizing over a decision ::, 1.3::a white dress shirt, a necktie ::"
+    },
+    {
+     "name": "B",
+     "text": "chibi, 1.5::a tiny chibi angel on the left with small white feathered wings, a golden halo, a white frilly dress, holding a heart-tipped wand, whispering toward A ::, 1.5::the same chibi as a tiny devil on the right with small black bat wings, little horns and a pointed tail, a black outfit, holding a small pitchfork, grinning and whispering toward A ::"
     }
    ]
   },
