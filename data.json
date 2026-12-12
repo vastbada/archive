@@ -41,6 +41,48 @@
  },
  "prompts": [
   {
+   "id": "p-mxkprjdn",
+   "title": "요괴의 겨울 - 노천온천 오니",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-13",
+   "images": [
+    "images/p-mxkprjdn-mxkprjgf0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, eye level, looking at viewer, half-lidded eyes, sharp fangs, confident teasing smirk, 1.6::two long crimson oni horns adorned with golden rings and sacred red cords::, 1.8::soaking in an outdoor japanese hot spring, body submerged in milky white hot spring water up to the upper chest, bare shoulders, exposed collarbones, leaning back against a large natural rock::, 1.6::wet hair, damp messy bangs sticking to the forehead, wet strands of hair clinging to the cheeks and neck, glistening wet skin, water droplets on shoulders and collarbones, flushed cheeks from the heat::, 1.5::holding a shallow red lacquer sake cup near the lips, the other arm resting lazily on the edge of the hot spring::, floating wooden tray with a white ceramic sake bottle, gentle water ripples, thick white steam drifting across the water, snow-covered rocks, snow-covered pine trees, glowing red paper lanterns, heavy snowfall at night, warm lantern light reflecting on wet skin, cold blue moonlight, atmospheric lighting, japanese folklore, yokai, luxurious and mysterious atmosphere"
+    }
+   ]
+  },
+  {
+   "id": "p-mxkprjdo",
+   "title": "요괴의 겨울 - 네코마타",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-13",
+   "images": [
+    "images/p-mxkprjdo-mxkprjgg0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "medium shot, slightly from above, looking at viewer, sleepy eyes, playful smile, cat ears, 1.6::two long fluffy forked cat tails curling upward behind the body::, 1.7::sitting under a thick kotatsu blanket, peeling a small mandarin orange with both hands, a tiny piece of orange peel resting on top of the head::, oversized navy kimono with white plum blossom patterns, loose sleeves, red bell choker, traditional japanese tatami room, basket of mandarins, steaming green tea, open shoji doors revealing a snow-covered japanese garden, warm golden indoor lighting, cold blue outdoor lighting, cozy winter atmosphere, japanese yokai"
+    }
+   ]
+  },
+  {
    "id": "p-mxkojn6d",
    "title": "요괴의 겨울 - 눈 속의 노천온천",
    "tags": [
