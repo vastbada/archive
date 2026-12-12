@@ -41,6 +41,70 @@
  },
  "prompts": [
   {
+   "id": "p-mxkgnmv9",
+   "title": "요괴 크리스마스 - 우산 요괴와 선물 배달",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-12",
+   "images": [
+    "images/p-mxkgnmv9-mxkgnmy10.webp",
+    "images/p-mxkgnmv9-mxkgnmy11.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "full body, from side, looking at viewer, solo, 2::walking down a snowy old japanese street at night, holding a red paper umbrella overhead, a one-eyed umbrella yokai with a long tongue hopping alongside on its single leg, carrying a stack of gift boxes tied with red ribbons ::, a cheerful grin, a dark indigo haori over a striped kimono, a red knit scarf, white socks and wooden sandals, old wooden houses with snow on the roofs, paper lanterns glowing along the street, footprints in the snow, snow falling, warm lantern light and cold blue night shadows, indigo, red and warm orange palette, playful, festive, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxkgnmva",
+   "title": "요괴 크리스마스 - 코타츠 연회",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-12",
+   "images": [
+    "images/p-mxkgnmva-mxkgnmy20.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "upper body, from above, looking at viewer, solo, 2::sitting at a kotatsu table in a traditional japanese room on christmas night, pouring warm sake from a small ceramic bottle into a tiny cup, a small strawberry christmas cake on the table, little round yokai peeking out from under the kotatsu blanket ::, a relaxed tipsy smile, light blush, a loose red yukata with a black haori draped over the shoulders, an umbrella yokai wearing a tiny santa hat sitting in the corner, paper lanterns, a bowl of tangerines, snow falling outside the open paper sliding doors, warm lamp light, red, black and warm amber palette, cozy, comedic, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxkgnmvb",
+   "title": "요괴 크리스마스 - 붉은 도리이와 오니 산타",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-12",
+   "images": [
+    "images/p-mxkgnmvb-mxkgnmy30.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "cowboy shot, from below, looking at viewer, solo, 2::standing under a long row of red torii gates in the snow at night, a large white gift sack slung over one shoulder, the other hand holding a red oni mask with horns at the side ::, a wide toothy grin, 2::a red haori with white fur trim like a santa coat, a black kimono underneath, a gold rope belt, small bells on the sleeves ::, wooden sandals, paper lanterns glowing along the gates, red spider lily petals on the snow, floating blue spirit flames, snow falling, strong red and black contrast, warm lantern light, red, black, white and gold palette, eerie, festive, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxkg93fb",
    "title": "천사와 악마 사이",
    "tags": [
