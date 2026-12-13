@@ -41,6 +41,27 @@
  },
  "prompts": [
   {
+   "id": "p-mxlry3nd",
+   "title": "크리스마스 다이어리",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-13",
+   "images": [
+    "images/p-mxlry3nd-mxlry3q50.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.7::a close-up of an open six-ring binder diary seen from above at a slight tilt, filling the image, two pages joined by silver metal rings in the center, the pages packed with layered christmas scrapbook decorations ::, solo, 1.5::printed photos of the same character taped on the pages, one large photo on the left page smiling and holding a fork with a slice of strawberry christmas cake, two smaller photos on the right page, one sleeping face down on folded arms in a santa hat, one hugging a reindeer plush with eyes closed ::, 1.4::an acrylic strawberry keychain charm with a heart bead hanging from one of the rings, a paper clip on the top edge, a red and white striped ribbon bow across the lower left corner, a pale blue polka dot ribbon bow in the upper right ::, 1.3::lots of small stickers overlapping the photos, snowflakes, gold bells, candy canes, gingerbread cookies, a tiny chibi of the same character in reindeer antlers, speech bubble stickers with hearts, little envelopes, stars ::, lace trimmed paper edges, polka dot and grid patterned pages, tiny doodles of sparkles and squiggles drawn in pen, colored index tabs sticking out, a dark binder cover behind, soft pastel shading, thick white sticker outlines, flat colors, red, white, soft pink and sky blue palette, cute, festive, cluttered, clean lineart, text, english text, 1.5::large rounded pink letters across the top of the left page ::, Text: December"
+    }
+   ]
+  },
+  {
    "id": "p-mxkpxck2",
    "title": "요괴의 겨울 - 달밤의 텐구",
    "tags": [
