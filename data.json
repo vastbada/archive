@@ -41,6 +41,27 @@
  },
  "prompts": [
   {
+   "id": "p-mxnclqnv",
+   "title": "산타의 사과 기자회견 (2컷 만화)",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-14",
+   "images": [
+    "images/p-mxnclqnv-mxnclqqn0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.8::a two panel manga page, two wide horizontal panels stacked vertically, each panel with a thick black border, a white gutter between them, the same character in both panels ::, 1.6::monochrome, greyscale, spot color, only the red of the santa suit and hat in color, everything else in black, white and grey, rough inked manga lineart, screentone shading, the background and crowd drawn in pale thin lines ::, solo, 1.3::a red santa suit with white fur trim worn like a formal suit, a santa hat, a black necktie ::, 1.6::top panel: standing at a press conference table behind a cluster of microphones, bowing deeply at ninety degrees with the head down, eyes shut tight, sweat drops, the santa hat slipping off, an empty gift sack on the table, a reindeer plush on the next chair ::, 1.6::bottom panel: running away toward the exit with the reindeer plush under one arm, looking back over the shoulder in panic, the santa hat flying off, reporters' hands and microphones reaching after from the edge of the panel ::, 1.2::a press backdrop wall, pale sketched reporters and cameras, speed lines in the bottom panel ::, comedic, dramatic, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxn1awe1",
    "title": "천사 금지표지판",
    "tags": [
