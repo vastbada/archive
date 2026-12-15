@@ -41,6 +41,28 @@
  },
  "prompts": [
   {
+   "id": "p-mxopr5yq",
+   "title": "NOEL 포스터",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-15",
+   "images": [
+    "images/p-mxopr5yq-mxopr61i0.webp",
+    "images/p-mxopr5yq-mxopr61i1.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.8::a bold graphic poster design, a flat black background, a tall deep red rectangular panel in the center filled with dark marbled swirls like ink on water, the figure standing in front of the panel ::, 1.6::large loose turquoise blue brush strokes, drips and round ink splatters sweeping across the top, the sides and the bottom of the poster, framing the image all around, a few cream white splatters ::, solo, 1.6::cowboy shot, from side, the body turned away, looking back at viewer over the shoulder with a sharp sideways glare, a giant red and white striped candy cane carried over the shoulder like a staff ::, 1.5::turquoise blue blood smeared on the hook of the candy cane and dripping down along the stick ::, 1.4::the skin and face painted in flat cream, the same cream as the letters, with hard black shadows, eyes in pale yellow ::, 1.3::a long black wool coat with the collar turned up, black leather gloves, a black santa hat with white fur trim ::, rough dry brush texture, visible paper grain, thin cream outlines on the coat, 1.4::strictly limited palette, only black, deep red, turquoise blue and cream ::, moody, striking, clean lineart, text, english text, 1.6::huge cream serif capital letters split on both sides of the figure across the middle of the poster, two letters on the left and two letters on the right ::, Text: NOEL"
+    }
+   ]
+  },
+  {
    "id": "p-mxnclqnv",
    "title": "산타의 사과 기자회견 (2컷 만화)",
    "tags": [
