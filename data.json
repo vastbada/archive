@@ -41,6 +41,48 @@
  },
  "prompts": [
   {
+   "id": "p-mxq4rdo7",
+   "title": "베어 크리스마스 - 여캐용",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-16",
+   "images": [
+    "images/p-mxq4rdo7-mxq4rdoa0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.7::a cute poster illustration, a warm cocoa brown background with thin vertical cream stripes, a curved oval frame made of looping red satin ribbons around the figure, small bows at the corners of the frame, the area outside the ribbon frame filled with plain cocoa brown all the way to the edges of the image, no white ::, solo, upper body, straight-on, looking at viewer, 1.6::hugging a fluffy dark brown teddy bear to the chest with both arms, the teddy bear wearing a tiny santa hat and a red ribbon bow around its neck, cheek resting lightly on the bear's head ::, a shy blank expression, light blush, 1.4::a chocolate brown puff-sleeve dress with plain sleeves, a cream frilled collar, a row of small round cream buttons down the front, a big red ribbon bow at the chest with a small gold bell ::, 1.3::small red ribbon bows and a small brown teddy bear face hairpin in the hair ::, 1.2::candy canes, lollipops and little star ornaments floating around the frame ::, flat colors, soft grainy texture, cocoa brown, cream, red and warm orange palette, sweet, cozy, clean lineart, text, english text, 1.5::chunky rounded cream capital letters stacked in two lines at the top of the poster ::, Text: BEAR CHRISTMAS"
+    }
+   ]
+  },
+  {
+   "id": "p-mxq4rdo0",
+   "title": "베어 크리스마스 - 남캐용",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-16",
+   "images": [
+    "images/p-mxq4rdo0-mxq4rdo30.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.7::a cute poster illustration, a warm cocoa brown background with thin vertical cream stripes, a curved oval frame made of looping red satin ribbons around the figure, small bows at the corners of the frame, the area outside the ribbon frame filled with plain cocoa brown all the way to the edges of the image, no white ::, solo, upper body, straight-on, looking at viewer, 1.6::hugging a fluffy dark brown teddy bear to the chest with both arms, the teddy bear wearing a tiny santa hat and a red ribbon bow around its neck, chin resting lightly on the bear's head ::, a shy blank expression, light blush, 1.4::a chocolate brown knit vest over a cream collared shirt with the sleeves slightly too long, a loosely tied red ribbon necktie with a small gold bell, a row of small round cream buttons down the front ::, 1.3::a small brown teddy bear face hairpin in the hair ::, 1.2::candy canes, lollipops and little star ornaments floating around the frame ::, flat colors, soft grainy texture, cocoa brown, cream, red and warm orange palette, sweet, cozy, clean lineart, text, english text, 1.5::chunky rounded cream capital letters stacked in two lines at the top of the poster ::, Text: BEAR CHRISTMAS"
+    }
+   ]
+  },
+  {
    "id": "p-mxopr5yq",
    "title": "NOEL 포스터",
    "tags": [
