@@ -5831,7 +5831,7 @@
    "images": [
     "images/n-l1lx7da7-mxaiwr741.jpg"
    ],
-   "memo": "",
+   "memo": "+ = V5 버전",
    "setting": "",
    "sections": [
     {
@@ -5859,12 +5859,16 @@
    "images": [
     "images/n-9xx0ptdn-mxaiwt4q1.jpg"
    ],
-   "memo": "",
+   "memo": "+ = V5 버전",
    "setting": "",
    "sections": [
     {
      "name": "베이스",
      "text": "bust shot, three quarter view, 4::leaning forward::, 2::resting chin on hand::, 2::hand on own chin::, looking at viewer, cold expression, half-closed eyes, 3::red oni half mask::, 3::red menpo::, hard mask, fangs on mask, spiky hair, messy hair, black kimono, open front, bare chest, 2::sleeve tattoo::, silver rings, chain necklace, 2::solid red background, simple background::, 3::traditional cloud motif::, 3::flowing cloud lines::, ornamental wisps, high contrast, cinematic lighting, rim lighting"
+    },
+    {
+     "name": "+",
+     "text": "1.6::a bold graphic illustration, a flat solid vivid red background, thin white and pale red traditional cloud motif lines flowing across the background like drifting smoke ::, solo, bust shot, three quarter view, looking at viewer, 1.6::leaning forward, the elbow propped up, the chin resting on the hand ::, a cold expression, half-closed eyes, 1.5::a glossy hard red oni half mask covering the lower half of the face like a menpo, bared white fangs on the mask, fine silver engraving along its edge ::, 1.3::a black kimono worn loose with the front wide open, bare chest, a dark sleeve tattoo of swirling clouds on the forearm ::, silver rings, a silver chain necklace, high contrast, cinematic lighting, rim lighting, clean lineart"
     }
    ],
    "title_ja": "鬼赤",
