@@ -60,15 +60,15 @@
    "sections": [
     {
      "name": "베이스",
-     "text": "1.5::a small cluttered bedroom at 3 am lit only by the cold glow of monitors, glass shelves packed with rows of figures, empty cup noodle containers and energy drink cans on the desk ::, 2people, from side, blue monitor light, cozy mess, detailed background, clean lineart"
+     "text": "1.5::a small cluttered bedroom at 3 am lit only by the cold glow of monitors, a single shelf with only three or four small figures, one large poster on the wall, empty cup noodle containers and energy drink cans on the desk ::, 2people, from side, blue monitor light, cozy mess, detailed background, clean lineart"
     },
     {
      "name": "A",
-     "text": "sitting cross-legged on a gaming chair facing the screen, 1.4::hugging a large body pillow with a full color anime portrait printed on it, the printed character has black hair, the same face as the character shown on the monitor, the printed face sharp and detailed ::, headphones around the neck, chin resting on the pillow, tired sparkling eyes and a dazed happy smile, 1.3::an oversized hoodie with the hood half up, shorts, glasses reflecting the monitor light ::, target#staring"
+     "text": "sitting cross-legged on a gaming chair facing the screen, hugging a large body pillow with both arms, headphones around the neck, chin resting on the pillow, tired sparkling eyes and a dazed happy smile, 1.3::an oversized hoodie with the hood half up, shorts, glasses reflecting the monitor light ::, target#staring"
     },
     {
      "name": "B",
-     "text": "shown only as a large image on the main monitor screen, a bust-up idol live stream shot, winking and making a heart with both hands toward the viewer of the screen, a bright stage smile, 1.3::a glittering stage jacket with a high collar over a simple top, fingerless gloves, a headset microphone, the image glowing with scan lines ::, source#staring"
+     "text": "1.5::shown only as a large image on the main monitor screen, a bust-up idol live stream shot, winking and making a heart with both hands toward the viewer of the screen, a bright stage smile, the image glowing with scan lines ::, 1.5::the same character also printed as a full color anime portrait on the body pillow the other one is hugging, the printed face sharp and detailed ::, a glittering stage jacket with a high collar over a simple top, fingerless gloves, a headset microphone, the same character also on the large poster on the wall, source#staring"
     }
    ]
   },
