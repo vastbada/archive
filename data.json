@@ -41,6 +41,37 @@
  },
  "prompts": [
   {
+   "id": "p-mxrg1ngl",
+   "title": "오타쿠",
+   "tags": [
+    "세로",
+    "2",
+    "v5"
+   ],
+   "date": "2026-12-17",
+   "images": [
+    "images/p-mxrg1ngl-mxrg1ngq0.webp",
+    "images/p-mxrg1ngl-mxrg1ngq1.webp",
+    "images/p-mxrg1ngl-mxrg1ngq2.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.5::a small cluttered bedroom at 3 am lit only by the cold glow of monitors, glass shelves packed with rows of figures, empty cup noodle containers and energy drink cans on the desk ::, 2people, from side, blue monitor light, cozy mess, detailed background, clean lineart"
+    },
+    {
+     "name": "A",
+     "text": "sitting cross-legged on a gaming chair facing the screen, 1.4::hugging a large body pillow with a full color anime portrait printed on it, the printed character has black hair, the same face as the character shown on the monitor, the printed face sharp and detailed ::, headphones around the neck, chin resting on the pillow, tired sparkling eyes and a dazed happy smile, 1.3::an oversized hoodie with the hood half up, shorts, glasses reflecting the monitor light ::, target#staring"
+    },
+    {
+     "name": "B",
+     "text": "shown only as a large image on the main monitor screen, a bust-up idol live stream shot, winking and making a heart with both hands toward the viewer of the screen, a bright stage smile, 1.3::a glittering stage jacket with a high collar over a simple top, fingerless gloves, a headset microphone, the image glowing with scan lines ::, source#staring"
+    }
+   ]
+  },
+  {
    "id": "p-mxrei28w",
    "title": "선물은 나야",
    "tags": [
