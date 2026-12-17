@@ -79,7 +79,7 @@
     "images/p-mxrg1ngl-mxrg1ngq1.webp",
     "images/p-mxrg1ngl-mxrg1ngq2.webp"
    ],
-   "memo": "",
+   "memo": "타율이 낮습니다",
    "setting": "",
    "sections": [
     {
@@ -96,7 +96,9 @@
     }
    ],
    "title_ja": "オタク",
-   "title_en": "otaku"
+   "title_en": "otaku",
+   "memo_ja": "打率が低い",
+   "memo_en": "The hit rate is a bit low"
   },
   {
    "id": "p-mxrei28w",
