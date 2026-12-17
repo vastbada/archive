@@ -41,6 +41,28 @@
  },
  "prompts": [
   {
+   "id": "p-mxrmk9pg",
+   "title": "성냥팔이 소녀",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-17",
+   "images": [
+    "images/p-mxrmk9pg-mxrmk9pl0.webp",
+    "images/p-mxrmk9pg-mxrmk9pl1.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.5::a storybook illustration, a dark snowy street corner at night, a single lit match held up in both hands, the tiny flame opening into a large warm golden glow that shows a faint vision of a roast dinner table and a glowing christmas tree inside the light ::, solo, sitting on the snow against a brick wall, knees drawn up, looking up at the flame with a small soft smile, breath visible in the cold, 1.3::soot smudges and dirt on the cheeks and nose, a dusty grimy face, messy tangled hair with snow in it, dirty fingers blackened with ash ::, 1.3::a worn patched shawl over a thin dress, a ragged apron holding bundles of matchsticks, the clothes dusty, stained and frayed at the hems, bare feet in the snow ::, burnt matches scattered on the ground, snow falling slowly, deep navy and black night against warm orange light, strong contrast between cold and warm, soft grainy texture, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxrg1ngl",
    "title": "오타쿠",
    "tags": [
