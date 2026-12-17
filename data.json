@@ -41,6 +41,29 @@
  },
  "prompts": [
   {
+   "id": "p-mxrei28w",
+   "title": "선물은 나야",
+   "tags": [
+    "세로",
+    "1",
+    "v5",
+    "MANHWA"
+   ],
+   "date": "2026-12-17",
+   "images": [
+    "images/p-mxrei28w-mxrei2910.webp",
+    "images/p-mxrei28w-mxrei2911.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.7::a single manga panel with a thick black border, monochrome, greyscale, spot color, only the blue ribbon in color, rough inked manga lineart, screentone shading ::, solo, upper body, straight-on, looking at viewer, 1.5::hands on own chin, both hands under the chin with the wrists touching, palms facing up and open like flower petals, fingers spread outward framing the cheeks ::, head tilted, one eye closed in a wink, a bright cheeky smile, 1.4::a white suit jacket and white trousers, a white dress shirt, a black necktie ::, 1.4::a big blue satin ribbon tied in a bow on top of the head like a gift, the ribbon ends hanging down beside the face ::, sparkles and small hearts around the face, a screentone background with soft bubbles and flower shapes, cute, comedic, clean lineart, text, korean text, 1.6::a large white speech bubble with a pointed tail in the upper right, bold black korean letters inside the speech bubble ::, Text: 선물은 나야"
+    }
+   ]
+  },
+  {
    "id": "p-mxq4rdo7",
    "title": "베어 크리스마스 1",
    "tags": [
