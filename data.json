@@ -53,7 +53,7 @@
     "images/p-mxrmk9pg-mxrmk9pl0.webp",
     "images/p-mxrmk9pg-mxrmk9pl1.webp"
    ],
-   "memo": "",
+   "memo": "타율이 낮습니다",
    "setting": "",
    "sections": [
     {
@@ -62,7 +62,9 @@
     }
    ],
    "title_ja": "マッチ腕の女の子",
-   "title_en": "match girl"
+   "title_en": "match girl",
+   "memo_ja": "命中率は若干低いですが",
+   "memo_en": "The hit rate is a bit low"
   },
   {
    "id": "p-mxrg1ngl",
