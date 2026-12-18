@@ -41,6 +41,28 @@
  },
  "prompts": [
   {
+   "id": "p-mxt3ld4r",
+   "title": "XMAS 잡지",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-18",
+   "images": [
+    "images/p-mxt3ld4r-mxt3ld4w0.webp",
+    "images/p-mxt3ld4r-mxt3ld4w1.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a graphic poster layout, large flat color blocks in bright red and cream with rounded corners, a narrow cream margin strip on the left edge, small graphic details like a barcode and asterisk marks, clean modern editorial design ::, 1.5::multiple views of the same character, three monochrome manga panels with rounded corners stacked vertically on the left side, each panel a close-up of the face, top panel: eyes sparkling wide with joy and the mouth open, holding a wrapped gift box up beside the face, middle panel: biting a candy cane with a mischievous grin and a wink, bottom panel: eyes closed with a content smile, sipping hot cocoa from a mug with steam rising and a red nose, black ink lineart with screentone, a full color full body figure of the same character standing on the right side and overlapping the panels ::, solo, the standing figure seen from the side looking back over the shoulder, 1.4::a fluffy white santa hat with silver rings and a thin chain hanging from it, an oversized white puffer vest, red and white striped arm warmers and leg warmers, a silver chain necklace with a snowflake charm, tiny star stickers on the cheeks ::, only the standing figure in color, flat pop colors, red, cream, white and black palette, playful, trendy, clean lineart, text, english text, 1.4::bold white capital letters written vertically on the red color block at the right edge ::, Text: XMAS"
+    }
+   ]
+  },
+  {
    "id": "p-mxrmk9pg",
    "title": "성냥팔이 소녀",
    "tags": [
