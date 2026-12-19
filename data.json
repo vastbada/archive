@@ -41,6 +41,34 @@
  },
  "prompts": [
   {
+   "id": "p-mxtzjbva",
+   "title": "있잖아, 키스할래? (3컷 만화)",
+   "tags": [
+    "세로",
+    "2",
+    "v5",
+    "MANHWA"
+   ],
+   "date": "2026-12-19",
+   "images": [],
+   "memo": "Replace [TEXT 1] and [TEXT 2] with one of the sets below\nKR: 있잖아… / 키스할래?\nJP: あのね / キスする？\nEN: Hey... / Wanna kiss?",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a three panel manga page stacked vertically with thick black panel borders and white gutters, the same two characters in every panel, monochrome, greyscale, rough inked manga lineart, screentone shading ::, 2people, simple white background inside the panels, soft romantic mood, top panel: a medium shot of the two sitting close as one leans in, a handwritten speech bubble with black text on a white background floating near the leaning one's head reading \"[TEXT 1]\", middle panel: a close-up of the two faces almost touching, a handwritten speech bubble with black text on a white background floating near the same one's head reading \"[TEXT 2]\", bottom panel: a close-up of the two kissing, no speech bubble in this panel"
+    },
+    {
+     "name": "A",
+     "text": "top panel: leaning in slowly toward the other with one hand planted on the floor, eyes lowered to the other's lips, middle panel: face tilted, nose almost touching the other's nose, half-closed eyes, a faint teasing smile, speaking softly, bottom panel: eyes closed, kissing the other gently, one hand cupping the other's cheek, 1.3::a loose pinstriped dress shirt with the collar open ::, source#kiss"
+    },
+    {
+     "name": "B",
+     "text": "top panel: sitting still and glancing up at the other, a curious blank look, middle panel: eyes wide, cheeks flushed with blush lines, lips slightly parted in surprise, bottom panel: eyes squeezed shut, shoulders raised, blushing hard, one hand gripping the other's shirt, 1.3::a loose button-up pajama shirt with a notched collar and dark piping, the collar slipping off one shoulder ::, target#kiss"
+    }
+   ]
+  },
+  {
    "id": "p-mxt3ld4r",
    "title": "XMAS 잡지",
    "tags": [
