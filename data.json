@@ -50,7 +50,11 @@
     "MANHWA"
    ],
    "date": "2026-12-19",
-   "images": [],
+   "images": [
+    "images/p-mxtzjbva-mxtzo63y0.webp",
+    "images/p-mxtzjbva-mxtzo63y1.webp",
+    "images/p-mxtzjbva-mxtzo63y2.webp"
+   ],
    "memo": "Replace [TEXT 1] and [TEXT 2] with one of the sets below\nKR: 있잖아… / 키스할래?\nJP: あのね / キスする？\nEN: Hey... / Wanna kiss?",
    "setting": "",
    "sections": [
