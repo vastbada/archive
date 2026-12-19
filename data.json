@@ -41,6 +41,40 @@
  },
  "prompts": [
   {
+   "id": "p-mxufbwb8",
+   "title": "Lazy Day",
+   "tags": [
+    "세로",
+    "2",
+    "v5"
+   ],
+   "date": "2026-12-19",
+   "images": [
+    "images/p-mxufbwb8-mxufbwbd0.webp",
+    "images/p-mxufbwb8-mxufbwbd1.webp"
+   ],
+   "memo": "Replace [OUTFIT] with one of the outfits below (or your own)",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.5::a plain white background, two figures sitting close together, one sitting sideways across the other's lap and leaning back into the other's chest, soft muted colors, greyscale tones with pale skin, quiet intimate mood ::, 2people, cowboy shot, three quarter view, simple background, clean lineart"
+    },
+    {
+     "name": "A",
+     "text": "1.5::sitting with the legs apart and leaning back on one straight arm with the hand flat on the seat, the other arm wrapped around the other's shoulders with the gloved hand resting open on the other's chest, head tilted down toward the other's face, eyes almost closed, a faint satisfied smile ::, 1.3::a loose white and grey pinstriped dress shirt with the collar open, beige wide trousers, glossy black leather gloves on both hands ::, source#hug"
+    },
+    {
+     "name": "B",
+     "text": "1.5::sitting sideways on the other's lap with the knees together and the legs bent to one side, leaning back with the head resting against the other's shoulder and neck, face turned up toward the other, a soft dazed expression, lips slightly parted ::, 1.3::[OUTFIT] ::, target#hug"
+    },
+    {
+     "name": "+",
+     "text": "loose white cotton pajamas, a button-up pajama shirt with a notched collar and dark piping, the top two buttons undone and the collar slipping off one shoulder, short loose pajama shorts with dark piping at the hem, bare legs, loose white crew socks\n\nan oversized fluffy white mohair knit sweater slipping off one shoulder, short white shorts barely showing under the hem, bare thighs, loose white crew socks"
+    }
+   ]
+  },
+  {
    "id": "p-mxue2dof",
    "title": "크리스마스 영화 포스터 - 로맨틱 코미디",
    "tags": [
