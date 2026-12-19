@@ -106,7 +106,9 @@
   //  상태
   // =========================================================
   let DATA = [], byId = new Map(), GROUPS = DEFAULT_GROUPS, SITE = {};
-  const state = { view: "all", q: "", sort: "new", sel: {} }; // sel: {groupLabel: tag}
+  const state = { view: "all", q: "", sort: "new", sel: {}, page: 1 }; // sel: {groupLabel: tag}
+  const PER_PAGE = 20;
+  let lastKey = "";
 
   // ---------- bookmarks (보는 사람 브라우저에만 저장) ----------
   let marks = new Set();
@@ -198,8 +200,15 @@
     $("#searchView").hidden = state.view !== "search";
     $("#searchClear").hidden = !state.q;
     renderFilters();
-    const items = list();
-    $("#countLine").innerHTML = T().count(items.length);
+    const all = list();
+    // 보기·검색·필터·정렬이 바뀌면 1쪽부터
+    const key = JSON.stringify([state.view, state.q, state.sort, state.sel]);
+    if (key !== lastKey) { state.page = 1; lastKey = key; }
+    const pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
+    state.page = Math.min(Math.max(1, state.page), pages);
+    const items = all.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
+    renderPager(pages);
+    $("#countLine").innerHTML = T().count(all.length);
     const active = Object.values(state.sel).filter(Boolean).length;
     $("#resetBtn").hidden = !active;
     const nSel = Object.values(state.sel).filter(Boolean).length;
@@ -224,6 +233,32 @@
         : state.view === "bookmark" && !marks.size ? T().emptyBm : T().emptyNone;
     }
   }
+
+  // ---------- 쪽 넘기기 ----------
+  function renderPager(pages) {
+    const el = $("#pager");
+    el.hidden = pages <= 1;
+    if (pages <= 1) { el.innerHTML = ""; return; }
+    const cur = state.page, nums = [];
+    const add = (n) => { if (n >= 1 && n <= pages && !nums.includes(n)) nums.push(n); };
+    add(1); for (let n = cur - 2; n <= cur + 2; n++) add(n); add(pages);
+    nums.sort((a, b) => a - b);
+    let html = `<button data-pg="${cur - 1}" ${cur === 1 ? "disabled" : ""} aria-label="prev">‹</button>`;
+    nums.forEach((n, i) => {
+      if (i && n - nums[i - 1] > 1) html += `<span class="gap">…</span>`;
+      html += `<button data-pg="${n}" class="${n === cur ? "on" : ""}">${n}</button>`;
+    });
+    html += `<button data-pg="${cur + 1}" ${cur === pages ? "disabled" : ""} aria-label="next">›</button>`;
+    el.innerHTML = html;
+  }
+  $("#pager").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pg]");
+    if (!b || b.disabled) return;
+    state.page = Number(b.dataset.pg);
+    render();
+    const top = document.querySelector(".result-bar").getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  });
 
   // ---------- modal ----------
   const modal = $("#modal");
