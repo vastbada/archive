@@ -41,6 +41,90 @@
  },
  "prompts": [
   {
+   "id": "p-mxue2dof",
+   "title": "크리스마스 영화 포스터 - 로맨틱 코미디",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-19",
+   "images": [
+    "images/p-mxue2dof-mxue2dok0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a romantic comedy movie poster, film poster layout, a playful title at the bottom, bright cheerful color grading, soft film grain, a clean pale pink background with falling paper snowflakes ::, solo, cowboy shot, straight-on, 1.5::buried up to the chest in a huge pile of wrapped gift boxes, one arm raised holding a return receipt that trails all the way to the floor, an exasperated half smile, one eyebrow raised ::, 1.3::a department store uniform vest with a name badge, a crooked reindeer antler headband, a loosened ribbon tie ::, a few ornaments rolling out of the pile, warm red, pink and cream palette, charming, funny, text, english text, 1.4::rounded bold red letters with a small heart replacing one dot ::, Text: Return To Sender"
+    }
+   ]
+  },
+  {
+   "id": "p-mxue2do4",
+   "title": "크리스마스 영화 포스터 - 하이스트",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-19",
+   "images": [
+    "images/p-mxue2do4-mxue2do90.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a heist movie poster, film poster layout, a bold title at the bottom, high contrast cinematic color grading, film grain, a flat deep red background with a huge white spotlight circle behind the figure ::, solo, full body, from below, 1.5::walking toward the viewer with a heavy sack of stolen presents slung over one shoulder, the other hand adjusting dark sunglasses, a confident smirk, ribbons and banknotes spilling out of the sack and flying in the air ::, 1.3::a sharp black suit with a santa hat, black leather gloves, a red scarf hanging loose ::, a long hard shadow on the ground, bold graphic shapes, red, black and white palette, stylish, slick, text, english text, 1.4::huge condensed white block letters across the bottom ::, Text: THE NORTH POLE JOB"
+    }
+   ]
+  },
+  {
+   "id": "p-mxue2dnt",
+   "title": "크리스마스 영화 포스터 - 멜로",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-19",
+   "images": [
+    "images/p-mxue2dnt-mxue2dny0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a melodrama movie poster, film poster layout, a quiet title at the bottom, soft cinematic color grading, heavy film grain, lens flare from a streetlamp, muted blue and warm amber tones ::, 1.5::an empty snowy train platform at night, the last train pulling away into the dark with its windows glowing, snow drifting through the light of a single lamp ::, solo, from behind, cowboy shot, standing still with a small wrapped gift hanging loosely from one hand, head lowered, breath visible, 1.3::a long dark wool coat, a thick knitted scarf, snow settled on the shoulders and hair ::, lonely, tender, bittersweet, text, english text, 1.4::small elegant thin serif letters with wide spacing at the bottom ::, Text: Last Train Home"
+    }
+   ]
+  },
+  {
+   "id": "p-mxue2dni",
+   "title": "크리스마스 영화 포스터 - 액션",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-19",
+   "images": [
+    "images/p-mxue2dni-mxue2dnn0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::an action movie poster, film poster layout, a bold title at the bottom, teal and orange cinematic color grading, lens flare, film grain, motion blur ::, 1.5::a rooftop chase at night above a city glittering with christmas lights, an explosion of fireworks and sparks behind, snow and shattered ornaments flying through the air ::, solo, dynamic angle, from below, 1.5::leaping between rooftops mid-air, one arm stretched back gripping a flaming red flare, the coat whipping in the wind, a fierce determined glare, a cut on the cheek ::, 1.3::a torn red winter coat with white fur trim over tactical gear, heavy boots, fingerless gloves ::, explosive, fast, intense, text, english text, 1.4::huge slanted metallic capital letters with speed streaks ::, Text: SLEIGH RIDE"
+    }
+   ]
+  },
+  {
    "id": "p-mxtzjbva",
    "title": "있잖아, 키스할래? (3컷 만화)",
    "tags": [
