@@ -29,8 +29,8 @@
       copied: (name) => `${name} 복사했어요`, copiedAll: "전체 복사했어요", copiedLink: "링크를 복사했어요",
       untitled: "제목 없음", other: "기타",
       aBookmark: "북마크", aClose: "닫기", aTheme: "다크/라이트 전환", aTop: "맨 위로", aBottom: "맨 아래로",
-      noticeTitle: "♡ 이용 안내", notice: ["프롬프트는 자유롭게 사용·수정 OK", "재배포·판매 금지", "에셋 사용은 DM 주세요"],
-      noticeShort: "Use & edit freely · No redistribution or resale · DM for asset use",
+      noticeTitle: "♡ 이용 안내", notice: ["프롬프트는 자유롭게 사용·수정 OK", "자작 발언 금지", "이미지 도용·재업로드 금지", "상업적 사용 금지", "에셋 사용은 DM 주세요"],
+      noticeShort: "Use & edit freely · No claiming as your own · No image theft or reposting · No commercial use",
     },
     ja: {
       htmlLang: "ja", all: "Prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "キーワードを入力してください。",
@@ -47,8 +47,8 @@
       copied: (name) => `${name}をコピーしました`, copiedAll: "すべてコピーしました", copiedLink: "リンクをコピーしました",
       untitled: "無題", other: "その他",
       aBookmark: "ブックマーク", aClose: "閉じる", aTheme: "ダーク/ライト切り替え", aTop: "トップへ", aBottom: "一番下へ",
-      noticeTitle: "♡ ご利用について", notice: ["プロンプトは自由に使用・編集OK", "再配布・販売禁止", "素材のご利用はDMへ"],
-      noticeShort: "自由に使用・編集OK・再配布/販売禁止・素材のご利用はDMへ",
+      noticeTitle: "♡ ご利用について", notice: ["プロンプトは自由に使用・編集OK", "自作発言禁止", "画像の無断転載・再アップロード禁止", "商用利用禁止", "素材のご利用はDMへ"],
+      noticeShort: "自由に使用・編集OK・自作発言禁止・画像の無断転載禁止・商用利用禁止",
     },
     en: {
       htmlLang: "en", all: "Prompts", bookmarks: "Bookmarks", searchTitle: "Search", searchHint: "Type a keyword to search.",
@@ -65,8 +65,8 @@
       copied: (name) => `Copied ${name}`, copiedAll: "Copied everything", copiedLink: "Link copied",
       untitled: "Untitled", other: "Other",
       aBookmark: "Bookmark", aClose: "Close", aTheme: "Toggle dark/light", aTop: "Back to top", aBottom: "Go to bottom",
-      noticeTitle: "♡ Notice", notice: ["Use & edit prompts freely", "No redistribution or resale", "DM for asset use"],
-      noticeShort: "Use & edit freely · No redistribution or resale · DM for asset use",
+      noticeTitle: "♡ Notice", notice: ["Use & edit prompts freely", "No claiming as your own", "No image theft or reposting", "No commercial use", "DM for asset use"],
+      noticeShort: "Use & edit freely · No claiming as your own · No image theft or reposting · No commercial use",
     },
   };
   // 태그·그룹·섹션 이름 번역 (저장은 한국어 그대로, 보여줄 때만 바꿈)
