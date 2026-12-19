@@ -107,7 +107,7 @@
   // =========================================================
   let DATA = [], byId = new Map(), GROUPS = DEFAULT_GROUPS, SITE = {};
   const state = { view: "all", q: "", sort: "new", sel: {}, page: 1 }; // sel: {groupLabel: tag}
-  const PER_PAGE = 20;
+  const PER_PAGE = 40;
   let lastKey = "";
 
   // ---------- bookmarks (보는 사람 브라우저에만 저장) ----------
