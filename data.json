@@ -41,6 +41,27 @@
  },
  "prompts": [
   {
+   "id": "p-mxvnx84z",
+   "title": "크리스마스 다이어리 2",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-20",
+   "images": [
+    "images/p-mxvnx84z-mxvnx8540.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.7::a close-up of an open six-ring binder diary seen from above at a slight tilt, filling the image, two pages joined by silver metal rings in the center, the pages packed with layered christmas scrapbook decorations ::, solo, 1.5::printed photos of the same character taped on the pages, one large polaroid on the right page wearing cozy pajamas and sitting by a christmas tree, tearing open a gift box with a wide surprised smile, two smaller photos on the left page, one outside in a thick scarf and mittens hugging a small snowman, one blowing on a mug of hot cocoa with whipped cream on the nose ::, 1.4::an acrylic snowman keychain charm with a star bead hanging from one of the rings, a gold star paper clip on the top edge, strips of red plaid masking tape holding the photos, a navy blue satin ribbon bow in the lower right corner ::, 1.3::lots of small stickers overlapping the photos, wrapped gift boxes, mittens, knitted socks, snow globes, fairy light strings, a tiny chibi of the same character wrapped in a blanket, speech bubble stickers with stars, little gift tags, snowflakes ::, a torn piece of wrapping paper glued on as a keepsake, a paper gift tag tied with string, grid and snowflake patterned pages, tiny pen doodles of stars and squiggles, colored index tabs sticking out, a dark binder cover behind, soft pastel shading, thick white sticker outlines, flat colors, red, white, navy blue and gold palette, cute, festive, cluttered, clean lineart, text, english text, 1.5::large rounded red letters across the top of the right page ::, Text: Xmas Day"
+    }
+   ]
+  },
+  {
    "id": "p-mxvldkmu",
    "title": "꼬마 간호사들",
    "tags": [
