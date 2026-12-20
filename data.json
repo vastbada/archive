@@ -41,8 +41,30 @@
  },
  "prompts": [
   {
-   "id": "p-mxvpj6vh",
-   "title": "창가의 크리스마스",
+   "id": "p-mxvpk646",
+   "title": "창가의 크리스마스 1",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-20",
+   "images": [
+    "images/p-mxvpj6vh-mxvpj6vm1.webp",
+    "images/p-mxvpj6vh-mxvpj6vm2.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::indoors, a room with a deep burgundy wall, one large window in the center of the wall with a wide windowsill, the view outside the window shows a snowy forest at dusk with a glowing christmas tree, reindeer resting in the snow and falling snowflakes ::, 1.4::a string of warm fairy lights hung around the window frame, frost on the corners of the glass, a row of red christmas stockings hanging under the windowsill, a pile of wrapped gift boxes stacked on the floor below the stockings, a steaming mug and a lit candle on the sill beside the figure ::, solo, full body, from side, 1.6::sitting sideways on the windowsill, both legs pulled up onto the sill, knees bent and drawn up toward the chest, the feet in white socks resting flat on the sill, both arms wrapped around the knees and hugging the legs, chin resting on the knees, head turned to look at viewer with a small secretive smile ::, 1.4::a short red santa coat with white fur trim at the collar, cuffs and hem, a black belt with a gold buckle, bare legs, loose white crew socks, no shoes, a very long red and white striped knitted scarf wrapped around the neck with one end hanging down below the windowsill ::, a soft shadow of the figure on the wall, warm light on the face from the fairy lights, rich red, gold and snowy white palette, whimsical, magical, clean lineart"
+    }
+   ]
+  },
+  {
+   "id": "p-mxvpk63x",
+   "title": "창가의 크리스마스 2",
    "tags": [
     "세로",
     "1",
@@ -51,20 +73,14 @@
    "date": "2026-12-20",
    "images": [
     "images/p-mxvpj6vh-mxvpj6vm0.webp",
-    "images/p-mxvpj6vh-mxvpj6vm1.webp",
-    "images/p-mxvpj6vh-mxvpj6vm2.webp",
     "images/p-mxvpj6vh-mxvpj6vm3.webp"
    ],
-   "memo": "Replace [OUTFIT] with one of the outfits below (or your own)",
+   "memo": "",
    "setting": "",
    "sections": [
     {
      "name": "베이스",
-     "text": "1.6::indoors, a room with a deep burgundy wall, one large window in the center of the wall with a wide windowsill, the view outside the window shows a snowy forest at dusk with a glowing christmas tree, reindeer resting in the snow and falling snowflakes ::, 1.4::a string of warm fairy lights hung around the window frame, frost on the corners of the glass, a row of red christmas stockings hanging under the windowsill, a pile of wrapped gift boxes stacked on the floor below the stockings, a steaming mug and a lit candle on the sill beside the figure ::, solo, full body, from side, [OUTFIT], a soft shadow of the figure on the wall, warm light on the face from the fairy lights, rich red, gold and snowy white palette, whimsical, magical, clean lineart"
-    },
-    {
-     "name": "+",
-     "text": "1.6::sitting sideways on the windowsill, both legs pulled up onto the sill, knees bent and drawn up toward the chest, the feet in white socks resting flat on the sill, both arms wrapped around the knees and hugging the legs, chin resting on the knees, head turned to look at viewer with a small secretive smile ::, 1.4::a short red santa coat with white fur trim at the collar, cuffs and hem, a black belt with a gold buckle, bare legs, loose white crew socks, no shoes, a very long red and white striped knitted scarf wrapped around the neck with one end hanging down below the windowsill ::\n\n1.6::sitting casually on the windowsill with the back leaning against the side of the window frame, one leg bent up on the sill with the arm resting loosely on the knee, the other leg hanging down off the sill, relaxed shoulders, head turned to look at viewer with a small easy smile ::, 1.4::a white dress shirt with the sleeves rolled up, a black necktie loosened at the collar, black slacks, black socks ::"
+     "text": "1.6::indoors, a room with a deep burgundy wall, one large window in the center of the wall with a wide windowsill, the view outside the window shows a snowy forest at dusk with a glowing christmas tree, reindeer resting in the snow and falling snowflakes ::, 1.4::a string of warm fairy lights hung around the window frame, frost on the corners of the glass, a row of red christmas stockings hanging under the windowsill, a pile of wrapped gift boxes stacked on the floor below the stockings, a steaming mug and a lit candle on the sill beside the figure ::, solo, full body, from side, 1.6::sitting casually on the windowsill with the back leaning against the side of the window frame, one leg bent up on the sill with the arm resting loosely on the knee, the other leg hanging down off the sill, relaxed shoulders, head turned to look at viewer with a small easy smile ::, 1.4::a white dress shirt with the sleeves rolled up, a black necktie loosened at the collar, black slacks, black socks ::, a soft shadow of the figure on the wall, warm light on the face from the fairy lights, rich red, gold and snowy white palette, whimsical, magical, clean lineart"
     }
    ]
   },
