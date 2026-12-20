@@ -41,6 +41,30 @@
  },
  "prompts": [
   {
+   "id": "p-mxvldkmu",
+   "title": "꼬마 간호사들",
+   "tags": [
+    "세로",
+    "1",
+    "v5",
+    "CHIBI"
+   ],
+   "date": "2026-12-20",
+   "images": [
+    "images/p-mxvldkmu-mxvldkmz0.webp",
+    "images/p-mxvldkmu-mxvldkmz1.webp",
+    "images/p-mxvldkmu-mxvldkmz2.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.3::a pop illustration on a flat pastel pink background, one large sick character lying in bed seen from above, several tiny chibi nurse versions of the same character climbing on the bed and on the sick one like little helpers, each one touching and taking care of the sick one ::, solo, 1.3::the large one: lying on the back with the head on a pillow, a blanket pulled up to the chest, flushed red cheeks and dizzy half-closed eyes, a thermometer in the mouth, a cooling gel sheet on the forehead, sweat drops ::, loose pale blue pajamas with the collar open, 1.4::the tiny chibi nurses in pink nurse dresses and nurse caps, every chibi with exactly the same hairstyle, hair color and eye color as the large one: one sitting on the pillow and pressing the cooling sheet onto the forehead with both hands, one standing on the chest and holding the thermometer steady, one on the shoulder wiping the sweat off the cheek with a tiny towel, one tugging the blanket up over the chest, one standing beside the pillow carrying a syringe about its own size held tightly in both arms ::, a few small sticker doodles with white outlines in the empty corners, one heart-shaped bandage, one small red cross mark, flat pastel colors, bold outlines, cute, cozy, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxufbwb8",
    "title": "Lazy Day",
    "tags": [
