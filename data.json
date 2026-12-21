@@ -41,6 +41,27 @@
  },
  "prompts": [
   {
+   "id": "p-mxxbxk71",
+   "title": "크리스마스 체스",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-21",
+   "images": [
+    "images/p-mxxbxk71-mxxbxk760.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.4::a close-up side view from slightly above the table so the top surface of the chessboard is visible with depth, the black and white checkered board in the foreground on a long old wooden table, a few classic black and white chess pieces scattered across the board at different depths ::, solo, upper body, 1.5::sitting at the table and leaning slightly forward, the head bowed a little with the face in profile and upright, eyes cast down at the board in deep concentration, lips slightly parted, one hand reaching forward and pinching the top of the black king between the fingertips, about to move it ::, 1.3::a white dress shirt with the sleeves rolled up to the elbows, a black necktie loosened slightly at the collar, a dark charcoal knit vest over the shirt ::, 1.5::the great hall of an old stone castle at christmas in the background, softly blurred, a row of tall christmas trees dusted with frost and hung with gold ornaments along both walls, about twenty small lit candles floating high in the air at different heights, garlands with red ribbon bows draped between the stone pillars, wreaths on the walls, gothic arched windows, soft snow drifting down from the dark ceiling ::, a warm golden glow filling the hall, soft candlelight on the face, deep shadows in the corners, dark stone grey, deep red and warm gold palette, magical, cozy, quiet, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxvpk646",
    "title": "창가의 크리스마스 1",
    "tags": [
