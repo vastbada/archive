@@ -41,6 +41,40 @@
  },
  "prompts": [
   {
+   "id": "p-mxyk9vap",
+   "title": "Master?",
+   "tags": [
+    "세로",
+    "2",
+    "v5",
+    "MANHWA"
+   ],
+   "date": "2026-12-22",
+   "images": [
+    "images/p-mxyk9vap-mxyk9vau0.webp",
+    "images/p-mxyk9vap-mxyk9vau1.webp",
+    "images/p-mxyk9vap-mxyk9vau2.webp",
+    "images/p-mxyk9vap-mxyk9vau3.webp",
+    "images/p-mxyk9vap-mxyk9vau4.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::a two panel manga page, two wide horizontal panels stacked vertically, each panel with a thick black border, a white gutter between them, monochrome, greyscale, rough inked manga lineart, screentone shading, top panel: a calm medium shot of one person sitting on the floor beside a large sleek black panther, a real animal lying with its head raised into the person's hand and its tail curling lazily, bottom panel: a dynamic shot from above of two people, one knocked onto their back and the other on top pinning them down, speed lines and a small impact burst, no animal in the bottom panel ::, 2people, a simple living room floor with a rug and a sofa edge in the background, comedic, sudden, playful tension"
+    },
+    {
+     "name": "A",
+     "text": "top panel: sitting cross-legged on the rug, one hand gently scratching the animal under the chin, a relaxed unsuspecting smile, bottom panel: lying flat on the back on the rug with both wrists pinned beside the head, eyes wide and mouth open in shock, a sweat drop, cheeks flushed, 1.3::a loose knit sweater and comfortable trousers ::, target#pinning"
+    },
+    {
+     "name": "B",
+     "text": "1.5::a human with a human face and human body, only appearing in the bottom panel, round black feline ears on top of the head and a long black tail ::, crouching on all fours over the other and pinning both wrists to the floor, a smug fanged grin, eyes narrowed and glinting, the tail swaying high, source#pinning"
+    }
+   ]
+  },
+  {
    "id": "p-mxxbxk71",
    "title": "크리스마스 체스",
    "tags": [
