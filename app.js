@@ -78,6 +78,7 @@
     "기타": { ja: "その他", en: "Other" },
     "세로": { ja: "縦", en: "Portrait" },
     "가로": { ja: "横", en: "Landscape" },
+    "정사각": { ja: "正方形", en: "Square" },
     "베이스": { ja: "ベース", en: "Base" },
     "네거티브": { ja: "ネガティブ", en: "Negative" },
     "의상": { ja: "衣装", en: "Outfit" },
