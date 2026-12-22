@@ -41,6 +41,38 @@
  },
  "prompts": [
   {
+   "id": "p-mxypj6u4",
+   "title": "크리스마스 치비 키링",
+   "tags": [
+    "세로",
+    "2",
+    "v5",
+    "CHIBI"
+   ],
+   "date": "2026-12-22",
+   "images": [
+    "images/p-mxypj6u4-mxypj6u90.webp",
+    "images/p-mxypj6u4-mxypj6u91.webp",
+    "images/p-mxypj6u4-mxypj6u92.webp"
+   ],
+   "memo": "",
+   "setting": "1024x1024",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.6::an acrylic keychain charm design, exactly two chibi characters hanging side by side as flat acrylic charms from one silver star-shaped key ring at the top center, each charm attached by a short ball chain to a small metal loop on the top of its head, the two charms sharing one thick cream die-cut outline, a red satin ribbon bow with a tiny gold bell tied on the ring, nothing else hanging from the ring ::, 2people, chibi, full body, 1.3::a soft cream background with tiny polka dots, scattered outlined stars and snowflakes in red, gold and pale blue ::, flat pastel colors, thick clean outlines, glossy acrylic shine, red, cream, gold and pale blue palette, cute, festive, clean lineart"
+    },
+    {
+     "name": "A",
+     "text": "chibi, on the left, carrying a big white gift sack over one shoulder with one hand, the other hand holding out a small wrapped gift box toward the other, one eye closed in a wink, a proud cheeky grin, 1.3::a red santa jacket with white fur trim and a black belt, a santa hat with a fluffy pom-pom, brown boots, tiny white angel wings on the back ::"
+    },
+    {
+     "name": "B",
+     "text": "chibi, on the right, hugging a huge candy cane taller than the body with both arms, cheek pressed against it, looking up at the offered gift with sparkling eyes and a shy blush, 1.3::a brown reindeer hoodie with small antlers and ears on the hood, a red round nose painted on, a jingle bell collar, dark trousers with a snowflake pattern, brown boots, a long red scarf ::"
+    }
+   ]
+  },
+  {
    "id": "p-mxyk9vap",
    "title": "Master?",
    "tags": [
