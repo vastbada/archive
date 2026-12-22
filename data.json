@@ -57,7 +57,7 @@
     "images/p-mxyk9vap-mxyk9vau3.webp",
     "images/p-mxyk9vap-mxyk9vau4.webp"
    ],
-   "memo": "A = 사람, B = 흑표범 수인",
+   "memo": "A = 사람, B = 흑표범 수인\n다른 수인도 가능해요. 베이스의 black panther와 B의 귀·꼬리 문구(round black feline ears ... a long black tail)를 바꿔 주세요.\n- 백호: white tiger / round white tiger ears with black stripes, a long striped tail\n- 늑대: grey wolf / pointed grey wolf ears, a bushy grey tail\n- 여우: red fox / pointed fox ears, a big fluffy fox tail\n- 대형견: large fluffy dog / floppy dog ears, a wagging fluffy tail",
    "setting": "",
    "sections": [
     {
@@ -72,7 +72,11 @@
      "name": "B",
      "text": "1.5::a human with a human face and human body, only appearing in the bottom panel, round black feline ears on top of the head and a long black tail ::, crouching on all fours over the other and pinning both wrists to the floor, a smug fanged grin, eyes narrowed and glinting, the tail swaying high, source#pinning"
     }
-   ]
+   ],
+   "memo_en": "A = human, B = black panther beast person\nOther beast types work too. Replace \"black panther\" in the base and the ears and tail wording in B (round black feline ears ... a long black tail).\n- White tiger: white tiger / round white tiger ears with black stripes, a long striped tail\n- Wolf: grey wolf / pointed grey wolf ears, a bushy grey tail\n- Fox: red fox / pointed fox ears, a big fluffy fox tail\n- Big dog: large fluffy dog / floppy dog ears, a wagging fluffy tail",
+   "memo_ja": "A = 人間、B = 黒豹の獣人\n他の獣人でも作れます。ベースの black panther と、B の耳・尻尾の文言（round black feline ears ... a long black tail）を入れ替えてください。\n- 白虎: white tiger / round white tiger ears with black stripes, a long striped tail\n- 狼: grey wolf / pointed grey wolf ears, a bushy grey tail\n- 狐: red fox / pointed fox ears, a big fluffy fox tail\n- 大型犬: large fluffy dog / floppy dog ears, a wagging fluffy tail",
+   "title_en": "Master?",
+   "title_ja": "ご主人様？"
   },
   {
    "id": "p-mxxbxk71",
