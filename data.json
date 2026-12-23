@@ -6669,6 +6669,10 @@
     {
      "name": "베이스",
      "text": "upper body, outdoors, front view, looking away, 2::orange chinese trumpet creeper flower covering mouth::, 2::flower held in mouth::, 2::flower over lips::, chinese trumpet creeper, orange flower, bush,"
+    },
+    {
+     "name": "+",
+     "text": "여자옷:\nwhite off-shoulder short dress, white frilled choker\n\n남자옷:\nwhite dress shirt, sleeves rolled up, 2::black striped necktie::, 2::diagonal stripe tie::, loosened necktie,"
     }
    ],
    "from": "notion:01-50",
