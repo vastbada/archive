@@ -42,6 +42,32 @@
  },
  "prompts": [
   {
+   "id": "p-my041j2j",
+   "title": "롭이어 토끼 모자",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-23",
+   "images": [
+    "images/p-my041j2j-my041j2o0.webp",
+    "images/p-my041j2j-my041j2o1.webp",
+    "images/p-my041j2j-my041j2o2.webp",
+    "images/p-my041j2j-my041j2o3.webp",
+    "images/p-my041j2j-my041j2o4.webp",
+    "images/p-my041j2j-my041j2o5.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "multiple views, chibi inset, 1.6::the same character drawn three times on one page: a small full body squatting figure on the left side, a huge close-up of the face and shoulders in the center filling most of the image, a small chibi version in the bottom right corner ::, solo, 1.5::a fluffy white lop-eared rabbit hood hat, soft fleece trim framing the face, two very long droopy rabbit ears hanging straight down past the shoulders, a small blue flower pom pinned on the hood, a black ribbon tied under the chin ::, 1.3::an oversized pale blue fleece jacket with a few cute pin badges, a chunky white turtleneck knit, knit arm warmers, loose shorts over leggings, chunky sneakers ::, 1.5::the left figure squatting down with both knees bent and arms wrapped around the knees, the long ears touching the ground, looking up, the center face with the head tilted to one side, one hand making a v sign next to the cheek, one eye closed in a wink, a small pout, the chibi jumping with both arms thrown up, both ears flying upward, a big open smile ::, a white background with a pale blue halftone dot gradient, small hearts, stars and confetti shapes scattered around, a blue ribbon banner curling at the top and bottom, flat colors, pastel blue and white palette, clean lineart"
+    }
+   ]
+  },
+  {
    "id": "p-mxypj6u4",
    "title": "크리스마스 치비 키링",
    "tags": [
