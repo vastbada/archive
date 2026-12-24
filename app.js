@@ -235,6 +235,46 @@
     }
   }
 
+  // ---------- 그림 저장 막기 · 개발자 도구 단축키 막기 ----------
+  // 시도하면 GoatCounter에 "guard/종류"로 횟수만 남겨요 (누군지는 안 남음)
+  const guardLast = {};
+  function guardLog(kind) {
+    const now = Date.now();
+    if (now - (guardLast[kind] || 0) < 2000) return;
+    guardLast[kind] = now;
+    if (window.goatcounter && window.goatcounter.count) {
+      try { window.goatcounter.count({ path: "guard/" + kind, title: "막음: " + kind, event: true }); } catch (e) {}
+    }
+  }
+  const TEXT_OK = "input, textarea, pre, .sec, [contenteditable]";
+  // 우클릭: 그림은 막고, 프롬프트 글씨·입력칸은 그대로 (복사 메뉴 쓸 수 있게)
+  document.addEventListener("contextmenu", (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (t && t.closest(TEXT_OK) && !t.closest("img")) return;
+    e.preventDefault();
+    guardLog(t && t.closest("img, .thumb, .m-main, .m-thumbs") ? "image-menu" : "menu");
+  }, { capture: true });
+  // 그림 끌어다 저장하기 막기
+  document.addEventListener("dragstart", (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (t && t.closest("img, a, .thumb")) { e.preventDefault(); guardLog("drag"); }
+  }, { capture: true });
+  // F12, Ctrl+Shift+I/J/C, Ctrl+U(소스 보기), Ctrl+S(페이지 저장)
+  window.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    const k = String(e.key || "").toUpperCase(), c = String(e.code || "").replace(/^Key/, "").toUpperCase();
+    const key = c || k, mod = e.ctrlKey || e.metaKey;
+    let kind = "";
+    if (key === "F12" || k === "F12") kind = "f12";
+    else if (mod && e.shiftKey && ["I", "J", "C"].includes(key)) kind = "tools";
+    else if (e.metaKey && e.altKey && ["I", "J", "C", "U"].includes(key)) kind = "tools";
+    else if (mod && !e.shiftKey && !e.altKey && key === "U") kind = "source";
+    else if (mod && !e.shiftKey && !e.altKey && key === "S") kind = "save";
+    if (!kind) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (!e.repeat) guardLog(kind);
+  }, { capture: true });
+
   // ---------- 쪽 넘기기 ----------
   function renderPager(pages) {
     const el = $("#pager");

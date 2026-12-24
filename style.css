@@ -476,3 +476,7 @@ dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(6px); }
   .m-info { padding: 6px 18px 20px; max-height: none; }
   dialog { overflow-y: auto; border-radius: 22px; }
 }
+
+/* 그림 저장 막기: 끌어다 놓기·꾹 눌러 저장·선택 막기 */
+img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.thumb, .m-main, .m-thumbs { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
