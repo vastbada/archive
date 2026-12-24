@@ -26,7 +26,7 @@
       copyAll: "전체 복사", bookmark: "♡ 북마크", bookmarked: "♥ 북마크됨", copyLink: "링크 복사", copy: "복사",
       setting: "세팅",
       added: "북마크에 담았어요", removed: "북마크에서 뺐어요",
-      copied: (name) => `${name} 복사했어요`, copiedAll: "전체 복사했어요", copiedLink: "링크를 복사했어요",
+      copied: (name) => "복사되었습니다", copiedAll: "복사되었습니다", copiedLink: "링크가 복사되었습니다",
       untitled: "제목 없음", other: "기타",
       aBookmark: "북마크", aClose: "닫기", aTheme: "다크/라이트 전환", aTop: "맨 위로", aBottom: "맨 아래로",
       noticeTitle: "♡ 이용 안내", notice: ["프롬프트는 자유롭게 사용·수정 OK", "자작 발언 금지", "이미지 도용·재업로드 금지", "상업적 사용 금지", "에셋 사용은 DM 주세요"],
@@ -44,7 +44,7 @@
       copyAll: "すべてコピー", bookmark: "♡ ブックマーク", bookmarked: "♥ ブックマーク済み", copyLink: "リンクをコピー", copy: "コピー",
       setting: "設定",
       added: "ブックマークしました", removed: "ブックマークを外しました",
-      copied: (name) => `${name}をコピーしました`, copiedAll: "すべてコピーしました", copiedLink: "リンクをコピーしました",
+      copied: (name) => "コピーしました", copiedAll: "コピーしました", copiedLink: "リンクをコピーしました",
       untitled: "無題", other: "その他",
       aBookmark: "ブックマーク", aClose: "閉じる", aTheme: "ダーク/ライト切り替え", aTop: "トップへ", aBottom: "一番下へ",
       noticeTitle: "♡ ご利用について", notice: ["プロンプトは自由に使用・編集OK", "自作発言禁止", "画像の無断転載・再アップロード禁止", "商用利用禁止", "素材のご利用はDMへ"],
@@ -62,7 +62,7 @@
       copyAll: "Copy all", bookmark: "♡ Bookmark", bookmarked: "♥ Bookmarked", copyLink: "Copy link", copy: "Copy",
       setting: "Settings",
       added: "Added to bookmarks", removed: "Removed from bookmarks",
-      copied: (name) => `Copied ${name}`, copiedAll: "Copied everything", copiedLink: "Link copied",
+      copied: (name) => "Copied!", copiedAll: "Copied!", copiedLink: "Link copied!",
       untitled: "Untitled", other: "Other",
       aBookmark: "Bookmark", aClose: "Close", aTheme: "Toggle dark/light", aTop: "Back to top", aBottom: "Go to bottom",
       noticeTitle: "♡ Notice", notice: ["Use & edit prompts freely", "No claiming as your own", "No image theft or reposting", "No commercial use", "DM for asset use"],
@@ -128,9 +128,13 @@
   let toastTimer;
   function toast(msg) {
     const t = $("#toast");
+    // 상세창이 열려 있으면 안내를 상세창 안으로 옮겨야 보여요 (창이 맨 위에 덮여서)
+    const dlg = document.querySelector("dialog[open]");
+    const home = dlg || document.body;
+    if (t.parentNode !== home) home.appendChild(t);
     t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 1400);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1000);
   }
   async function copy(text, msg) {
     try { await navigator.clipboard.writeText(text); }
