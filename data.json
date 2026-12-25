@@ -42,6 +42,35 @@
  },
  "prompts": [
   {
+   "id": "p-my34jh11",
+   "title": "고개 들어",
+   "tags": [
+    "세로",
+    "2",
+    "v5"
+   ],
+   "date": "2026-12-26",
+   "images": [],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.4::monochrome, greyscale ::, 2people, from side, upper body, profile, A sitting low on the left and B standing over A on the right, the two faces close together with B above and A below, a plain white background, soft grey wash shading, no color, quiet, tense, clean lineart"
+    },
+    {
+     "name": "A",
+     "text": "1.5::sitting low on a chair with the back straight, the head tilted far back and the chin lifted up, looking up at the other with half-lidded eyes, both arms hanging down relaxed ::, target#hand on another's chin, target#hand on another's head, lips slightly parted, a loose white dress shirt"
+    },
+    {
+     "name": "B",
+     "text": "1.5::standing and bending forward over the seated one, looking down with the head lowered, one hand resting on top of the other's head pushing the hair back from the forehead, the other hand cupping the other's chin from below with the fingertips and lifting it ::, source#hand on another's chin, source#hand on another's head, a calm unreadable face, a loose-fit black dress shirt"
+    }
+   ],
+   "title_en": "Look Up",
+   "title_ja": "顔を上げて"
+  },
+  {
    "id": "p-my2vjzhc",
    "title": "크리스마스 티켓",
    "tags": [
