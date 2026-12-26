@@ -54,7 +54,7 @@
     "images/p-my34jh11-my491r7t0.webp",
     "images/p-my34jh11-my491r7t1.webp"
    ],
-   "memo": "",
+   "memo": "베이스는 흑백 버전 (2번째 사진)\n컬러로 뽑으려면 베이스에서 1.4::monochrome, greyscale ::, 와 no color 를 빼기 (1번째 사진)\n흑백인데 색이 남으면 monochrome 가중치를 1.4 → 1.8로 올리기",
    "setting": "",
    "sections": [
     {
@@ -71,7 +71,9 @@
     }
    ],
    "title_en": "Look Up",
-   "title_ja": "Look Up"
+   "title_ja": "Look Up",
+   "memo_en": "The base is the monochrome version (2nd image)\nFor color, remove 1.4::monochrome, greyscale ::, and no color from the base (1st image)\nIf color still leaks in monochrome, raise the weight from 1.4 to 1.8",
+   "memo_ja": "ベースはモノクロ版（2枚目）\nカラーにする場合は、ベースから 1.4::monochrome, greyscale ::, と no color を削除（1枚目）\nモノクロで色が残る場合は、重みを 1.4 → 1.8 に上げてください"
   },
   {
    "id": "p-my2vjzhc",
