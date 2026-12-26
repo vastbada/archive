@@ -54,7 +54,7 @@
     "images/p-my34jh11-my491r7t0.webp",
     "images/p-my34jh11-my491r7t1.webp"
    ],
-   "memo": "흑백/컬러는 베이스 맨 앞의 1.4::monochrome, greyscale ::, 로 조절\n빼면 컬러 (1번째 사진), 넣으면 흑백 (2번째 사진)\n흑백인데 색이 남으면 가중치를 1.4 → 1.8로 올리기",
+   "memo": "흑백/컬러는 베이스 맨 앞의 1.4::monochrome, greyscale ::, 로 조절\n빼면 컬러 (1번째 사진), 넣으면 흑백 (2번째 사진)\n흑백인데 색이 남으면 가중치를 1.4 → 1.8로 올리기\n픽스(PixAI)는 그 덩어리 대신 프롬 맨 앞에 이 문장을 넣기: A black-and-white manga illustration, monochrome, greyscale, ink and grey screentone shading, no color at all.",
    "setting": "",
    "sections": [
     {
@@ -72,8 +72,8 @@
    ],
    "title_en": "Look Up",
    "title_ja": "Look Up",
-   "memo_en": "Switch between monochrome and color with 1.4::monochrome, greyscale ::, at the start of the base\nRemove it for color (1st image), keep it for monochrome (2nd image)\nIf color still leaks in monochrome, raise the weight from 1.4 to 1.8",
-   "memo_ja": "モノクロ/カラーはベース先頭の 1.4::monochrome, greyscale ::, で調整\n削除するとカラー（1枚目）、入れるとモノクロ（2枚目）\nモノクロで色が残る場合は、重みを 1.4 → 1.8 に上げてください"
+   "memo_en": "Switch between monochrome and color with 1.4::monochrome, greyscale ::, at the start of the base\nRemove it for color (1st image), keep it for monochrome (2nd image)\nIf color still leaks in monochrome, raise the weight from 1.4 to 1.8\nOn PixAI, replace it with this sentence at the start of the prompt: A black-and-white manga illustration, monochrome, greyscale, ink and grey screentone shading, no color at all.",
+   "memo_ja": "モノクロ/カラーはベース先頭の 1.4::monochrome, greyscale ::, で調整\n削除するとカラー（1枚目）、入れるとモノクロ（2枚目）\nモノクロで色が残る場合は、重みを 1.4 → 1.8 に上げてください\nPixAIの場合は、その代わりにプロンプトの先頭にこの文を入れてください: A black-and-white manga illustration, monochrome, greyscale, ink and grey screentone shading, no color at all."
   },
   {
    "id": "p-my2vjzhc",
