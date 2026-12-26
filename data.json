@@ -54,12 +54,12 @@
     "images/p-my34jh11-my491r7t0.webp",
     "images/p-my34jh11-my491r7t1.webp"
    ],
-   "memo": "베이스는 흑백 버전 (2번째 사진)\n컬러로 뽑으려면 베이스에서 1.4::monochrome, greyscale ::, 와 no color 를 빼기 (1번째 사진)\n흑백인데 색이 남으면 monochrome 가중치를 1.4 → 1.8로 올리기",
+   "memo": "흑백/컬러는 베이스 맨 앞의 1.4::monochrome, greyscale ::, 로 조절\n빼면 컬러 (1번째 사진), 넣으면 흑백 (2번째 사진)\n흑백인데 색이 남으면 가중치를 1.4 → 1.8로 올리기",
    "setting": "",
    "sections": [
     {
      "name": "베이스",
-     "text": "1.4::monochrome, greyscale ::, 2people, from side, upper body, profile, A sitting low on the left and B standing over A on the right, the two faces close together with B above and A below, a plain white background, soft grey wash shading, no color, quiet, tense, clean lineart"
+     "text": "1.4::monochrome, greyscale ::, 2people, from side, upper body, profile, A sitting low on the left and B standing over A on the right, the two faces close together with B above and A below, a plain white background, soft flat shading, quiet, tense, clean lineart"
     },
     {
      "name": "A",
@@ -72,8 +72,8 @@
    ],
    "title_en": "Look Up",
    "title_ja": "Look Up",
-   "memo_en": "The base is the monochrome version (2nd image)\nFor color, remove 1.4::monochrome, greyscale ::, and no color from the base (1st image)\nIf color still leaks in monochrome, raise the weight from 1.4 to 1.8",
-   "memo_ja": "ベースはモノクロ版（2枚目）\nカラーにする場合は、ベースから 1.4::monochrome, greyscale ::, と no color を削除（1枚目）\nモノクロで色が残る場合は、重みを 1.4 → 1.8 に上げてください"
+   "memo_en": "Switch between monochrome and color with 1.4::monochrome, greyscale ::, at the start of the base\nRemove it for color (1st image), keep it for monochrome (2nd image)\nIf color still leaks in monochrome, raise the weight from 1.4 to 1.8",
+   "memo_ja": "モノクロ/カラーはベース先頭の 1.4::monochrome, greyscale ::, で調整\n削除するとカラー（1枚目）、入れるとモノクロ（2枚目）\nモノクロで色が残る場合は、重みを 1.4 → 1.8 に上げてください"
   },
   {
    "id": "p-my2vjzhc",
