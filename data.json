@@ -43,7 +43,7 @@
  "prompts": [
   {
    "id": "p-my34jh11",
-   "title": "고개 들어",
+   "title": "Look Up",
    "tags": [
     "세로",
     "2",
@@ -68,7 +68,7 @@
     }
    ],
    "title_en": "Look Up",
-   "title_ja": "顔を上げて"
+   "title_ja": "Look Up"
   },
   {
    "id": "p-my2vjzhc",
