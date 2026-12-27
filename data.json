@@ -42,6 +42,37 @@
  },
  "prompts": [
   {
+   "id": "p-my55s0av",
+   "title": "체포하겠어 2인",
+   "tags": [
+    "가로",
+    "2",
+    "v5"
+   ],
+   "date": "2026-12-27",
+   "images": [],
+   "memo": "B는 경찰복 버전\n사복으로 바꾸려면 B의 옷 부분(a blue police uniform shirt ... no cap)을 아래로 교체\na black leather jacket over a white t-shirt, a thin silver chain necklace",
+   "memo_en": "B wears the police uniform in this version\nFor plain clothes, replace B's outfit part (a blue police uniform shirt ... no cap) with the line below\na black leather jacket over a white t-shirt, a thin silver chain necklace",
+   "memo_ja": "Bは警察服バージョンです\n私服にする場合は、Bの衣装部分（a blue police uniform shirt ... no cap）を下の行に置き換えてください\na black leather jacket over a white t-shirt, a thin silver chain necklace",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.3::a pop sticker collage layout on a flat blue background, two characters in one scene standing close together, two small chibi sticker versions of the two characters with thick white outlines, two strips of solid yellow barrier tape crossing each other in the lower left corner ::, 2people, upper body, a few small sticker doodles with white outlines scattered around, one red dome-shaped police siren light sticker, one pink paw print sticker, one small yellow sparkle, a plain flat background with no pattern, flat pop colors, bold outlines, playful, cheeky, clean lineart, text, english text, 1.2::bold black capital letters printed repeatedly along the yellow barrier tape ::, Text: KEEP OUT"
+    },
+    {
+     "name": "A",
+     "text": "1.3::standing right behind the other, one hand gripping the chain of the handcuffs on the other's wrists and pulling them up, the other hand tipping the brim of the cap, a silver whistle held between the lips, a cool half-lidded stare at the viewer ::, a blue police uniform shirt with epaulettes and chest pockets, a dark necktie with a silver tie clip, a peaked police cap with a gold badge, a walkie-talkie clipped to the shoulder, source#arrest"
+    },
+    {
+     "name": "B",
+     "text": "1.3::standing in front with both wrists locked in silver handcuffs and held up in front of the chest, head tilted back toward the other, a shameless smirk, one eye closed in a wink at the viewer ::, a blue police uniform shirt with epaulettes and chest pockets, the collar unbuttoned and the dark necktie pulled loose, no cap, target#arrest"
+    }
+   ],
+   "title_en": "You're Under Arrest (Duo)",
+   "title_ja": "逮捕しちゃうぞ（2人）"
+  },
+  {
    "id": "p-my34jh11",
    "title": "Look Up",
    "tags": [
