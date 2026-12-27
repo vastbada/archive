@@ -506,7 +506,8 @@
         const g = (SITE.groups || []).find((x) => x.label === d.label);
         return g ? { ...d, tags: [...new Set([...g.tags, ...d.tags])] } : d;
       }).concat((SITE.groups || []).filter((g) => !DEFAULT_GROUPS.some((d) => d.label === g.label)));
-      DATA = (json.prompts || []).map((p, i) => ({
+      // 비공개(hidden) 글은 사이트에 안 보여요
+      DATA = (json.prompts || []).filter((p) => !p.hidden).map((p, i) => ({
         ...p,
         id: String(p.id ?? i),
         title: p.title || "",

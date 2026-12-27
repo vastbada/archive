@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>관리자 · Prompt Archive</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="admin.css?v=1206e">
+  <link rel="stylesheet" href="admin.css?v=1227a">
 </head>
 <body>
   <header class="bar">
@@ -61,6 +61,10 @@
           <div id="bulkTagGroups"></div>
           <input id="bulkTagExtra" placeholder="그 밖의 태그 붙이기 (쉼표로 구분)">
           <button class="btn small wide" id="bulkTagBtn">선택한 0개 태그 바꾸기</button>
+        </div>
+        <div class="bulk-vis" id="bulkVisRow" hidden>
+          <button class="btn small" id="bulkHide">선택한 0개 비공개</button>
+          <button class="btn small" id="bulkShow">선택한 0개 공개</button>
         </div>
         <div class="bulk-date" id="bulkDateRow" hidden>
           <input type="date" id="bulkDate">
@@ -127,6 +131,7 @@
         <label>날짜<input id="fDate" type="date"></label>
         <label>세팅 (선택)<input id="fSetting" placeholder="예: 28 6 0.1"></label>
       </div>
+      <label class="check hide-toggle"><input type="checkbox" id="fHidden"> <b>비공개</b> <small>체크하고 저장하면 사이트에서 안 보여요 (수정 중일 때 잠깐 내려 두기)</small></label>
 
       <div class="field">
         <span class="lbl">태그</span>
@@ -195,7 +200,7 @@
 
   <div class="toast" id="toast"></div>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="admin.js?v=1206e"></script>
-  <script src="importer.js?v=1206e"></script>
+  <script src="admin.js?v=1227a"></script>
+  <script src="importer.js?v=1227a"></script>
 </body>
 </html>

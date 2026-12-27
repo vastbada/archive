@@ -274,17 +274,17 @@
     const items = [...db.prompts]
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       .filter((p) => !$("#noImgOnly").checked || !(p.images && p.images.length))
-      .filter((p) => !q || [p.title, ...(p.tags || []), p.date, String(p.from || "").replace(/^notion:/, "")].filter(Boolean).join(" ").toLowerCase().includes(q));
+      .filter((p) => !q || [p.title, ...(p.tags || []), p.date, String(p.from || "").replace(/^notion:/, ""), p.hidden ? "비공개" : ""].filter(Boolean).join(" ").toLowerCase().includes(q));
     shown = items.map((p) => p.id);
     const noImg = db.prompts.filter((p) => !(p.images && p.images.length)).length;
     $("#noImgCount").textContent = `(${noImg}개)`;
     syncNext();
     $("#list").classList.toggle("selecting", selecting);
     $("#list").innerHTML = items.map((p) => `
-      <li data-id="${esc(p.id)}" class="${!selecting && cur && cur.id === p.id ? "on" : ""} ${selecting && selected.has(p.id) ? "sel" : ""}">
+      <li data-id="${esc(p.id)}" class="${!selecting && cur && cur.id === p.id ? "on" : ""} ${selecting && selected.has(p.id) ? "sel" : ""} ${p.hidden ? "is-hidden" : ""}">
         ${selecting ? `<input type="checkbox" class="pick" ${selected.has(p.id) ? "checked" : ""}>` : ""}
         ${p.images && p.images[0] ? `<img src="${esc(rawUrl(p.images[0]))}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
-        <div style="min-width:0"><div class="t">${esc(p.title)}</div><div class="s">${esc(p.date || "날짜 없음")}${p.from ? ` · ${esc(String(p.from).replace(/^notion:/, ""))}` : ""} · ${esc((p.tags || []).join(" "))}</div></div>
+        <div style="min-width:0"><div class="t">${p.hidden ? `<span class="badge-hidden">비공개</span>` : ""}${esc(p.title)}</div><div class="s">${esc(p.date || "날짜 없음")}${p.from ? ` · ${esc(String(p.from).replace(/^notion:/, ""))}` : ""} · ${esc((p.tags || []).join(" "))}</div></div>
       </li>`).join("") || `<li class="s">항목이 없어요</li>`;
   }
   const syncClear = () => { $("#filterClear").hidden = !$("#filter").value; };
@@ -312,6 +312,10 @@
     $("#bulkDelete").textContent = `선택한 ${selected.size}개 삭제`;
     $("#bulkDelete").disabled = !selected.size || busy;
     $("#bulkDateRow").hidden = !selecting;
+    $("#bulkVisRow").hidden = !selecting;
+    $("#bulkHide").textContent = `선택한 ${selected.size}개 비공개`;
+    $("#bulkShow").textContent = `선택한 ${selected.size}개 공개`;
+    $("#bulkHide").disabled = $("#bulkShow").disabled = !selected.size || busy;
     $("#bulkTagBox").hidden = !selecting;
     if (selecting) renderBulkTags();
     $("#bulkTrBtn").hidden = !selecting;
@@ -328,6 +332,24 @@
     renderList(); syncBulk();
   });
   $("#bulkNone").addEventListener("click", () => { selected.clear(); renderList(); syncBulk(); });
+  // 여러 개 비공개 / 공개
+  async function bulkVisibility(hide) {
+    const ids = new Set(selected);
+    if (!ids.size || busy) return;
+    if (!confirm(`${ids.size}개 글을 ${hide ? "비공개로 (사이트에서 안 보이게)" : "다시 공개로"} 바꿀까요?`)) return;
+    busy = true; syncBulk();
+    try {
+      await saveDb((d) => { d.prompts.forEach((p) => { if (ids.has(p.id)) { if (hide) p.hidden = true; else delete p.hidden; } }); },
+        `${hide ? "비공개" : "공개"}: ${ids.size}개`);
+      toast(`${ids.size}개 글을 ${hide ? "비공개로" : "공개로"} 바꿨어요`);
+      if (cur && !cur.isNew && ids.has(cur.id)) edit(db.prompts.find((p) => p.id === cur.id));
+      renderList();
+    } catch (err) {
+      toast("바꾸기 실패: " + err.message, true);
+    } finally { busy = false; syncBulk(); }
+  }
+  $("#bulkHide").addEventListener("click", () => bulkVisibility(true));
+  $("#bulkShow").addEventListener("click", () => bulkVisibility(false));
   $("#bulkVisible").addEventListener("click", () => { shown.forEach((id) => selected.add(id)); renderList(); syncBulk(); });
   $("#bulkDate").addEventListener("input", syncBulk);
 
@@ -586,6 +608,7 @@
     $("#fTitle").value = cur.title || "";
     $("#fDate").value = cur.date || "";
     $("#fSetting").value = cur.setting || "";
+    $("#fHidden").checked = !!cur.hidden;
     $("#fMemo").value = cur.memo || "";
     $("#fTitleJa").value = cur.title_ja || "";
     $("#fTitleEn").value = cur.title_en || "";
@@ -773,6 +796,7 @@
         id: cur.id, title, tags, date: $("#fDate").value || "", images,
         memo: $("#fMemo").value.trim(), setting: $("#fSetting").value.trim(), sections,
       };
+      if ($("#fHidden").checked) entry.hidden = true;
       // 번역은 적은 것만 저장
       for (const [key, sel] of [["title_ja", "#fTitleJa"], ["title_en", "#fTitleEn"], ["memo_ja", "#fMemoJa"], ["memo_en", "#fMemoEn"]]) {
         const v = $(sel).value.trim();
