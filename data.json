@@ -49,7 +49,7 @@
     "2",
     "v5"
    ],
-   "date": "2026-12-27",
+   "date": "2026-12-20",
    "images": [
     "images/p-my55s0av-my55ugdt0.webp"
    ],
@@ -73,6 +73,29 @@
    ],
    "title_en": "You're Under Arrest (Duo)",
    "title_ja": "逮捕しちゃうぞ（2人）"
+  },
+  {
+   "id": "p-my55y70x",
+   "title": "체포하겠어",
+   "tags": [
+    "가로",
+    "1",
+    "v5"
+   ],
+   "date": "2026-12-20",
+   "images": [
+    "images/p-my55y70x-my55y7120.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "1.3::a pop sticker collage layout on a flat blue background, multiple views of the same character, a large upper body view on the right and a second upper body view on the left, two small chibi sticker versions of the same character with thick white outlines, two strips of solid yellow barrier tape crossing each other in the lower left corner ::, solo, 1.2::right view: looking straight at viewer with a cool half-lidded stare, one hand raised making a finger gun pointed at the viewer, a silver whistle held between the lips ::, left view: seen from the side, one hand tipping the brim of the cap, a silver whistle held between the lips, a blue police uniform shirt with epaulettes and chest pockets, a dark necktie with a silver tie clip, a peaked police cap with a gold badge, a walkie-talkie clipped to the shoulder, a few small sticker doodles with white outlines scattered around, 1.2::one red dome-shaped police siren light sticker floating on its own ::, one pink paw print sticker, exactly one simple white puppy sticker running with its tongue out, one small yellow sparkle, a plain flat background with no pattern, the chibi stickers running with tiny handcuffs, flat pop colors, bold outlines, playful, cheeky, clean lineart, text, english text, 1.2::bold black capital letters printed repeatedly along the yellow barrier tape ::, Text: KEEP OUT"
+    }
+   ],
+   "title_en": "You're Under Arrest",
+   "title_ja": "逮捕しちゃうぞ"
   },
   {
    "id": "p-my34jh11",
