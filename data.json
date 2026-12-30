@@ -42,6 +42,54 @@
  },
  "prompts": [
   {
+   "id": "p-mya5ca2s",
+   "title": "새해 방 - 이불 속",
+   "tags": [
+    "정사각",
+    "1",
+    "v5",
+    "CHIBI"
+   ],
+   "date": "2026-12-30",
+   "images": [],
+   "memo": "땋은 머리도 빼려면 아래 문구를 지워 주세요.\nhair in one long loose braid with a red silk ribbon at the end,",
+   "memo_en": "To remove the braid as well, please delete the line below.\nhair in one long loose braid with a red silk ribbon at the end,",
+   "memo_ja": "三つ編みも外す場合は、下の文を削除してください。\nhair in one long loose braid with a red silk ribbon at the end,",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "chibi, solo, full body, from above, 1.4::isometric cutaway view of a tiny cozy Korean room at night, floating in the center of a flat solid deep navy background, rough torn paper edge around the room ::, 1.2::lying on the stomach under a thick patchwork blanket, chin resting on both hands, looking up with sleepy sparkling eyes ::, hair in one long loose braid with a red silk ribbon at the end, soft white pajamas, a small fluffy red lamb asleep on the blanket, a glowing paper lantern, a plate of peeled tangerines, a cup of hot tea, a neatly folded hanbok on a wooden chest, light snow falling outside a round window, warm lamp light, thin dark brown outlines, flat soft shading, cozy storybook illustration, magazine cover layout, large white serif lettering in the upper left corner, one white Chinese character in the lower right corner, Text: 2027, 福"
+    }
+   ],
+   "title_en": "New Year Room - Under the Blanket",
+   "title_ja": "お正月の部屋 - 布団の中"
+  },
+  {
+   "id": "p-mya5ca2t",
+   "title": "새해 방 - 떡국",
+   "tags": [
+    "정사각",
+    "1",
+    "v5",
+    "CHIBI"
+   ],
+   "date": "2026-12-30",
+   "images": [],
+   "memo": "땋은 머리도 빼려면 아래 문구를 지워 주세요.\nhair in one long thick braid with a red silk ribbon at the end,",
+   "memo_en": "To remove the braid as well, please delete the line below.\nhair in one long thick braid with a red silk ribbon at the end,",
+   "memo_ja": "三つ編みも外す場合は、下の文を削除してください。\nhair in one long thick braid with a red silk ribbon at the end,",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "chibi, solo, full body, from above, 1.4::isometric cutaway view of a tiny cozy Korean room, floating in the center of a flat solid deep red background, rough torn paper edge around the room ::, 1.2::sitting at a low wooden table, holding a spoon over a steaming bowl of rice cake soup, a happy little smile ::, hair in one long thick braid with a red silk ribbon at the end, an ivory and deep red hanbok with gold embroidery, a small fluffy red lamb sitting beside the table, small plates of savory pancakes and tangerines, a paper lattice door, a folding screen with plum blossoms, a silk lucky pouch and wooden yut sticks scattered on the floor, warm muted colors, thin dark brown outlines, flat soft shading, cozy storybook illustration, magazine cover layout, large white serif lettering in the upper left corner, one white Chinese character in the lower right corner, Text: 2027, 福"
+    }
+   ],
+   "title_en": "New Year Room - Rice Cake Soup",
+   "title_ja": "お正月の部屋 - トックク"
+  },
+  {
    "id": "p-my55s0av",
    "title": "체포하겠어 2인",
    "tags": [
