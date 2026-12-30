@@ -222,7 +222,7 @@
     $("#resetLabelM").textContent = T().resetShort(nSel);
     $("#grid").innerHTML = items.map((p) => `
       <article class="card" data-id="${esc(p.id)}">
-        <div class="thumb">${p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy">` : placeholder()}</div>
+        <div class="thumb">${p.images[0] ? `<img src="${esc(p.images[0])}" alt="" loading="lazy"${Number.isFinite(p.thumbY) ? ` style="object-position:center ${p.thumbY}%"` : ""}>` : placeholder()}</div>
         <div class="card-foot">
           <div class="card-text">
             <div class="card-title">${esc(titleOf(p))}</div>

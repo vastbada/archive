@@ -797,6 +797,9 @@
         memo: $("#fMemo").value.trim(), setting: $("#fSetting").value.trim(), sections,
       };
       if ($("#fHidden").checked) entry.hidden = true;
+      // 목록 카드에서 보일 세로 위치(%) — 첫 그림이 그대로일 때만 유지
+      const before = db.prompts.find((p) => p.id === cur.id);
+      if (before && Number.isFinite(before.thumbY) && (before.images || [])[0] === images[0]) entry.thumbY = before.thumbY;
       // 번역은 적은 것만 저장
       for (const [key, sel] of [["title_ja", "#fTitleJa"], ["title_en", "#fTitleEn"], ["memo_ja", "#fMemoJa"], ["memo_en", "#fMemoEn"]]) {
         const v = $(sel).value.trim();
