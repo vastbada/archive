@@ -42,6 +42,33 @@
  },
  "prompts": [
   {
+   "id": "p-myb432im",
+   "title": "바다 앞에서 절",
+   "tags": [
+    "가로",
+    "1",
+    "v5",
+    "MANHWA"
+   ],
+   "date": "2026-12-31",
+   "images": [
+    "images/p-myb432im-myb432im0.webp"
+   ],
+   "memo": "그림처럼 사람만 흑백으로 나오게 하려면 a single manga panel, 뒤에 아래 문구를 넣어 주세요.\n1.4::black and white manga, monochrome, greyscale ::,",
+   "memo_en": "To make only the person black and white like in the picture, please add the line below after a single manga panel,\n1.4::black and white manga, monochrome, greyscale ::,",
+   "memo_ja": "絵のように人物だけを白黒にするには、a single manga panel, の後に下の文を入れてください。\n1.4::black and white manga, monochrome, greyscale ::,",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "solo focus, full body, straight-on, from below, a single manga panel, 1.4::kneeling in a deep dogeza bow facing the viewer, seen from the front at ground level, head low just above the sand, both palms flat on the ground on either side of the head, elbows spread out, back arched behind the head ::, 1.2::crying face visible, big tears streaming down both cheeks, mouth wide open, shouting at the viewer ::, a black suit, strong fisheye perspective, curved sandy beach, a vast open sea filling the background, one huge wave rising and crashing in the center behind the back, sea spray, wide sky with summer clouds, small seagulls and crabs standing in two rows on the left and right, watching in stunned silence, bold black ink lines, solid black shadows, high contrast, screentone shading, dramatic yet comedic mood, 1.3::exactly two large jagged speech bubbles, the left speech bubble reads \"… 한 해 동안!\", the right speech bubble reads \"빌어먹게 신세 많이 졌습니다!\" ::"
+    }
+   ],
+   "title_en": "Bowing by the Sea",
+   "title_ja": "海の前で土下座",
+   "thumbY": 65
+  },
+  {
    "id": "p-mya5ca2s",
    "title": "새해 방 - 이불 속",
    "tags": [
