@@ -42,6 +42,37 @@
  },
  "prompts": [
   {
+   "id": "p-mycrimqo",
+   "title": "새해 스파클러 2인",
+   "tags": [
+    "가로",
+    "2",
+    "v5"
+   ],
+   "date": "2027-01-01",
+   "images": [
+    "images/p-mycrimqo-mycrimqo0.webp"
+   ],
+   "memo": "",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "2people, upper body, 1.3::two people standing side by side turned toward each other, each holding a lit sparkler, the two bright sparklers almost touching in the center ::, sparks scattering between them, dark night by the sea, blurred city lights reflected on the dark water far behind, glowing white and pale orange sparkler light on the faces, hands and clothes, soft painterly anime illustration, black and charcoal palette with small warm gold highlights, quiet, tender New Year's Eve mood, 1.4::small glowing gold numbers \"2 0 2 7\" centered along the bottom edge, clean elegant serif lettering ::, Text: 2 0 2 7"
+    },
+    {
+     "name": "A",
+     "text": "on the left, head lowered, gaze lowered to the sparkler, faint calm smile, one gloved hand holding the sparkler, a black hooded coat over a dark turtleneck"
+    },
+    {
+     "name": "B",
+     "text": "on the right, head tilted, looking at the viewer, bright open smile, one hand holding the sparkler, a pale gray hooded jacket over a white collared shirt"
+    }
+   ],
+   "title_en": "New Year Sparklers (Duo)",
+   "title_ja": "お正月の手持ち花火（2人）"
+  },
+  {
    "id": "p-myb432im",
    "title": "바다 앞에서 절",
    "tags": [
