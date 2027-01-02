@@ -42,6 +42,37 @@
  },
  "prompts": [
   {
+   "id": "p-mye3bjli",
+   "title": "느와르 랜덤",
+   "tags": [
+    "세로",
+    "1",
+    "v5"
+   ],
+   "date": "2027-01-02",
+   "images": [
+    "images/p-mye3bjli-mye3bjli0.webp",
+    "images/p-mye3bjli-mye3bjli1.webp",
+    "images/p-mye3bjli-mye3bjli2.webp",
+    "images/p-mye3bjli-mye3bjli3.webp",
+    "images/p-mye3bjli-mye3bjli4.webp",
+    "images/p-mye3bjli-mye3bjli5.webp"
+   ],
+   "memo": "생성할 때마다 구도, 시선, 포즈, 옷이 랜덤으로 바뀝니다.\n|| 사이에 | 로 나눠 적힌 것 중 하나가 골라집니다. 원하는 것만 남기거나 더 추가해서 쓰셔도 됩니다.",
+   "memo_en": "The framing, gaze, pose and outfit change at random with every generation.\nOne of the options separated by | between the || marks is picked. Feel free to keep only the ones you like or add more.",
+   "memo_ja": "生成するたびに構図、視線、ポーズ、服装がランダムに変わります。\n|| の間に | で区切って書かれたものから一つが選ばれます。好きなものだけ残したり、追加して使っても大丈夫です。",
+   "setting": "",
+   "sections": [
+    {
+     "name": "베이스",
+     "text": "solo, ||upper body|cowboy shot|portrait||, ||from front|from side|slightly from below|slightly from above||, ||looking at viewer|looking away|looking back over the shoulder|eyes closed||, 1.3::||leaning against a wall with one hand in a pocket|sitting back in a leather chair with legs crossed|lighting a cigarette with a cupped hand|leaning forward with elbows on the knees|walking toward the viewer|resting the chin on one hand|running one hand through the hair|standing with arms crossed|| ::, film noir fashion, 1.2::||a black three-piece suit, a white dress shirt, a loosened black necktie|a long black overcoat draped over the shoulders, a black suit, a black turtleneck|a belted black trench coat with the collar turned up, black leather gloves|a fitted black vest, a white dress shirt with rolled-up sleeves, black sleeve garters|a charcoal pinstripe double-breasted suit, a dark red necktie, a folded pocket square|a black dress shirt with the top buttons undone, leather shoulder holster straps, black slacks|a black leather coat, a black dress shirt, a thin black necktie|a black tuxedo jacket, a white dress shirt, an untied bow tie hanging loose around the collar|a black leather biker jacket with silver zippers and wide lapels, a plain black t-shirt, black leather pants|a cropped black leather rider jacket, a black turtleneck, black slacks, a silver buckle belt|a worn black leather biker jacket over a white dress shirt, a loosened black necktie, black fingerless leather gloves|| ::, plain dark background, hard side light, deep shadows, black, white and cold gray palette, high contrast, quiet, dangerous, clean lineart"
+    }
+   ],
+   "title_en": "Noir Random",
+   "title_ja": "ノワール・ランダム",
+   "thumbY": 0
+  },
+  {
    "id": "p-mycrimqo",
    "title": "새해 스파클러 2인",
    "tags": [
